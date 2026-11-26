@@ -1,0 +1,47 @@
+# SafeHer (Silent Shield)
+
+Confidential GBV reporting, multilingual AI help guide, services map, legal rights RAG, and silent emergency SOS for women in Ethiopia.
+
+## Repository layout
+
+- `docs/` — [SPEC.md](docs/SPEC.md) (single source of truth) and [PHASES.md](docs/PHASES.md) (build checklist)
+- `web/` — Next.js (App Router, TypeScript, Tailwind CSS, shadcn/ui) dashboard & API routes
+- `mobile/` — React Native CLI (TypeScript, Android-only, NativeWind / Tailwind CSS, Kotlin SOS modules)
+- `rag/` — Python FastAPI legal rights RAG service (Track E)
+
+## Quick start
+
+### 1. Web (`web/`)
+
+```bash
+cd web
+cp .env.example .env.local
+npm install
+npm run dev
+```
+
+Open `http://localhost:3000`. Health endpoint: `GET http://localhost:3000/api/health`.
+
+### 2. Mobile (`mobile/`)
+
+```bash
+cd mobile
+cp .env.example .env
+npm install
+```
+
+Set `API_BASE_URL` in `mobile/.env` (or `mobile/src/config.ts`):
+- Android emulator: `http://10.0.2.2:3000`
+- Real Android phone on the same Wi-Fi: `http://<YOUR_LAPTOP_LAN_IP>:3000` (or use `adb reverse tcp:3000 tcp:3000` with `http://localhost:3000`)
+
+Run on Android:
+
+```bash
+npx react-native run-android
+```
+
+## Theme & design tokens
+
+Both `web/` and `mobile/` use centralized pastel theme variables with full Light and Dark mode support:
+- Web CSS variables: `web/app/globals.css`
+- Mobile color variables: `mobile/src/theme/colors.ts` and `mobile/global.css`

@@ -1,0 +1,23 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-canvas: #fff9fb;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f8eff5;
+  --color-ink: #2a1f2d;
+  --color-ink-muted: #6b5b73;
+  --color-line: #eadce6;
+  --color-brand: #c26d8e;
+  --color-brand-fg: #ffffff;
+  --color-brand-soft: #f9e4ee;
+  --color-lavender: #8a7ab8;
+  --color-lavender-soft: #efebfb;
+  --color-mint: #4d8a76;
+  --color-mint-soft: #e4f4ee;
+  --color-peach: #b86a48;
+  --color-peach-soft: #fcece4;
+  --color-sos: #c94a63;
+  --color-sos-soft: #fce4e9;
+}

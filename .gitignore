@@ -1,0 +1,44 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.*
+
+# Environment variables (keep .env.example)
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Next.js / Web build output
+web/.next/
+web/out/
+web/build/
+web/dist/
+
+# React Native / Metro / Android build output
+mobile/.metro-health-check*
+mobile/android/.gradle/
+mobile/android/build/
+mobile/android/app/build/
+mobile/android/local.properties
+mobile/android/.idea/
+*.apk
+*.aab
+*.keystore
+!mobile/android/app/debug.keystore
+*.hprof
+
+# iOS (if generated later)
+mobile/ios/Pods/
+mobile/ios/build/
+
+# Python / RAG
+rag/.venv/
+rag/__pycache__/
+*.pyc
+
+# Logs & OS
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db

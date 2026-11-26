@@ -1,0 +1,165 @@
+@import 'tailwindcss';
+
+/* ============================================================================
+   SafeHer Pastel Theme Variables (edit colors here to retheme the web app)
+   ============================================================================ */
+:root {
+  /* Tier 1: Light & Dark palette variables */
+  --palette-bg-light: #fff9fb;
+  --palette-bg-dark: #1a141d;
+
+  --palette-surface-light: #ffffff;
+  --palette-surface-dark: #241c28;
+
+  --palette-surface-muted-light: #f8eff5;
+  --palette-surface-muted-dark: #2f2535;
+
+  --palette-text-light: #2a1f2d;
+  --palette-text-dark: #faf2f6;
+
+  --palette-text-muted-light: #6b5b73;
+  --palette-text-muted-dark: #c6b7ce;
+
+  --palette-border-light: #eadce6;
+  --palette-border-dark: #3d3044;
+
+  --palette-primary-light: #c26d8e;
+  --palette-primary-dark: #e69bb8;
+  --palette-primary-fg-light: #ffffff;
+  --palette-primary-fg-dark: #24131d;
+  --palette-primary-soft-light: #f9e4ee;
+  --palette-primary-soft-dark: #3b2433;
+
+  --palette-secondary-light: #8a7ab8;
+  --palette-secondary-dark: #bdb0e8;
+  --palette-secondary-soft-light: #efebfb;
+  --palette-secondary-soft-dark: #2d2742;
+
+  --palette-mint-light: #4d8a76;
+  --palette-mint-dark: #8fd1bc;
+  --palette-mint-soft-light: #e4f4ee;
+  --palette-mint-soft-dark: #1e352f;
+
+  --palette-peach-light: #b86a48;
+  --palette-peach-dark: #f2b498;
+  --palette-peach-soft-light: #fcece4;
+  --palette-peach-soft-dark: #3b2821;
+
+  --palette-sos-light: #c94a63;
+  --palette-sos-dark: #f07c91;
+  --palette-sos-soft-light: #fce4e9;
+  --palette-sos-soft-dark: #3f2029;
+
+  /* Tier 2: Semantic tokens (default light + media fallback + light-dark()) */
+  --bg: var(--palette-bg-light);
+  --surface: var(--palette-surface-light);
+  --surface-muted: var(--palette-surface-muted-light);
+  --text: var(--palette-text-light);
+  --text-muted: var(--palette-text-muted-light);
+  --border: var(--palette-border-light);
+  --primary: var(--palette-primary-light);
+  --primary-fg: var(--palette-primary-fg-light);
+  --primary-soft: var(--palette-primary-soft-light);
+  --secondary: var(--palette-secondary-light);
+  --secondary-soft: var(--palette-secondary-soft-light);
+  --mint: var(--palette-mint-light);
+  --mint-soft: var(--palette-mint-soft-light);
+  --peach: var(--palette-peach-light);
+  --peach-soft: var(--palette-peach-soft-light);
+  --sos: var(--palette-sos-light);
+  --sos-soft: var(--palette-sos-soft-light);
+
+  color-scheme: light dark;
+  accent-color: var(--primary);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: var(--palette-bg-dark);
+    --surface: var(--palette-surface-dark);
+    --surface-muted: var(--palette-surface-muted-dark);
+    --text: var(--palette-text-dark);
+    --text-muted: var(--palette-text-muted-dark);
+    --border: var(--palette-border-dark);
+    --primary: var(--palette-primary-dark);
+    --primary-fg: var(--palette-primary-fg-dark);
+    --primary-soft: var(--palette-primary-soft-dark);
+    --secondary: var(--palette-secondary-dark);
+    --secondary-soft: var(--palette-secondary-soft-dark);
+    --mint: var(--palette-mint-dark);
+    --mint-soft: var(--palette-mint-soft-dark);
+    --peach: var(--palette-peach-dark);
+    --peach-soft: var(--palette-peach-soft-dark);
+    --sos: var(--palette-sos-dark);
+    --sos-soft: var(--palette-sos-soft-dark);
+  }
+}
+
+@supports (color: light-dark(white, black)) {
+  :root {
+    --bg: light-dark(var(--palette-bg-light), var(--palette-bg-dark));
+    --surface: light-dark(var(--palette-surface-light), var(--palette-surface-dark));
+    --surface-muted: light-dark(
+      var(--palette-surface-muted-light),
+      var(--palette-surface-muted-dark)
+    );
+    --text: light-dark(var(--palette-text-light), var(--palette-text-dark));
+    --text-muted: light-dark(var(--palette-text-muted-light), var(--palette-text-muted-dark));
+    --border: light-dark(var(--palette-border-light), var(--palette-border-dark));
+    --primary: light-dark(var(--palette-primary-light), var(--palette-primary-dark));
+    --primary-fg: light-dark(var(--palette-primary-fg-light), var(--palette-primary-fg-dark));
+    --primary-soft: light-dark(var(--palette-primary-soft-light), var(--palette-primary-soft-dark));
+    --secondary: light-dark(var(--palette-secondary-light), var(--palette-secondary-dark));
+    --secondary-soft: light-dark(
+      var(--palette-secondary-soft-light),
+      var(--palette-secondary-soft-dark)
+    );
+    --mint: light-dark(var(--palette-mint-light), var(--palette-mint-dark));
+    --mint-soft: light-dark(var(--palette-mint-soft-light), var(--palette-mint-soft-dark));
+    --peach: light-dark(var(--palette-peach-light), var(--palette-peach-dark));
+    --peach-soft: light-dark(var(--palette-peach-soft-light), var(--palette-peach-soft-dark));
+    --sos: light-dark(var(--palette-sos-light), var(--palette-sos-dark));
+    --sos-soft: light-dark(var(--palette-sos-soft-light), var(--palette-sos-soft-dark));
+  }
+}
+
+:root:has(> head > meta[name='color-scheme'][content='dark']) {
+  color-scheme: dark;
+}
+
+:root:has(> head > meta[name='color-scheme'][content='light']) {
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-canvas: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-ink: var(--text);
+  --color-ink-muted: var(--text-muted);
+  --color-line: var(--border);
+  --color-brand: var(--primary);
+  --color-brand-fg: var(--primary-fg);
+  --color-brand-soft: var(--primary-soft);
+  --color-lavender: var(--secondary);
+  --color-lavender-soft: var(--secondary-soft);
+  --color-mint: var(--mint);
+  --color-mint-soft: var(--mint-soft);
+  --color-peach: var(--peach);
+  --color-peach-soft: var(--peach-soft);
+  --color-sos: var(--sos);
+  --color-sos-soft: var(--sos-soft);
+}
+
+html,
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family:
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+}
