@@ -1,4 +1,6 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
+import { useFocusEffect } from '@react-navigation/native';
+import { Mic } from 'lucide-react-native';
 import { Alert, Switch, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { api, errorCode } from '../api/client';
@@ -12,13 +14,13 @@ import { Screen } from '../components/Screen';
 import { Button, Card, Chip, ErrorText, SectionLabel, TextField } from '../components/ui';
 import { LANGUAGES } from '../i18n';
 import type { AppScreenProps } from '../navigation/types';
-import { SOS } from '../sos/SOS';
+import { SOS, type VoiceStatus } from '../sos/SOS';
 import { useAppStore } from '../store/useAppStore';
 import { useTheme } from '../theme/useTheme';
 import { isBlockedEmergencyNumber, normalizeEthiopianPhone } from '../utils/validation';
 import { PermissionsList } from './signup/PermissionsScreen';
 
-export function SosSettingsScreen(_props: AppScreenProps<'SosSettings'>) {
+export function SosSettingsScreen({ navigation }: AppScreenProps<'SosSettings'>) {
   const { t } = useTranslation();
   const { colors } = useTheme();
   const session = useAppStore((s) => s.session);
@@ -35,7 +37,21 @@ export function SosSettingsScreen(_props: AppScreenProps<'SosSettings'>) {
   const [testOn, setTestOn] = useState(settings.testContactPhone !== null);
   const [testPhone, setTestPhone] = useState(settings.testContactPhone ?? '');
   const [testError, setTestError] = useState<string | null>(null);
-  const [enrollMsg, setEnrollMsg] = useState<string | null>(null);
+  const [voice, setVoice] = useState<VoiceStatus | null>(null);
+
+  // Re-read the code-word status whenever she comes back from the enrollment screen.
+  useFocusEffect(
+    useCallback(() => {
+      let alive = true;
+      SOS.voice
+        .status()
+        .then((v) => alive && setVoice(v))
+        .catch(() => {});
+      return () => {
+        alive = false;
+      };
+    }, []),
+  );
   const [testMsg, setTestMsg] = useState<string | null>(null);
   const [batteryOk, setBatteryOk] = useState(true);
 
@@ -105,10 +121,6 @@ export function SosSettingsScreen(_props: AppScreenProps<'SosSettings'>) {
     }
   };
 
-  const enroll = async () => {
-    const ok = await SOS.enrollCodeWord();
-    setEnrollMsg(ok ? t('settings.saved') : t('settings.enrollUnavailable'));
-  };
 
   const confirmWipe = () =>
     Alert.alert(t('settings.deleteAll'), t('settings.deleteConfirm'), [
@@ -187,20 +199,44 @@ export function SosSettingsScreen(_props: AppScreenProps<'SosSettings'>) {
         </>
       ) : null}
 
-      <SectionLabel text={t('settings.voiceTrigger')} />
+      <SectionLabel text={`${t('settings.voiceTrigger')} · ${t('voice.beta')}`} />
       <Card>
         <View className="flex-row items-center justify-between">
-          <Text className="flex-1 pr-3 text-xs text-ink-muted">{t('settings.voiceTriggerDesc')}</Text>
+          <View className="flex-1 pr-3">
+            <Text className="text-xs leading-4 text-ink-muted">{t('settings.voiceTriggerDesc')}</Text>
+            {voice?.available ? (
+              <View
+                className={`mt-2 self-start rounded-full px-2.5 py-1 ${
+                  voice.enrolled ? 'bg-mint-soft' : 'bg-surface-muted'
+                }`}
+              >
+                <Text className={`text-[11px] font-semibold ${voice.enrolled ? 'text-mint' : 'text-ink-muted'}`}>
+                  {voice.enrolled ? t('voice.statusReady') : t('voice.statusNone')}
+                </Text>
+              </View>
+            ) : null}
+          </View>
           <Switch
-            value={settings.voiceTriggerEnabled}
+            value={settings.voiceTriggerEnabled && Boolean(voice?.enrolled)}
             onValueChange={(v) => updateSettings({ voiceTriggerEnabled: v })}
+            disabled={!voice?.available || !voice.enrolled}
             trackColor={{ true: colors.brand, false: colors.line }}
             accessibilityLabel={t('settings.voiceTrigger')}
+            accessibilityHint={voice?.enrolled ? undefined : t('voice.enableFirst')}
           />
         </View>
         <View className="mt-3">
-          <Button small variant="secondary" label={t('settings.enroll')} onPress={enroll} />
-          {enrollMsg ? <Text className="mt-2 text-xs text-ink-muted">{enrollMsg}</Text> : null}
+          {voice && !voice.available ? (
+            <Text className="text-xs text-ink-muted">{t('voice.unavailable')}</Text>
+          ) : (
+            <Button
+              small
+              variant="secondary"
+              icon={Mic}
+              label={voice?.enrolled ? t('voice.title') : t('voice.setup')}
+              onPress={() => navigation.navigate('VoiceEnroll')}
+            />
+          )}
         </View>
       </Card>
 

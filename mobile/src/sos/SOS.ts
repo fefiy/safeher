@@ -30,6 +30,40 @@ export interface SosConfig {
 
 export type SosNativeState = 'idle' | 'countdown' | 'active';
 
+/** B3 voice code word. */
+export interface VoiceStatus {
+  /** False when the build has no sherpa-onnx files (`npm run voice:fetch`) or no native module. */
+  available: boolean;
+  enrolled: boolean;
+  enabled: boolean;
+  samplesNeeded: number;
+}
+
+export type VoiceFailReason =
+  | 'no_mic'
+  | 'no_speech'
+  | 'too_short'
+  | 'too_long'
+  | 'not_enough'
+  | 'inconsistent'
+  | 'voice_unreadable'
+  | 'not_enrolled';
+
+export type VoiceRecordResult = { ok: true; count: number } | { ok: false; reason: VoiceFailReason };
+export type VoiceFinishResult = { ok: true } | { ok: false; reason: VoiceFailReason };
+export type VoiceTestResult =
+  | {
+      ok: true;
+      match: boolean;
+      wordMatch: boolean;
+      voiceMatch: boolean;
+      wordDistance: number;
+      wordThreshold: number;
+      voiceScore: number;
+      voiceThreshold: number;
+    }
+  | { ok: false; reason: VoiceFailReason };
+
 interface NativeSosModule {
   start(config: SosConfig): Promise<void>;
   setContacts(contacts: StoredContact[]): Promise<void>;
@@ -44,6 +78,13 @@ interface NativeSosModule {
   testCall(number: string): Promise<boolean>;
   openBatterySettings(): Promise<boolean>;
   isIgnoringBatteryOptimizations(): Promise<boolean>;
+  voiceStatus(): Promise<VoiceStatus>;
+  voiceEnrollStart(): Promise<void>;
+  voiceEnrollRecord(): Promise<VoiceRecordResult>;
+  voiceEnrollFinish(): Promise<VoiceFinishResult>;
+  voiceEnrollCancel(): Promise<void>;
+  voiceTest(): Promise<VoiceTestResult>;
+  voiceDelete(): Promise<void>;
 }
 
 const native: NativeSosModule | undefined = NativeModules.SosModule;
@@ -133,6 +174,21 @@ const stub: NativeSosModule = {
   async isIgnoringBatteryOptimizations() {
     return true;
   },
+  async voiceStatus() {
+    return { available: false, enrolled: false, enabled: false, samplesNeeded: 5 };
+  },
+  async voiceEnrollStart() {},
+  async voiceEnrollRecord() {
+    return { ok: false, reason: 'no_mic' } as const;
+  },
+  async voiceEnrollFinish() {
+    return { ok: false, reason: 'not_enough' } as const;
+  },
+  async voiceEnrollCancel() {},
+  async voiceTest() {
+    return { ok: false, reason: 'not_enrolled' } as const;
+  },
+  async voiceDelete() {},
 };
 
 const impl = native ?? stub;
@@ -160,6 +216,15 @@ export const SOS = {
   testCall: (number: string) => impl.testCall(number),
   openBatterySettings: () => impl.openBatterySettings(),
   isIgnoringBatteryOptimizations: () => impl.isIgnoringBatteryOptimizations(),
+  voice: {
+    status: () => impl.voiceStatus(),
+    enrollStart: () => impl.voiceEnrollStart(),
+    enrollRecord: () => impl.voiceEnrollRecord(),
+    enrollFinish: () => impl.voiceEnrollFinish(),
+    enrollCancel: () => impl.voiceEnrollCancel(),
+    test: () => impl.voiceTest(),
+    remove: () => impl.voiceDelete(),
+  },
   addListener(listener: Listener) {
     listeners.add(listener);
     return () => {

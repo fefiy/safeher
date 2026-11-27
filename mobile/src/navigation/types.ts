@@ -19,6 +19,7 @@ export type AppStackParamList = {
     | undefined;
   HelpGuide: undefined;
   SosSettings: undefined;
+  VoiceEnroll: undefined;
 };
 
 export type SignupScreenProps<T extends keyof SignupStackParamList> = NativeStackScreenProps<

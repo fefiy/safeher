@@ -15,6 +15,7 @@ import { CheckCaseScreen } from '../screens/CheckCaseScreen';
 import { ServicesMapScreen } from '../screens/ServicesMapScreen';
 import { HelpGuideScreen } from '../screens/HelpGuideScreen';
 import { SosSettingsScreen } from '../screens/SosSettingsScreen';
+import { VoiceEnrollScreen } from '../screens/VoiceEnrollScreen';
 
 const SignupStack = createNativeStackNavigator<SignupStackParamList>();
 const AppStack = createNativeStackNavigator<AppStackParamList>();
@@ -44,6 +45,7 @@ function AppNavigator() {
       <AppStack.Screen name="ServicesMap" component={ServicesMapScreen} />
       <AppStack.Screen name="HelpGuide" component={HelpGuideScreen} />
       <AppStack.Screen name="SosSettings" component={SosSettingsScreen} />
+      <AppStack.Screen name="VoiceEnroll" component={VoiceEnrollScreen} />
     </AppStack.Navigator>
   );
 }
