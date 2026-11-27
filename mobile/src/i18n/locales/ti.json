@@ -214,6 +214,20 @@
     "deleteAll": "ኩሉ ደምስስ",
     "deleteAllDesc": "ኩሉ ሓበሬታ SafeHer ካብዚ ስልኪ ይድምስስ። ደጊምኪ ክትምዝገቢ ኣለኪ።",
     "deleteConfirm": "ኩሉ ሓበሬታ SafeHer ካብዚ ስልኪ ይደምሰስ ዶ?",
-    "deleteYes": "ደምስስ"
+    "deleteYes": "ደምስስ",
+    "testSms": "ናይ ፈተነ ኤስኤምኤስ ስደዲ",
+    "testCall": "ህዱእ ጻውዒት ፈትኒ",
+    "testSent": "ናብ ናይ ፈተነ ቁጽሪ ተላኢኹ። እዚ ስልኪ ዋላ ሓደ ድምጺ ከምዘየስመዐ ኣረጋግጺ።",
+    "testFailed": "ክለኣኽ ኣይከኣለን። ፍቓዳት ኤስኤምኤስን ስልክን ኣረጋግጺ።",
+    "testNeedsNumber": "ቅድም ናይ ፈተነ ቁጽሪ ዓቅቢ።",
+    "battery": "ባትሪ",
+    "batteryDesc": "ስልኪ ተዓጽዩ እንተሎ እውን SOS ክሰርሕ SafeHer ብድሕሪት ክሰርሕ ፍቐዲ።",
+    "batteryFix": "ብድሕሪት ክሰርሕ ፍቐድ",
+    "batteryOk": "SafeHer ብድሕሪት ክሰርሕ ይኽእል።"
+  },
+  "sms": {
+    "alert": "SafeHer SOS፦ ሓገዝ የድልየኒ ኣሎ። ዘለኽዎ ቦታ፦ {link} ህዱእ ጻውዒት ክበጽሓካ እዩ። ስቕ ኢልካ ስማዕ። መሊስካ ኣይትደውል።",
+    "alertNoLocation": "SafeHer SOS፦ ሓገዝ የድልየኒ ኣሎ። ህዱእ ጻውዒት ክበጽሓካ እዩ። ስቕ ኢልካ ስማዕ። መሊስካ ኣይትደውል።",
+    "safe": "SafeHer፦ ሕጂ ደሓን እየ። የቐንየለይ።"
   }
 }

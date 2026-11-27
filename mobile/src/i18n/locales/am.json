@@ -214,6 +214,20 @@
     "deleteAll": "ሁሉንም አጥፋ",
     "deleteAllDesc": "የ SafeHer መረጃን በሙሉ ከዚህ ስልክ ያጠፋል። እንደገና መመዝገብ ይኖርብሻል።",
     "deleteConfirm": "የ SafeHer መረጃን በሙሉ ከዚህ ስልክ ይጥፋ?",
-    "deleteYes": "አጥፋ"
+    "deleteYes": "አጥፋ",
+    "testSms": "የሙከራ ኤስኤምኤስ ላኪ",
+    "testCall": "ጸጥ ያለ ጥሪ ሞክሪ",
+    "testSent": "ወደ ሙከራ ቁጥሩ ተልኳል። ይህ ስልክ ምንም ድምጽ እንዳላሰማ አረጋግጪ።",
+    "testFailed": "መላክ አልተቻለም። የኤስኤምኤስ እና የስልክ ፈቃዶችን አረጋግጪ።",
+    "testNeedsNumber": "መጀመሪያ የሙከራ ቁጥር አስቀምጪ።",
+    "battery": "ባትሪ",
+    "batteryDesc": "ስልኩ ተቆልፎ እንኳን SOS እንዲሠራ SafeHer በጀርባ እንዲሠራ ፍቀጂ።",
+    "batteryFix": "በጀርባ እንዲሠራ ፍቀድ",
+    "batteryOk": "SafeHer በጀርባ መሥራት ይችላል።"
+  },
+  "sms": {
+    "alert": "SafeHer SOS፦ እርዳታ እፈልጋለሁ። ያለሁበት ቦታ፦ {link} ጸጥ ያለ ጥሪ ይደርስሃል። ዝም ብለህ አዳምጥ። መልሰህ አትደውል።",
+    "alertNoLocation": "SafeHer SOS፦ እርዳታ እፈልጋለሁ። ጸጥ ያለ ጥሪ ይደርስሃል። ዝም ብለህ አዳምጥ። መልሰህ አትደውል።",
+    "safe": "SafeHer፦ አሁን ደህና ነኝ። አመሰግናለሁ።"
   }
 }

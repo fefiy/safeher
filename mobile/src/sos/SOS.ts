@@ -22,7 +22,13 @@ export interface SosConfig {
   authToken: string;
   pin: string;
   testContactPhone: string | null;
+  /** SMS texts in her language. `{link}` is replaced by a Google Maps link. */
+  smsAlert?: string;
+  smsAlertNoLocation?: string;
+  smsSafe?: string;
 }
+
+export type SosNativeState = 'idle' | 'countdown' | 'active';
 
 interface NativeSosModule {
   start(config: SosConfig): Promise<void>;
@@ -32,7 +38,12 @@ interface NativeSosModule {
   imSafe(pin: string): Promise<boolean>;
   setVoiceTriggerEnabled(enabled: boolean): Promise<void>;
   enrollCodeWord(): Promise<boolean>;
-  isAvailable?(): boolean;
+  getState(): Promise<SosNativeState>;
+  reset(): Promise<void>;
+  testSms(number: string): Promise<boolean>;
+  testCall(number: string): Promise<boolean>;
+  openBatterySettings(): Promise<boolean>;
+  isIgnoringBatteryOptimizations(): Promise<boolean>;
 }
 
 const native: NativeSosModule | undefined = NativeModules.SosModule;
@@ -102,6 +113,26 @@ const stub: NativeSosModule = {
   async enrollCodeWord() {
     return false;
   },
+  async getState() {
+    return stubActive ? 'active' : stubTimer ? 'countdown' : 'idle';
+  },
+  async reset() {
+    stubClearTimer();
+    stubActive = false;
+    stubPin = '';
+  },
+  async testSms() {
+    return false;
+  },
+  async testCall() {
+    return false;
+  },
+  async openBatterySettings() {
+    return false;
+  },
+  async isIgnoringBatteryOptimizations() {
+    return true;
+  },
 };
 
 const impl = native ?? stub;
@@ -109,13 +140,26 @@ const impl = native ?? stub;
 export const SOS = {
   /** True once Track B's Kotlin module is in the build. */
   isNative: Boolean(native),
-  start: (config: SosConfig) => impl.start(config),
+  async start(config: SosConfig) {
+    await impl.start(config);
+    // Reopening the app during an alert: show the "I'm safe" panel again.
+    if ((await impl.getState()) === 'active') {
+      emit({ type: 'started', trigger: 'button' });
+    }
+  },
   setContacts: (contacts: StoredContact[]) => impl.setContacts(contacts),
   trigger: (trigger: AlertTrigger = 'button') => impl.trigger(trigger),
   cancel: (pin: string) => impl.cancel(pin),
   imSafe: (pin: string) => impl.imSafe(pin),
   setVoiceTriggerEnabled: (enabled: boolean) => impl.setVoiceTriggerEnabled(enabled),
   enrollCodeWord: () => impl.enrollCodeWord(),
+  /** "Delete everything": stops the service and wipes its config. */
+  reset: () => impl.reset(),
+  /** B1 test: silent SMS / silent call to a practice number (never 991). */
+  testSms: (number: string) => impl.testSms(number),
+  testCall: (number: string) => impl.testCall(number),
+  openBatterySettings: () => impl.openBatterySettings(),
+  isIgnoringBatteryOptimizations: () => impl.isIgnoringBatteryOptimizations(),
   addListener(listener: Listener) {
     listeners.add(listener);
     return () => {

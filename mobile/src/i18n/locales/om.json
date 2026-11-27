@@ -214,6 +214,20 @@
     "deleteAll": "Hunda haqi",
     "deleteAllDesc": "Odeeffannoo SafeHer hunda bilbila kana irraa haqa. Irra deebi'ii galmaa'uu qabda.",
     "deleteConfirm": "Odeeffannoon SafeHer hundi bilbila kana irraa haa haqamu?",
-    "deleteYes": "Haqi"
+    "deleteYes": "Haqi",
+    "testSms": "SMS yaalii ergi",
+    "testCall": "Bilbila callisaa yaali",
+    "testSent": "Lakkoofsa yaaliitti ergameera. Bilbilli kun sagalee akka hin baasne mirkaneessi.",
+    "testFailed": "Erguu hin dandeenye. Hayyama SMS fi bilbilaa mirkaneessi.",
+    "testNeedsNumber": "Dura lakkoofsa yaalii olkaa'i.",
+    "battery": "Baatirii",
+    "batteryDesc": "Bilbilli cufamee illee SOS akka hojjetuuf SafeHer duubaan akka hojjetu hayyami.",
+    "batteryFix": "Duubaan akka hojjetu hayyami",
+    "batteryOk": "SafeHer duubaan hojjechuu danda'a."
+  },
+  "sms": {
+    "alert": "SafeHer SOS: Gargaarsan barbaada. Bakki ani jiru: {link} Bilbila callisaa ni argatta. Callisii dhaggeeffadhu. Deebisii hin bilbilin.",
+    "alertNoLocation": "SafeHer SOS: Gargaarsan barbaada. Bilbila callisaa ni argatta. Callisii dhaggeeffadhu. Deebisii hin bilbilin.",
+    "safe": "SafeHer: Amma nagaan jira. Galatoomi."
   }
 }

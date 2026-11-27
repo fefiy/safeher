@@ -21,7 +21,8 @@ const GROUPS: Record<PermissionGroup, Permission[]> = {
   location: [A.ACCESS_FINE_LOCATION, A.ACCESS_BACKGROUND_LOCATION],
   microphone: [A.RECORD_AUDIO],
   sms: [A.SEND_SMS],
-  phone: [A.CALL_PHONE],
+  // READ_PHONE_STATE lets the SOS service see when a call ends, to call the next contact.
+  phone: [A.CALL_PHONE, A.READ_PHONE_STATE],
 };
 
 function toStatus(result: string): GroupStatus {

@@ -214,6 +214,20 @@
     "deleteAll": "Delete everything",
     "deleteAllDesc": "Removes all SafeHer data from this phone. You will need to sign up again.",
     "deleteConfirm": "Delete all SafeHer data from this phone?",
-    "deleteYes": "Delete"
+    "deleteYes": "Delete",
+    "testSms": "Send test SMS",
+    "testCall": "Test silent call",
+    "testSent": "Sent to the test number. Check that this phone made no sound.",
+    "testFailed": "Could not send. Check the SMS and phone permissions.",
+    "testNeedsNumber": "Save a test number first.",
+    "battery": "Battery",
+    "batteryDesc": "Allow SafeHer to run in the background so SOS works with the phone locked.",
+    "batteryFix": "Allow background",
+    "batteryOk": "SafeHer can run in the background."
+  },
+  "sms": {
+    "alert": "SafeHer SOS: I need help. My location: {link} You will receive a silent call. Stay quiet and listen. Do not call back.",
+    "alertNoLocation": "SafeHer SOS: I need help. You will receive a silent call. Stay quiet and listen. Do not call back.",
+    "safe": "SafeHer: I am safe now. Thank you."
   }
 }

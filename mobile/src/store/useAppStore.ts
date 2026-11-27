@@ -53,6 +53,9 @@ function startSos(session: StoredSession, settings: StoredSettings) {
     authToken: session.token,
     pin: session.pin,
     testContactPhone: settings.testContactPhone,
+    smsAlert: i18n.t('sms.alert'),
+    smsAlertNoLocation: i18n.t('sms.alertNoLocation'),
+    smsSafe: i18n.t('sms.safe'),
   }).catch(() => {});
   SOS.setContacts(session.contacts).catch(() => {});
   SOS.setVoiceTriggerEnabled(settings.voiceTriggerEnabled).catch(() => {});
@@ -124,13 +127,15 @@ export const useAppStore = create<AppState>((set, get) => ({
       await SOS.setVoiceTriggerEnabled(patch.voiceTriggerEnabled);
     }
     const session = get().session;
-    if (session && patch.testContactPhone !== undefined) {
+    // Restart so the service gets the new test number or the SMS texts in the new language.
+    if (session && (patch.testContactPhone !== undefined || patch.language)) {
       startSos(session, next);
     }
     set({ settings: next });
   },
 
   async wipeEverything() {
+    await SOS.reset().catch(() => {});
     await secureStore.wipeAll();
     setAuthToken(null);
     await i18n.changeLanguage(DEFAULT_SETTINGS.language);

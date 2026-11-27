@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Alert, Switch, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { api, errorCode } from '../api/client';
@@ -36,6 +36,30 @@ export function SosSettingsScreen(_props: AppScreenProps<'SosSettings'>) {
   const [testPhone, setTestPhone] = useState(settings.testContactPhone ?? '');
   const [testError, setTestError] = useState<string | null>(null);
   const [enrollMsg, setEnrollMsg] = useState<string | null>(null);
+  const [testMsg, setTestMsg] = useState<string | null>(null);
+  const [batteryOk, setBatteryOk] = useState(true);
+
+  useEffect(() => {
+    SOS.isIgnoringBatteryOptimizations()
+      .then(setBatteryOk)
+      .catch(() => {});
+  }, []);
+
+  /** B1: silent SMS / call to the saved test number only. */
+  const runTest = async (kind: 'sms' | 'call') => {
+    const number = settings.testContactPhone;
+    if (!number) {
+      setTestMsg(t('settings.testNeedsNumber'));
+      return;
+    }
+    const ok = kind === 'sms' ? await SOS.testSms(number) : await SOS.testCall(number);
+    setTestMsg(ok ? t('settings.testSent') : t('settings.testFailed'));
+  };
+
+  const fixBattery = async () => {
+    await SOS.openBatterySettings();
+    setBatteryOk(await SOS.isIgnoringBatteryOptimizations());
+  };
 
   const saveContacts = async () => {
     const result = validateContacts(drafts);
@@ -136,9 +160,32 @@ export function SosSettingsScreen(_props: AppScreenProps<'SosSettings'>) {
               label={settings.testContactPhone ? `✓ ${t('settings.saved')}` : t('common.save')}
               onPress={saveTestPhone}
             />
+            {SOS.isNative ? (
+              <View className="mt-3 flex-row">
+                <View className="mr-2 flex-1">
+                  <Button small variant="secondary" label={t('settings.testSms')} onPress={() => runTest('sms')} />
+                </View>
+                <View className="flex-1">
+                  <Button small variant="secondary" label={t('settings.testCall')} onPress={() => runTest('call')} />
+                </View>
+              </View>
+            ) : null}
+            {testMsg ? <Text className="mt-2 text-xs text-ink-muted">{testMsg}</Text> : null}
           </View>
         ) : null}
       </Card>
+
+      {SOS.isNative ? (
+        <>
+          <SectionLabel text={t('settings.battery')} />
+          <Card>
+            <Text className="mb-3 text-xs text-ink-muted">
+              {batteryOk ? t('settings.batteryOk') : t('settings.batteryDesc')}
+            </Text>
+            {!batteryOk ? <Button small label={t('settings.batteryFix')} onPress={fixBattery} /> : null}
+          </Card>
+        </>
+      ) : null}
 
       <SectionLabel text={t('settings.voiceTrigger')} />
       <Card>
