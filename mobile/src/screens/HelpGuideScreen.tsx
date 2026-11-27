@@ -1,17 +1,22 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { FlatList, Pressable, Text, TextInput, View } from 'react-native';
+import { ActivityIndicator, FlatList, Pressable, Text, TextInput, View } from 'react-native';
+import { MapPin, Mic, SendHorizontal, Square } from 'lucide-react-native';
+import { Icon } from '../components/Icon';
 import { useTranslation } from 'react-i18next';
 import type { GeoPoint, GuideMessage, Service } from '../api/contract';
 import { api, errorCode } from '../api/client';
 import { Screen } from '../components/Screen';
 import { SosButton } from '../components/SosButton';
-import { Button, ErrorText } from '../components/ui';
+import { ErrorText } from '../components/ui';
 import { APP_CONFIG } from '../config';
 import type { AppScreenProps } from '../navigation/types';
 import { useAppStore } from '../store/useAppStore';
 import { useTheme } from '../theme/useTheme';
 import { getCurrentLocation } from '../utils/location';
 import { useVoiceNote } from '../utils/useVoiceNote';
+
+/** One tap answers for the first message, so she doesn't have to find words. */
+const QUICK_REPLIES = ['notSafe', 'hurt', 'legal', 'talk', 'leave'] as const;
 
 interface ChatItem extends GuideMessage {
   id: string;
@@ -120,10 +125,11 @@ export function HelpGuideScreen({ navigation }: AppScreenProps<'HelpGuide'>) {
                   key={id}
                   onPress={() => navigation.navigate('ServicesMap', { focusServiceId: id })}
                   accessibilityRole="button"
-                  className="mb-2 mr-2 rounded-full border border-brand bg-brand-soft px-3 py-2 active:opacity-80"
+                  className="mb-2 mr-2 min-h-[40px] max-w-full flex-row items-center rounded-full border border-brand bg-brand-soft px-3 py-2 active:opacity-80"
                 >
-                  <Text className="text-xs font-semibold text-brand" numberOfLines={1}>
-                    {services[id]?.name ?? t('home.map')} ›
+                  <Icon as={MapPin} size={14} color="brand" />
+                  <Text className="ml-1.5 shrink text-xs font-semibold text-brand" numberOfLines={1}>
+                    {services[id]?.name ?? t('home.map')}
                   </Text>
                 </Pressable>
               ))}
@@ -164,9 +170,17 @@ export function HelpGuideScreen({ navigation }: AppScreenProps<'HelpGuide'>) {
               accessibilityLabel={t('report.voiceNote')}
               className={`mr-2 h-12 w-12 items-center justify-center rounded-full ${
                 voice.state === 'recording' ? 'bg-sos' : 'bg-surface-muted'
-              } ${micBusy ? 'opacity-50' : ''}`}
+              } ${micBusy ? 'opacity-50' : 'active:opacity-80'}`}
             >
-              <Text className="text-lg">{voice.state === 'recording' ? '■' : '🎙'}</Text>
+              {micBusy ? (
+                <ActivityIndicator size="small" color={colors.ink} />
+              ) : (
+                <Icon
+                  as={voice.state === 'recording' ? Square : Mic}
+                  size={20}
+                  color={voice.state === 'recording' ? '#FFFFFF' : 'ink'}
+                />
+              )}
             </Pressable>
             <TextInput
               value={text}
@@ -175,9 +189,20 @@ export function HelpGuideScreen({ navigation }: AppScreenProps<'HelpGuide'>) {
               placeholderTextColor={colors.inkMuted}
               accessibilityLabel={t('guide.placeholder')}
               multiline
-              className="mr-2 max-h-28 flex-1 rounded-3xl border border-line bg-surface px-4 py-3 text-sm text-ink"
+              className="mr-2 max-h-28 min-h-[48px] flex-1 rounded-3xl border border-line bg-surface px-4 py-3 text-[15px] text-ink"
             />
-            <Button label={t('common.send')} onPress={() => send(text)} loading={busy} disabled={!text.trim()} />
+            <Pressable
+              onPress={() => send(text)}
+              disabled={busy || !text.trim()}
+              accessibilityRole="button"
+              accessibilityLabel={t('common.send')}
+              accessibilityState={{ disabled: busy || !text.trim(), busy }}
+              className={`h-12 w-12 items-center justify-center rounded-full bg-brand ${
+                busy || !text.trim() ? 'opacity-40' : 'active:opacity-80'
+              }`}
+            >
+              <Icon as={SendHorizontal} size={20} color="brandFg" />
+            </Pressable>
           </View>
         </View>
       }
@@ -190,6 +215,31 @@ export function HelpGuideScreen({ navigation }: AppScreenProps<'HelpGuide'>) {
         contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 12 }}
         onContentSizeChange={() => list.current?.scrollToEnd({ animated: true })}
         keyboardShouldPersistTaps="handled"
+        ListFooterComponent={
+          busy ? (
+            <View className="mb-3 flex-row items-center self-start rounded-3xl rounded-bl-md border border-line bg-surface px-4 py-3">
+              <ActivityIndicator size="small" color={colors.lavender} />
+              <Text className="ml-2 text-xs text-ink-muted">{t('guide.typing')}</Text>
+            </View>
+          ) : items.length === 1 ? (
+            <View className="mt-1 flex-row flex-wrap" accessibilityLabel={t('guide.title')}>
+              {QUICK_REPLIES.map((key) => (
+                <Pressable
+                  key={key}
+                  onPress={() => send(t(`guide.quick.${key}`))}
+                  accessibilityRole="button"
+                  className={`mb-2 mr-2 min-h-[40px] justify-center rounded-full border px-4 py-2 active:opacity-80 ${
+                    key === 'notSafe' ? 'border-sos bg-sos-soft' : 'border-line bg-surface'
+                  }`}
+                >
+                  <Text className={`text-[13px] font-semibold ${key === 'notSafe' ? 'text-sos' : 'text-ink'}`}>
+                    {t(`guide.quick.${key}`)}
+                  </Text>
+                </Pressable>
+              ))}
+            </View>
+          ) : undefined
+        }
       />
     </Screen>
   );

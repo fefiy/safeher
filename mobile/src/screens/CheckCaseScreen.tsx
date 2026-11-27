@@ -106,6 +106,11 @@ export function CheckCaseScreen({ route }: AppScreenProps<'CheckCase'>) {
                   {t(`map.categories.${r.serviceCategory}`)} · {date(r.updatedAt)}
                 </Text>
                 <StatusSteps status={r.status} />
+                {r.note ? (
+                  <View className="mt-3 rounded-2xl bg-surface-muted px-3 py-2.5">
+                    <Text className="text-sm leading-5 text-ink">{r.note}</Text>
+                  </View>
+                ) : null}
               </Card>
             ))
           )}

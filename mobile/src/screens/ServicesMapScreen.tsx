@@ -1,11 +1,27 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Linking, Pressable, ScrollView, Text, View } from 'react-native';
 import { Camera, Map, Marker, UserLocation, type CameraRef } from '@maplibre/maplibre-react-native';
+import {
+  ChevronRight,
+  Clock,
+  HandHeart,
+  HeartHandshake,
+  HeartPulse,
+  LocateFixed,
+  MapPin,
+  Navigation,
+  Phone,
+  Scale,
+  ShieldHalf,
+  X,
+  type LucideIcon,
+} from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
+import { Icon } from '../components/Icon';
 import type { GeoPoint, Service, ServiceCategory } from '../api/contract';
 import { api, errorCode } from '../api/client';
 import { Screen } from '../components/Screen';
-import { Button, Card, Chip, ErrorText, TextField } from '../components/ui';
+import { Banner, Button, Card, Chip, ErrorText, TextField } from '../components/ui';
 import { APP_CONFIG } from '../config';
 import type { AppScreenProps } from '../navigation/types';
 import { useTheme } from '../theme/useTheme';
@@ -14,6 +30,20 @@ import { getCurrentLocation } from '../utils/location';
 import { normalizeCaseCode } from '../utils/validation';
 
 const CATEGORIES: ServiceCategory[] = ['health', 'legal', 'psychosocial', 'protection'];
+
+const CATEGORY_ICON: Record<ServiceCategory, LucideIcon> = {
+  health: HeartPulse,
+  legal: Scale,
+  psychosocial: HeartHandshake,
+  protection: ShieldHalf,
+};
+
+const CATEGORY_BG: Record<ServiceCategory, string> = {
+  health: 'bg-brand-soft',
+  legal: 'bg-lavender-soft',
+  psychosocial: 'bg-mint-soft',
+  protection: 'bg-peach-soft',
+};
 
 const CATEGORY_COLOR: Record<ServiceCategory, 'brand' | 'lavender' | 'mint' | 'peach'> = {
   health: 'brand',
@@ -69,6 +99,15 @@ export function ServicesMapScreen({ navigation, route }: AppScreenProps<'Service
     load();
   }, [load]);
 
+  const recenter = async () => {
+    const loc = await getCurrentLocation();
+    if (loc) {
+      setPoint(loc);
+      setHasLocation(true);
+      camera.current?.easeTo({ center: [loc.lng, loc.lat], zoom: 14, duration: 500 });
+    }
+  };
+
   const select = (s: Service) => {
     setSelected(s);
     camera.current?.easeTo({ center: [s.location.lng, s.location.lat], zoom: 14, duration: 500 });
@@ -104,6 +143,14 @@ export function ServicesMapScreen({ navigation, route }: AppScreenProps<'Service
             </Marker>
           ))}
         </Map>
+        <Pressable
+          onPress={recenter}
+          accessibilityRole="button"
+          accessibilityLabel={t('map.recenter')}
+          className="absolute bottom-3 right-3 h-11 w-11 items-center justify-center rounded-full border border-line bg-surface active:opacity-80"
+        >
+          <Icon as={LocateFixed} size={20} color="brand" />
+        </Pressable>
       </View>
 
       <View className="px-5 pt-3">
@@ -112,6 +159,7 @@ export function ServicesMapScreen({ navigation, route }: AppScreenProps<'Service
           {CATEGORIES.map((c) => (
             <Chip
               key={c}
+              icon={CATEGORY_ICON[c]}
               label={t(`map.categories.${c}`)}
               selected={category === c}
               onPress={() => setCategory(c)}
@@ -123,13 +171,15 @@ export function ServicesMapScreen({ navigation, route }: AppScreenProps<'Service
       <ScrollView className="flex-1 px-5" contentContainerStyle={{ paddingBottom: 24 }}>
         {loading ? <ActivityIndicator className="mt-6" color={colors.brand} /> : null}
         {error ? (
-          <View className="mt-4">
-            <ErrorText text={error} />
-            <Button small variant="secondary" label={t('common.retry')} onPress={load} />
+          <View className="mt-3">
+            <Banner text={error} actionLabel={t('common.retry')} onAction={load} />
           </View>
         ) : null}
         {!loading && !error && services.length === 0 ? (
-          <Text className="mt-6 text-center text-sm text-ink-muted">{t('map.noServices')}</Text>
+          <View className="mt-8 items-center">
+            <Icon as={MapPin} size={28} color="inkMuted" />
+            <Text className="mt-2 text-center text-sm text-ink-muted">{t('map.noServices')}</Text>
+          </View>
         ) : null}
 
         {selected ? (
@@ -146,12 +196,11 @@ export function ServicesMapScreen({ navigation, route }: AppScreenProps<'Service
               key={s.id}
               onPress={() => select(s)}
               accessibilityRole="button"
-              className="mb-2 flex-row items-center rounded-2xl border border-line bg-surface p-3 active:opacity-80"
+              className="mb-2 min-h-[64px] flex-row items-center rounded-2xl border border-line bg-surface p-3 active:bg-surface-muted"
             >
-              <View
-                className="mr-3 h-3 w-3 rounded-full"
-                style={{ backgroundColor: colors[CATEGORY_COLOR[s.category]] }}
-              />
+              <View className={`mr-3 h-10 w-10 items-center justify-center rounded-xl ${CATEGORY_BG[s.category]}`}>
+                <Icon as={CATEGORY_ICON[s.category]} size={18} color={CATEGORY_COLOR[s.category]} />
+              </View>
               <View className="flex-1">
                 <Text className="text-sm font-semibold text-ink" numberOfLines={1}>
                   {s.name}
@@ -161,7 +210,7 @@ export function ServicesMapScreen({ navigation, route }: AppScreenProps<'Service
                   {s.distanceMeters != null ? ` · ${formatDistance(s.distanceMeters)}` : ''}
                 </Text>
               </View>
-              <Text className="text-lg text-ink-muted">›</Text>
+              <Icon as={ChevronRight} size={20} color="inkMuted" />
             </Pressable>
           ))
         )}
@@ -228,27 +277,35 @@ function ServiceCard({
           </Text>
         </View>
         <Pressable onPress={onClose} accessibilityRole="button" accessibilityLabel={t('common.close')} hitSlop={10}>
-          <Text className="text-lg text-ink-muted">✕</Text>
+          <Icon as={X} size={20} color="inkMuted" />
         </Pressable>
       </View>
-      <Text className="mt-3 text-sm text-ink">{service.address}</Text>
-      <Text className="mt-1 text-xs text-ink-muted">
-        {t('map.hours')}: {service.hours}
-      </Text>
-      <Text className="mt-1 text-xs text-ink-muted">{service.phone}</Text>
+      <View className="mt-3 flex-row items-start">
+        <View className="mr-2 mt-0.5"><Icon as={MapPin} size={14} color="inkMuted" /></View>
+        <Text className="flex-1 text-sm text-ink">{service.address}</Text>
+      </View>
+      {service.hours ? (
+        <View className="mt-1.5 flex-row items-center">
+          <View className="mr-2"><Icon as={Clock} size={14} color="inkMuted" /></View>
+          <Text className="text-xs text-ink-muted">{service.hours}</Text>
+        </View>
+      ) : null}
 
       <View className="mt-4 flex-row">
         <View className="mr-2 flex-1">
           <Button
             variant="secondary"
-            label={`☎ ${t('common.call')}`}
+            icon={Phone}
+            label={t('common.call')}
+            accessibilityLabel={`${t('common.call')} ${service.name}`}
             onPress={() => Linking.openURL(`tel:${service.phone}`)}
           />
         </View>
         <View className="flex-1">
           <Button
             variant="secondary"
-            label={`➜ ${t('common.directions')}`}
+            icon={Navigation}
+            label={t('common.directions')}
             onPress={() => Linking.openURL(directionsUrl(service.location))}
           />
         </View>
@@ -275,11 +332,11 @@ function ServiceCard({
             />
           ) : null}
           <ErrorText text={error} />
-          <Button label={t('common.requestHelp')} onPress={send} loading={busy} />
+          <Button icon={HandHeart} label={t('common.requestHelp')} onPress={send} loading={busy} />
         </View>
       ) : (
         <View className="mt-2">
-          <Button label={t('common.requestHelp')} onPress={() => setRequesting(true)} />
+          <Button icon={HandHeart} label={t('common.requestHelp')} onPress={() => setRequesting(true)} />
         </View>
       )}
     </Card>
