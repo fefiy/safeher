@@ -67,6 +67,14 @@ Test it with **SOS settings → Test mode**: save a teammate's number, then use 
 - Tests: `cd web && npm test`.
 - Point the app at it: `USE_MOCK_API=false` and `API_BASE_URL=http://<laptop-ip>:3000` in `mobile/.env`.
 
+### Dashboard and tracking page (Track D)
+
+- Caseworker dashboard: `/dashboard` (cases inbox, case page with status and evidence, live alerts map). Tracking page for trusted contacts: `/t/[token]`.
+- Try it without Supabase: set `DASHBOARD_DEMO=true` in `web/.env`, run `npm run dev`, open `http://localhost:3000/dashboard` (any email/password) and `http://localhost:3000/t/demo-track-token-01`.
+- Add a staff member: create the user in Supabase → Authentication, then in the SQL editor:
+  `insert into staff (id, service_id, email, role) values ('<auth user id>', (select id from services where slug = '<service slug>'), '<email>', 'caseworker');`
+- Services list: `npm run export:osm` writes unchecked OpenStreetMap places to `docs/services.candidates.json`. Check each one, copy 20–30 good ones into `docs/services.json`, then `npm run seed:services`.
+
 ## Theme & design tokens
 
 Both `web/` and `mobile/` use centralized pastel theme variables with full Light and Dark mode support:

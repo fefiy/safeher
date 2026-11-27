@@ -264,7 +264,7 @@ Read docs/SPEC.md first. In web/, add POST /api/stt that sends an uploaded audio
 **Uses:** Next.js pages in `web/`, Tailwind + shadcn/ui, Supabase Auth (staff login), Supabase Realtime (live updates), maplibre-gl with OpenFreeMap, Overpass Turbo (overpass-turbo.eu) for OpenStreetMap data.
 
 ### D1. Services data and translations
-- [ ] Export police stations, hospitals and clinics in Addis Ababa from Overpass Turbo.
+- [x] Export police stations, hospitals and clinics in Addis Ababa from Overpass Turbo. *(`npm run export:osm` → `docs/services.candidates.json`, 262 unchecked places)*
 - [ ] Add by hand: one-stop centers, legal aid offices, counseling centers, shelters, women's associations.
 - [ ] Check each place: name, category, address, phone, opening hours, GPS point; keep 20–30 good ones in `docs/services.json`.
 - [ ] Write all app text in English, then get Amharic, Afaan Oromo and Tigrinya versions checked by native speakers (`en.json`, `am.json`, `om.json`, `ti.json`).
@@ -272,10 +272,10 @@ Read docs/SPEC.md first. In web/, add POST /api/stt that sends an uploaded audio
 **Done when:** `docs/services.json` and the four language files are in the repo.
 
 ### D2. Caseworker dashboard
-- [ ] Staff login with Supabase Auth; each staff account belongs to one service.
-- [ ] Reports inbox: urgency, type, date, status; filter by status.
-- [ ] Case page: report text, evidence, audio player, status (Received → Contacted → Supported → Closed), notes.
-- [ ] Live alerts page: map with active alerts, location trail, audio as it arrives, "I'm safe" status, updated live with Supabase Realtime.
+- [x] Staff login with Supabase Auth; each staff account belongs to one service. *(built; try it with DASHBOARD_DEMO=true; not yet run against Supabase)*
+- [x] Reports inbox: urgency, type, date, status; filter by status. *(built; try it with DASHBOARD_DEMO=true; not yet run against Supabase)*
+- [x] Case page: report text, evidence, audio player, status (Received → Contacted → Supported → Closed), notes. *(built; try it with DASHBOARD_DEMO=true; not yet run against Supabase)*
+- [x] Live alerts page: map with active alerts, location trail, audio as it arrives, "I'm safe" status, updated live with Supabase Realtime. *(built; try it with DASHBOARD_DEMO=true; not yet run against Supabase)*
 
 **Prompt:**
 ```text
@@ -285,9 +285,9 @@ Read docs/SPEC.md first. In web/ (Next.js App Router, Tailwind, shadcn/ui), add 
 **Done when:** a report sent from the phone appears in the inbox, and changing its status shows on the phone's case check.
 
 ### D3. Live tracking page
-- [ ] Public page `/t/[token]` that shows one alert's live location on a map for trusted contacts.
-- [ ] Shows "She is safe" when the alert ends, and the link stops working after that.
-- [ ] No other data about her on the page.
+- [x] Public page `/t/[token]` that shows one alert's live location on a map for trusted contacts. *(built; try it with DASHBOARD_DEMO=true; not yet run against Supabase)*
+- [x] Shows "She is safe" when the alert ends, and the link stops working after that. *(built; try it with DASHBOARD_DEMO=true; not yet run against Supabase)*
+- [x] No other data about her on the page.
 
 **Prompt:**
 ```text
