@@ -8,7 +8,7 @@ import { ApiError } from './http';
  *  - Speech-to-text: Scribe, POST /api/v1/scribe/transcribe?language=am|om|ti|en,
  *    multipart field `audio`, transcript at data.text.
  *  - Chat: POST /api/v1/chat_generate {prompt, target_language: am|om, system,
- *    conversation_history, generation_config}, reply at response_text.
+ *    conversation_history, generation_config}, reply at data.response_text.
  * Auth header: x-api-key.
  */
 const BASE = 'https://api.addisassistant.com/api/v1';
@@ -69,6 +69,7 @@ export async function addisChat(opts: {
     throw new ApiError('upstream');
   }
   if (!res.ok) throw new ApiError('upstream');
-  const body = (await res.json()) as { response_text?: string };
-  return (body.response_text ?? '').trim();
+  // Live API wraps the reply: {status, data: {response_text}}; older docs show it at the top level.
+  const body = (await res.json()) as { response_text?: string; data?: { response_text?: string } };
+  return (body.data?.response_text ?? body.response_text ?? '').trim();
 }

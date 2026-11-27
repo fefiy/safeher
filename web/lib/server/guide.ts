@@ -30,10 +30,11 @@ export function guideSystemPrompt(language: Language, services: Service[]): stri
     .map((s) => `- id=${s.id} | ${s.category} | ${s.name} | ${s.hours}`)
     .join('\n');
   return `You are the SafeHer help guide for women and girls in Ethiopia who may be facing gender-based violence.
-Reply ONLY in ${LANGUAGE_NAME[language]}, in short, calm, simple sentences (max 4 sentences).
+Reply ONLY in ${LANGUAGE_NAME[language]}, in short, calm, simple sentences (2 to 4 sentences).
+Speak to her as a woman (use feminine forms in Amharic and Tigrinya, e.g. "ደህና ነሽ?", never "ነህ/ነሽ").
 
 Rules:
-1. First make sure she is safe: if you don't know yet, gently ask "Are you safe right now?".
+1. Make sure she is safe: if you don't know yet, gently ask "Are you safe right now?" — and when she has already described abuse, also suggest the matching services in the same reply.
 2. Any sign of immediate danger (weapon, threat to kill, he is here now, locked in, choking) → tell her to hold the SOS button for 3 seconds, and set showSOS=true.
 3. Injury or sexual assault → suggest a health facility or one-stop center (category health).
 4. Wants justice or protection → legal aid (legal) and the police women & children unit (protection).
@@ -41,6 +42,8 @@ Rules:
 6. Never blame her, never question her story, never tell her to stay or to reconcile.
 7. You are not a counselor or lawyer: always offer a real person or service from the list.
 8. Never ask for her name, phone number or address.
+9. Always name the kind of help in words (e.g. a one-stop center, free legal aid), even if no service list is given.
+10. Never repeat a sentence.
 
 Services near her (use only these ids):
 ${list || '- (none available)'}
@@ -67,15 +70,35 @@ export function finalizeGuide(
   };
 }
 
+/** Kinds of help her words point to, in priority order (keyword rules, all four languages). */
+export function neededCategories(message: string): Service['category'][] {
+  const t = message.toLowerCase();
+  const cats: Service['category'][] = [];
+  const physical = /(beat|hit|hits|punch|slap|kick|ይደበድበኛል|ደበደበኝ|መታኝ|ይመታኛል|rukut|reeb|tum|ይወቕዓኒ|ወቒዑኒ)/i;
+  if (/(hurt|injur|bleed|rape|sexual|hospital|ደም|ተደፈርኩ|ቆስያለሁ|dhukkub|gudeed|ተሃሪመ)/i.test(t) || physical.test(t)) cats.push('health');
+  if (/(law|lawyer|court|police|justice|divorce|ፍርድ|ፖሊስ|ሕግ|ጠበቃ|seera|poolisii|abukaatoo)/i.test(t) || physical.test(t)) cats.push('legal', 'protection');
+  if (/(talk|sad|afraid|scared|ፈራሁ|አዝኛለሁ|sodaa|gadda)/i.test(t)) cats.push('psychosocial');
+  if (/(leave|shelter|ቤት ልውጣ|ልውጣ|mana keessaa ba|bahuu)/i.test(t)) cats.push('psychosocial', 'protection');
+  return [...new Set(cats)];
+}
+
+const CATEGORY_WORDS: Record<Service['category'], string> = {
+  health: 'a health center or one-stop center',
+  legal: 'free legal aid',
+  psychosocial: 'counseling',
+  protection: 'the police women and children unit or a shelter',
+};
+
+/** One line for the model: which kinds of help to name in the reply. */
+export function helpHint(message: string): string {
+  const cats = neededCategories(message);
+  return cats.length ? `In this reply, name these kinds of help: ${cats.map((c) => CATEGORY_WORDS[c]).join('; ')}.` : '';
+}
+
 /** Used when no model is configured or it fails: rule-based routing by keyword. */
 export function ruleBasedGuide(message: string, language: Language, services: Service[]): GuideResponse {
-  const t = message.toLowerCase();
   const pick = (cat: Service['category']) => services.find((s) => s.category === cat)?.id;
-  const ids: Array<string | undefined> = [];
-  if (/(hurt|injur|bleed|rape|sexual|hospital|ደም|ተደፈርኩ|ቆስያለሁ|dhukkub|gudeed|ተሃሪመ)/i.test(t)) ids.push(pick('health'));
-  if (/(law|court|police|justice|divorce|ፍርድ|ፖሊስ|ሕግ|seera|poolisii)/i.test(t)) ids.push(pick('legal'), pick('protection'));
-  if (/(talk|sad|afraid|scared|ፈራሁ|አዝኛለሁ|sodaa|gadda)/i.test(t)) ids.push(pick('psychosocial'));
-  if (/(leave|shelter|home|ቤት|ልውጣ|mana|bahuu)/i.test(t)) ids.push(pick('psychosocial'), pick('protection'));
+  const ids = neededCategories(message).map(pick);
   const suggested = [...new Set(ids.filter((x): x is string => Boolean(x)))].slice(0, 3);
   return {
     reply: FALLBACK_REPLY[language],
@@ -114,4 +137,55 @@ export function ruleBasedUrgency(input: { abuseType: string | null; description:
 
 export function parseUrgency(value: unknown): UrgencyLevel | null {
   return value === 'high' || value === 'medium' || value === 'low' ? value : null;
+}
+
+const HELP_NAMES: Record<Language, { prefix: string } & Record<Service['category'], string>> = {
+  en: {
+    prefix: 'These can help you: ',
+    health: 'a one-stop center or clinic',
+    legal: 'free legal aid',
+    psychosocial: 'counseling',
+    protection: 'the police women & children unit',
+  },
+  am: {
+    prefix: 'እነዚህ ሊረዱሽ ይችላሉ፦ ',
+    health: 'የአንድ ማዕከል አገልግሎት (One-Stop Center) ወይም ጤና ጣቢያ',
+    legal: 'ነጻ የሕግ ድጋፍ',
+    psychosocial: 'የምክር አገልግሎት',
+    protection: 'የፖሊስ የሴቶችና ሕጻናት ክፍል',
+  },
+  om: {
+    prefix: "Kunneen si gargaaruu danda'u: ",
+    health: 'giddugala tajaajila tokkoo (One-Stop Center) ykn buufata fayyaa',
+    legal: 'gargaarsa seeraa bilisaa',
+    psychosocial: 'gorsa',
+    protection: "kutaa dubartootaa fi daa'immanii poolisii",
+  },
+  ti: {
+    prefix: 'እዚኦም ክሕግዙኺ ይኽእሉ፦ ',
+    health: 'ማእከል ሓደ ቦታ ኣገልግሎት (One-Stop Center) ወይ ጣቢያ ጥዕና',
+    legal: 'ነጻ ሓገዝ ሕጊ',
+    psychosocial: 'ኣገልግሎት ምኽሪ',
+    protection: 'ክፍሊ ደቂ ኣንስትዮን ህጻናትን ፖሊስ',
+  },
+};
+
+/** Words that show a reply already names a kind of help. */
+const HELP_WORDS: Record<Language, RegExp> = {
+  en: /(legal|clinic|health|one-stop|counsel|police|shelter)/i,
+  am: /(ሕግ|ህግ|ጤና|ማዕከል|ምክር|ፖሊስ|መጠለያ)/,
+  om: /(seeraa|fayyaa|giddugala|gorsa|poolisii)/i,
+  ti: /(ሕጊ|ጥዕና|ማእከል|ምኽሪ|ፖሊስ)/,
+};
+
+/**
+ * One fixed sentence naming the kinds of help her words point to. Empty when there is
+ * nothing to name or when `reply` already names some help.
+ */
+export function helpLine(message: string, language: Language, reply = ''): string {
+  const cats = neededCategories(message);
+  if (!cats.length || HELP_WORDS[language].test(reply)) return '';
+  const names = HELP_NAMES[language];
+  const ethiopic = language === 'am' || language === 'ti';
+  return names.prefix + cats.map((c) => names[c]).join(ethiopic ? '፣ ' : ', ') + (ethiopic ? '።' : '.');
 }
