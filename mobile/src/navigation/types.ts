@@ -1,0 +1,31 @@
+import type { NativeStackScreenProps } from '@react-navigation/native-stack';
+
+export type SignupStackParamList = {
+  Language: undefined;
+  Phone: undefined;
+  Otp: undefined;
+  Pin: undefined;
+  Contacts: undefined;
+  Permissions: undefined;
+};
+
+export type AppStackParamList = {
+  Home: undefined;
+  Report: undefined;
+  ReportSubmitted: { caseCode: string; reportId: string; wantsHelp: boolean };
+  CheckCase: { caseCode?: string } | undefined;
+  ServicesMap:
+    | { reportId?: string; caseCode?: string; focusServiceId?: string }
+    | undefined;
+  HelpGuide: undefined;
+  SosSettings: undefined;
+};
+
+export type SignupScreenProps<T extends keyof SignupStackParamList> = NativeStackScreenProps<
+  SignupStackParamList,
+  T
+>;
+export type AppScreenProps<T extends keyof AppStackParamList> = NativeStackScreenProps<
+  AppStackParamList,
+  T
+>;
