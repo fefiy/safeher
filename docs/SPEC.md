@@ -138,7 +138,8 @@ Web dashboard (Next.js) ◄── Supabase Realtime
 - `POST /api/contacts`
 - `POST /api/alerts`, `POST /api/alerts/:id/location`, `POST /api/alerts/:id/audio`, `POST /api/alerts/:id/safe`
 - `POST /api/reports`, `GET /api/reports/:caseCode`
-- `GET /api/services/nearby`, `POST /api/referrals`, `PATCH /api/referrals/:id`
+- `POST /api/evidence` (multipart `file` → `{ path }` in the private `evidence` bucket; used for report photos)
+- `GET /api/services/nearby?lat=&lng=&category=`, `POST /api/referrals` (by `reportId` or `caseCode`), `PATCH /api/referrals/:id`
 - `POST /api/stt`, `POST /api/guide`
 - `POST /api/rights/ask` (proxies to Python RAG `POST /ask`)
 - `POST /api/rights/questions`, `GET /api/rights/questions/:code`, `PATCH /api/rights/questions/:id`

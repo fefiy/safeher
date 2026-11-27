@@ -216,6 +216,12 @@ export interface CreateReportResponse {
   caseCode: string;
 }
 
+// Evidence upload (multipart field `file`; stored in the private `evidence` bucket).
+// Returns only the storage path, which is then sent in CreateReportRequest.evidencePaths.
+export interface UploadEvidenceResponse {
+  path: string;
+}
+
 export interface GetReportByCaseCodeResponse {
   report: Pick<
     Report,
@@ -236,8 +242,10 @@ export interface NearbyServicesResponse {
   services: Service[];
 }
 
+// Send either reportId (right after submitting) or caseCode (she typed it in later).
 export interface CreateReferralRequest {
-  reportId: string;
+  reportId?: string;
+  caseCode?: string;
   serviceId: string;
   note?: string;
 }
