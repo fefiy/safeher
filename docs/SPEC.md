@@ -135,7 +135,7 @@ Web dashboard (Next.js) ◄── Supabase Realtime
 
 - `GET /api/health` (connectivity test for mobile/web)
 - `POST /api/auth/otp`, `POST /api/auth/verify`
-- `POST /api/contacts`
+- `POST /api/contacts`, `GET /api/contacts/confirm/:token` (link in the "you were added" SMS)
 - `POST /api/alerts`, `POST /api/alerts/:id/location`, `POST /api/alerts/:id/audio`, `POST /api/alerts/:id/safe`
 - `POST /api/reports`, `GET /api/reports/:caseCode`
 - `POST /api/evidence` (multipart `file` → `{ path }` in the private `evidence` bucket; used for report photos)
@@ -156,7 +156,9 @@ Web dashboard (Next.js) ◄── Supabase Realtime
 - `AFROMESSAGE_IDENTIFIER_ID` (secret)
 - `AFROMESSAGE_SENDER` (secret)
 - `ADDIS_AI_API_KEY` (secret)
-- `LLM_API_KEY` (optional fallback, secret)
+- `GROQ_API_KEY` (help guide + urgency, secret), `GROQ_MODEL` (optional)
+- `SESSION_SECRET` (signs app session tokens, secret)
+- `PUBLIC_BASE_URL` (address used in SMS links)
 - `RAG_SERVICE_URL` (optional)
 
 ### `mobile/.env.example`

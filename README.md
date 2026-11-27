@@ -59,6 +59,14 @@ Kotlin code in `mobile/android/app/src/main/java/org/safeher/app/sos/`:
 
 Test it with **SOS settings → Test mode**: save a teammate's number, then use *Send test SMS* / *Test silent call* (B1). Never use 991; the app refuses it. Turn off battery optimisation from the same screen. The voice code word (B3, sherpa-onnx) is not built yet.
 
+### Backend (Track C)
+
+- Database: `web/supabase/migrations/` — run with the Supabase CLI (`supabase link`, then `supabase db push`), or paste the SQL into the Supabase SQL editor. Then load services: `cd web && npm run seed:services`.
+- API: `web/app/api/**/route.ts`; server-only code in `web/lib/server/` (Supabase service role, AfroMessage, Addis AI, Groq).
+- Add `SESSION_SECRET` (and optionally `PUBLIC_BASE_URL`) to `web/.env` — see `web/.env.example`.
+- Tests: `cd web && npm test`.
+- Point the app at it: `USE_MOCK_API=false` and `API_BASE_URL=http://<laptop-ip>:3000` in `mobile/.env`.
+
 ## Theme & design tokens
 
 Both `web/` and `mobile/` use centralized pastel theme variables with full Light and Dark mode support:

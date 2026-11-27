@@ -214,10 +214,10 @@ Read docs/SPEC.md first. In mobile/android, integrate the sherpa-onnx Android li
 **Uses:** Supabase (PostgreSQL + PostGIS, Storage), Supabase CLI for SQL migrations, @supabase/supabase-js on the server only, Next.js route handlers, Zod, bcrypt, AfroMessage SMS API, Addis AI speech-to-text, Addis AI chat or another LLM API for the guide.
 
 ### C1. Database
-- [ ] SQL migrations in `supabase/migrations` for: users, trusted_contacts, alerts, alert_locations, recordings, reports, services, referrals, staff. Location columns are `geography(Point, 4326)`.
-- [ ] Row Level Security on for every table with no public access; only the server reads and writes. Staff can read only their own service's cases.
-- [ ] SQL function `nearby_services(lat, lng, category)` sorted by distance.
-- [ ] Seed script that loads `docs/services.json` (from Track D).
+- [x] SQL migrations in `supabase/migrations` for: users, trusted_contacts, alerts, alert_locations, recordings, reports, services, referrals, staff. Location columns are `geography(Point, 4326)`. *(code done, not yet run against Supabase/AfroMessage)*
+- [x] Row Level Security on for every table with no public access; only the server reads and writes. Staff can read only their own service's cases. *(code done, not yet run against Supabase/AfroMessage)*
+- [x] SQL function `nearby_services(lat, lng, category)` sorted by distance. *(code done, not yet run against Supabase/AfroMessage)*
+- [x] Seed script that loads `docs/services.json` (from Track D). *(code done, not yet run against Supabase/AfroMessage)*
 
 **Prompt:**
 ```text
@@ -227,13 +227,13 @@ Read docs/SPEC.md first. In web/, use Supabase (no Prisma). Write SQL migrations
 **Done when:** `nearby_services` returns the closest police stations to a test point in Addis Ababa.
 
 ### C2. API endpoints and SMS
-- [ ] `POST /api/auth/otp`, `POST /api/auth/verify` (AfroMessage OTP).
-- [ ] `POST /api/contacts` (sends the "you were added as an emergency contact" SMS).
-- [ ] `POST /api/alerts`, `POST /api/alerts/:id/location`, `POST /api/alerts/:id/audio`, `POST /api/alerts/:id/safe`.
-- [ ] `POST /api/reports` (generates a unique case code like `SS-4821`), `GET /api/reports/:caseCode`.
-- [ ] `GET /api/services/nearby`, `POST /api/referrals`, `PATCH /api/referrals/:id`.
-- [ ] Evidence uploads go into the private `evidence` bucket; only the file path is saved; the dashboard gets short-lived signed links.
-- [ ] Limit how often OTP and alert endpoints can be called; never write report text into logs.
+- [x] `POST /api/auth/otp`, `POST /api/auth/verify` (AfroMessage OTP). *(code done, not yet run against Supabase/AfroMessage)*
+- [x] `POST /api/contacts` (sends the "you were added as an emergency contact" SMS). *(code done, not yet run against Supabase/AfroMessage)*
+- [x] `POST /api/alerts`, `POST /api/alerts/:id/location`, `POST /api/alerts/:id/audio`, `POST /api/alerts/:id/safe`. *(code done, not yet run against Supabase/AfroMessage)*
+- [x] `POST /api/reports` (generates a unique case code like `SS-4821`), `GET /api/reports/:caseCode`. *(code done, not yet run against Supabase/AfroMessage)*
+- [x] `GET /api/services/nearby`, `POST /api/referrals`, `PATCH /api/referrals/:id`. *(code done, not yet run against Supabase/AfroMessage)*
+- [x] Evidence uploads go into the private `evidence` bucket; only the file path is saved; the dashboard gets short-lived signed links. *(code done, not yet run against Supabase/AfroMessage)*
+- [x] Limit how often OTP and alert endpoints can be called; never write report text into logs. *(code done, not yet run against Supabase/AfroMessage)*
 
 **Prompt:**
 ```text
@@ -243,10 +243,10 @@ Read docs/SPEC.md first. In web/, build these Next.js route handlers using the t
 **Done when:** creating an alert from Postman sends a real SMS to a teammate, and a report gets a case code that can be looked up.
 
 ### C3. Speech-to-text and AI help guide
-- [ ] `POST /api/stt`: audio in, text out, through Addis AI (Amharic, Afaan Oromo).
-- [ ] `POST /api/guide`: chat with a fixed safety system prompt and the services list as context; replies in her language; returns `{reply, suggestedServiceIds, showSOS}`.
-- [ ] Guide rules: ask if she is safe; danger → showSOS; injury or sexual assault → health or one-stop center; justice → legal aid; talk → counseling; leave home → shelter; never blame; always offer a human service.
-- [ ] Urgency label (high, medium, low) added to each new report for the dashboard.
+- [x] `POST /api/stt`: audio in, text out, through Addis AI (Amharic, Afaan Oromo). *(code done, not yet run against Supabase/AfroMessage)*
+- [x] `POST /api/guide`: chat with a fixed safety system prompt and the services list as context; replies in her language; returns `{reply, suggestedServiceIds, showSOS}`. *(code done, not yet run against Supabase/AfroMessage)*
+- [x] Guide rules: ask if she is safe; danger → showSOS; injury or sexual assault → health or one-stop center; justice → legal aid; talk → counseling; leave home → shelter; never blame; always offer a human service. *(code done, not yet run against Supabase/AfroMessage)*
+- [x] Urgency label (high, medium, low) added to each new report for the dashboard. *(code done, not yet run against Supabase/AfroMessage)*
 
 **Prompt:**
 ```text
