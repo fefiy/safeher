@@ -1,0 +1,45 @@
+{
+  "_note": "Starter list copied from the mock data in web/lib/contract.ts. Track D (D1) replaces this with 20-30 checked places: confirm every name, phone, hours and GPS point before the demo.",
+  "services": [
+    {
+      "slug": "gandhi-one-stop-center",
+      "name": "Gandhi Memorial One-Stop Center",
+      "category": "health",
+      "address": "Kirkos Sub-city, Addis Ababa",
+      "phone": "+251115518185",
+      "hours": "24/7",
+      "lat": 9.0054,
+      "lng": 38.7578
+    },
+    {
+      "slug": "ewla",
+      "name": "EWLA (Ethiopian Women Lawyers Association)",
+      "category": "legal",
+      "address": "Bole Road, Addis Ababa",
+      "phone": "+251115507774",
+      "hours": "Mon–Fri 8:30 AM – 5:00 PM",
+      "lat": 8.9974,
+      "lng": 38.7868
+    },
+    {
+      "slug": "awsad-safe-house",
+      "name": "AWSAD Safe House & Psychosocial Support",
+      "category": "psychosocial",
+      "address": "Yeka Sub-city, Addis Ababa",
+      "phone": "+251116638901",
+      "hours": "24/7 Hotline",
+      "lat": 9.0331,
+      "lng": 38.7905
+    },
+    {
+      "slug": "aa-police-women-children",
+      "name": "Addis Ababa Police Women & Children Unit",
+      "category": "protection",
+      "address": "Arada Sub-city, Addis Ababa",
+      "phone": "+251111550111",
+      "hours": "24/7",
+      "lat": 9.0358,
+      "lng": 38.7512
+    }
+  ]
+}
