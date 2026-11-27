@@ -192,9 +192,9 @@ Read docs/SPEC.md first. In mobile/android, write a Kotlin React Native native m
 
 ### B3. Voice trigger (additional feature)
 - [ ] Install the sherpa-onnx speaker identification demo APK and check how well it recognizes your voices.
-- [ ] Add the sherpa-onnx Android library and the models `silero_vad.onnx` and a small speaker-embedding model.
-- [ ] Enrollment: she says her code word 5 times; save the word templates and her voiceprint, encrypted, on the phone.
-- [ ] Listening in `SosService`: speech detected → code word matches (MFCC + DTW) → voice matches (speaker verification) → same trigger as the power button.
+- [x] Add the sherpa-onnx Android library and the models `silero_vad.onnx` and a small speaker-embedding model. *(code done, not yet tested on a phone)*
+- [x] Enrollment: she says her code word 5 times; save the word templates and her voiceprint, encrypted, on the phone. *(code done, not yet tested on a phone)*
+- [x] Listening in `SosService`: speech detected → code word matches (MFCC + DTW) → voice matches (speaker verification) → same trigger as the power button. *(code done, not yet tested on a phone)*
 - [ ] Tune thresholds so her voice passes and teammates fail; test in street noise, in a taxi, and with music.
 - [x] On/off switch in settings.
 

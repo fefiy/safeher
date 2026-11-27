@@ -57,7 +57,14 @@ Kotlin code in `mobile/android/app/src/main/java/org/safeher/app/sos/`:
 - `SosModule` — the bridge used by `mobile/src/sos/SOS.ts` (event `SafeHerSos`)
 - `BootReceiver` — restarts the service after a reboot
 
-Test it with **SOS settings → Test mode**: save a teammate's number, then use *Send test SMS* / *Test silent call* (B1). Never use 991; the app refuses it. Turn off battery optimisation from the same screen. The voice code word (B3, sherpa-onnx) is not built yet.
+Test it with **SOS settings → Test mode**: save a teammate's number, then use *Send test SMS* / *Test silent call* (B1). Never use 991; the app refuses it. Turn off battery optimisation from the same screen. 
+**Voice code word (B3, beta).** On-device only (sherpa-onnx Silero VAD + CAM++ speaker model, MFCC + DTW for the word); no audio is stored or sent.
+
+1. `cd mobile && npm run voice:fetch` — downloads the pinned sherpa-onnx v2.0.1 AAR and models (~67 MB, SHA-256 checked, gitignored). Without them the app still builds and the feature shows as unavailable.
+2. In the app: SOS settings → Voice code word → record the word 5 times → use **Test it** to see the word/voice scores against the thresholds.
+3. Maths tests (no phone needed): `cd mobile/android && ./gradlew :app:testDebugUnitTest`.
+
+The listener runs only while the SOS service has microphone access (open the app once after a reboot), pauses during an alert and while recording the word.
 
 ### Backend (Track C)
 
