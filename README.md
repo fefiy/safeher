@@ -40,6 +40,15 @@ Run on Android:
 npx react-native run-android
 ```
 
+### Mobile app structure (Track A)
+
+- `mobile/src/screens/` — signup (language → phone → OTP → PIN → contacts → permissions), Home, Report, Check my case, Services map, Help guide, SOS settings
+- `mobile/src/api/` — API client; imports the shared contract from `web/lib/contract.ts`
+- `mobile/src/sos/SOS.ts` — wrapper for Track B's Kotlin `SosModule` (a silent stub until it exists)
+- `mobile/src/i18n/locales/` — `en`, `am`, `om`, `ti` (am/om/ti are drafts for native-speaker review)
+
+`USE_MOCK_API=true` (default in `mobile/.env`) runs the app on the mock API, where the OTP code is always `123456`. Set it to `false` once the Track C endpoints exist. After changing `.env`, restart Metro with `npx react-native start --reset-cache`.
+
 ## Theme & design tokens
 
 Both `web/` and `mobile/` use centralized pastel theme variables with full Light and Dark mode support:

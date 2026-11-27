@@ -73,15 +73,15 @@ The build has three parts: Phase 0 together, then four tracks built side by side
 **Uses:** GitHub, Node.js 20+, JDK 17, Android Studio, React Native CLI (no Expo), Next.js, Supabase, AfroMessage, Addis AI, your AI coding tool.
 
 **Checklist:**
-- [ ] Create the GitHub repo `safeher` with folders `mobile/`, `web/`, `docs/` and add everyone.
+- [x] Create the GitHub repo `safeher` with folders `mobile/`, `web/`, `docs/` and add everyone.
 - [ ] Create the React Native app in `mobile/` and run it on a real Android phone.
-- [ ] Create the Next.js app in `web/` (TypeScript, App Router, Tailwind) and run it.
+- [x] Create the Next.js app in `web/` (TypeScript, App Router, Tailwind) and run it.
 - [ ] Create the Supabase project, turn on PostGIS, create a private Storage bucket `evidence`.
 - [ ] Sign up for AfroMessage (request the sender name early) and Addis AI.
-- [ ] Write `docs/SPEC.md`: copy in the MVP spec tab (features, data model, endpoints, safety rules). Every AI prompt points to this file.
-- [ ] Write `web/lib/contract.ts`: request and response types for every endpoint, plus mock responses, so A and D can build before the real API exists.
-- [ ] Create `.env` files and share the keys privately; never commit them.
-- [ ] Connect the phone to the API: the phone cannot reach localhost. Use the laptop's Wi-Fi IP (same network), an ngrok tunnel, or deploy `web/` to Vercel. Put the API address in one config file in `mobile/`.
+- [x] Write `docs/SPEC.md`: copy in the MVP spec tab (features, data model, endpoints, safety rules). Every AI prompt points to this file.
+- [x] Write `web/lib/contract.ts`: request and response types for every endpoint, plus mock responses, so A and D can build before the real API exists.
+- [x] Create `.env` files and share the keys privately; never commit them.
+- [x] Connect the phone to the API: the phone cannot reach localhost. Use the laptop's Wi-Fi IP (same network), an ngrok tunnel, or deploy `web/` to Vercel. Put the API address in one config file in `mobile/`.
 
 **Environment variables:**
 
@@ -109,12 +109,12 @@ Set up a repo called safeher with mobile/ (React Native CLI, TypeScript, Android
 **Uses:** React Navigation, react-native-encrypted-storage, i18next + react-i18next, react-native-permissions, axios, zustand, @maplibre/maplibre-react-native with OpenFreeMap, react-native-geolocation-service, react-native-image-picker, react-native-audio-recorder-player.
 
 ### A1. Signup and home
-- [ ] After signup, the app opens straight to Home (no PIN on opening).
-- [ ] Quick-exit button on every screen that closes the app instantly.
-- [ ] Signup: language → phone → OTP → set SOS cancel PIN → add 1–3 trusted contacts.
-- [ ] Four languages: `en.json`, `am.json`, `om.json`, `ti.json` (text from Track D).
-- [ ] Permission screen explaining location ("Allow all the time"), microphone, SMS and phone.
-- [ ] Home screen: big SOS button (hold 3 seconds), Report, Help guide, Map, Check my case.
+- [x] After signup, the app opens straight to Home (no PIN on opening).
+- [x] Quick-exit button on every screen that closes the app instantly.
+- [x] Signup: language → phone → OTP → set SOS cancel PIN → add 1–3 trusted contacts.
+- [x] Four languages: `en.json`, `am.json`, `om.json`, `ti.json` (text from Track D). *(Drafts in `mobile/src/i18n/locales/`; am/om/ti still need native-speaker review.)*
+- [x] Permission screen explaining location ("Allow all the time"), microphone, SMS and phone.
+- [x] Home screen: big SOS button (hold 3 seconds), Report, Help guide, Map, Check my case.
 - [ ] App name and icon: SafeHer.
 
 **Prompt:**
@@ -125,10 +125,10 @@ Read docs/SPEC.md first. In mobile/, make Home the first screen after signup (no
 **Done when:** a new user signs up, the app reopens on Home, and switching language changes every screen.
 
 ### A2. Report and case check
-- [ ] Report form: abuse type, when, where (optional), description, photos, voice note, consent ("Only record it" / "I want help").
-- [ ] Voice note uploads to the speech-to-text endpoint and fills the description for her to review.
-- [ ] Submit, then show the case code clearly; keep nothing sensitive on the phone.
-- [ ] "Check my case" screen: enter case code, see status.
+- [x] Report form: abuse type, when, where (optional), description, photos, voice note, consent ("Only record it" / "I want help").
+- [x] Voice note uploads to the speech-to-text endpoint and fills the description for her to review.
+- [x] Submit, then show the case code clearly; keep nothing sensitive on the phone.
+- [x] "Check my case" screen: enter case code, see status.
 
 **Prompt:**
 ```text
@@ -138,10 +138,10 @@ Read docs/SPEC.md first. In mobile/, build a Report screen with the M1 fields, a
 **Done when:** a report sent from the phone appears in the database with a case code, and the case status shows on the phone.
 
 ### A3. Services map and help guide
-- [ ] Map with OpenFreeMap style, her location dot, and category filters (health, legal, psychosocial, protection).
-- [ ] Service card: address, phone, hours, Call, Directions (opens Google Maps app by link), Request help.
-- [ ] Help guide chat screen with text and microphone; suggested services show as buttons; "show SOS" answers bring up the SOS button.
-- [ ] SOS settings screen: contacts, test mode contact, voice trigger on/off, enroll code word (uses Track B).
+- [x] Map with OpenFreeMap style, her location dot, and category filters (health, legal, psychosocial, protection).
+- [x] Service card: address, phone, hours, Call, Directions (opens Google Maps app by link), Request help.
+- [x] Help guide chat screen with text and microphone; suggested services show as buttons; "show SOS" answers bring up the SOS button.
+- [x] SOS settings screen: contacts, test mode contact, voice trigger on/off, enroll code word (uses Track B).
 
 **Prompt:**
 ```text
