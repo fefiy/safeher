@@ -115,7 +115,7 @@ Set up a repo called safeher with mobile/ (React Native CLI, TypeScript, Android
 - [x] Four languages: `en.json`, `am.json`, `om.json`, `ti.json` (text from Track D). *(Drafts in `mobile/src/i18n/locales/`; am/om/ti still need native-speaker review.)*
 - [x] Permission screen explaining location ("Allow all the time"), microphone, SMS and phone.
 - [x] Home screen: big SOS button (hold 3 seconds), Report, Help guide, Map, Check my case.
-- [ ] App name and icon: SafeHer.
+- [x] App name and icon: SafeHer.
 
 **Prompt:**
 ```text
@@ -173,15 +173,15 @@ Read docs/SPEC.md first. In mobile/android, create a minimal Kotlin native modul
 **Done when:** a teammate gets the SMS and the call, and the demo phone makes no sound.
 
 ### B2. SOS service
-- [ ] `SosService` foreground service that starts on boot and keeps running.
-- [ ] Triggers: SOS button from the app, and power button pressed 3 times within 2 seconds (counted as screen on/off changes).
-- [ ] 5-second silent cancel window (cancel with PIN), then put the phone in silent mode.
-- [ ] SMS from the phone to all contacts: map link + "You will receive a silent call. Stay quiet and listen. Do not call back."
-- [ ] Call `POST /api/alerts` (server sends the AfroMessage SMS with the tracking link).
-- [ ] Silent call to contact 1; if no answer, contacts 2 and 3.
-- [ ] Record audio in 15-second chunks and upload; send location every 30 seconds; use last known location if GPS is off.
-- [ ] "I'm safe" with PIN stops everything and calls `POST /api/alerts/:id/safe`.
-- [ ] Bridge to React Native: `SOS.start()`, `SOS.setContacts()`, `SOS.trigger()`, `SOS.cancel(pin)`, events back to JavaScript.
+- [x] `SosService` foreground service that starts on boot and keeps running. *(code done, not yet tested on a phone)*
+- [x] Triggers: SOS button from the app, and power button pressed 3 times within 2 seconds (counted as screen on/off changes). *(code done, not yet tested on a phone)*
+- [x] 5-second silent cancel window (cancel with PIN), then put the phone in silent mode. *(code done, not yet tested on a phone)*
+- [x] SMS from the phone to all contacts: map link + "You will receive a silent call. Stay quiet and listen. Do not call back." *(code done, not yet tested on a phone)*
+- [x] Call `POST /api/alerts` (server sends the AfroMessage SMS with the tracking link). *(code done, not yet tested on a phone)*
+- [x] Silent call to contact 1; if no answer, contacts 2 and 3. *(code done, not yet tested on a phone)*
+- [x] Record audio in 15-second chunks and upload; send location every 30 seconds; use last known location if GPS is off. *(code done, not yet tested on a phone)*
+- [x] "I'm safe" with PIN stops everything and calls `POST /api/alerts/:id/safe`. *(code done, not yet tested on a phone)*
+- [x] Bridge to React Native: `SOS.start()`, `SOS.setContacts()`, `SOS.trigger()`, `SOS.cancel(pin)`, events back to JavaScript. *(code done, not yet tested on a phone)*
 
 **Prompt:**
 ```text
@@ -196,7 +196,7 @@ Read docs/SPEC.md first. In mobile/android, write a Kotlin React Native native m
 - [ ] Enrollment: she says her code word 5 times; save the word templates and her voiceprint, encrypted, on the phone.
 - [ ] Listening in `SosService`: speech detected → code word matches (MFCC + DTW) → voice matches (speaker verification) → same trigger as the power button.
 - [ ] Tune thresholds so her voice passes and teammates fail; test in street noise, in a taxi, and with music.
-- [ ] On/off switch in settings.
+- [x] On/off switch in settings.
 
 **Prompt:**
 ```text

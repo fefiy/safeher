@@ -49,6 +49,16 @@ npx react-native run-android
 
 `USE_MOCK_API=true` (default in `mobile/.env`) runs the app on the mock API, where the OTP code is always `123456`. Set it to `false` once the Track C endpoints exist. After changing `.env`, restart Metro with `npx react-native start --reset-cache`.
 
+### SOS service (Track B)
+
+Kotlin code in `mobile/android/app/src/main/java/org/safeher/app/sos/`:
+
+- `SosService` — always-on foreground service: power button ×3 in 2 s, 5 s PIN cancel, silent SMS, `POST /api/alerts`, silent call chain, 15 s audio chunks, location every 30 s, "I'm safe"
+- `SosModule` — the bridge used by `mobile/src/sos/SOS.ts` (event `SafeHerSos`)
+- `BootReceiver` — restarts the service after a reboot
+
+Test it with **SOS settings → Test mode**: save a teammate's number, then use *Send test SMS* / *Test silent call* (B1). Never use 991; the app refuses it. Turn off battery optimisation from the same screen. The voice code word (B3, sherpa-onnx) is not built yet.
+
 ## Theme & design tokens
 
 Both `web/` and `mobile/` use centralized pastel theme variables with full Light and Dark mode support:
