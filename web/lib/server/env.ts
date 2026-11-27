@@ -17,6 +17,7 @@ const KEYS = [
   'SESSION_SECRET',
   'PUBLIC_BASE_URL',
   'RAG_SERVICE_URL',
+  'DASHBOARD_DEMO',
 ] as const;
 
 export type EnvKey = (typeof KEYS)[number];
