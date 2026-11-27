@@ -61,6 +61,9 @@ export function OtpScreen({ navigation }: SignupScreenProps<'Otp'>) {
         onChangeText={(v) => {
           setCode(v.replace(/\D/g, '').slice(0, 6));
           setError(null);
+          if (signup.otpRejected) {
+            updateSignup({ otpRejected: false });
+          }
         }}
         keyboardType="number-pad"
         autoComplete="sms-otp"
