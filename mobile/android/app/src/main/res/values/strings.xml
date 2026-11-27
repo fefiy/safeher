@@ -1,3 +1,5 @@
 <resources>
     <string name="app_name">SafeHer</string>
+    <!-- Deliberately plain: shown only in the hidden, minimum-priority service notification. -->
+    <string name="sos_service_title">Running in background</string>
 </resources>

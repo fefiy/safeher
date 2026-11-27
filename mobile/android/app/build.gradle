@@ -111,6 +111,14 @@ dependencies {
     // The version of react-native is set by the React Native Gradle Plugin
     implementation("com.facebook.react:react-android")
 
+    // Track B (SOS service)
+    // Keep play-services-location on 18.x: react-native-geolocation-service is compiled against it
+    // and breaks at runtime with 21.x (FusedLocationProviderClient became an interface).
+    implementation("com.google.android.gms:play-services-location:18.0.0")
+    implementation("com.squareup.okhttp3:okhttp:4.9.2")
+    implementation("androidx.security:security-crypto:1.1.0-alpha06")
+    implementation("androidx.core:core-ktx:1.13.1")
+
     if (hermesEnabled.toBoolean()) {
         implementation("com.facebook.react:hermes-android")
     } else {
