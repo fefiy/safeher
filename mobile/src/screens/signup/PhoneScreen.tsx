@@ -1,12 +1,15 @@
 import React, { useState } from 'react';
-import { Text } from 'react-native';
+import { Text, View } from 'react-native';
+import { Lock } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
 import { api, errorCode } from '../../api/client';
+import { Icon } from '../../components/Icon';
 import { Screen } from '../../components/Screen';
-import { Button, TextField } from '../../components/ui';
+import { Button, StepProgress, TextField } from '../../components/ui';
 import type { SignupScreenProps } from '../../navigation/types';
 import { useAppStore } from '../../store/useAppStore';
 import { normalizeEthiopianPhone } from '../../utils/validation';
+import { SIGNUP_STEPS } from './LanguageScreen';
 
 export function PhoneScreen({ navigation }: SignupScreenProps<'Phone'>) {
   const { t } = useTranslation();
@@ -15,6 +18,8 @@ export function PhoneScreen({ navigation }: SignupScreenProps<'Phone'>) {
   const [value, setValue] = useState(signup.phone ?? '');
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+
+  const valid = normalizeEthiopianPhone(value) !== null;
 
   const submit = async () => {
     const phone = normalizeEthiopianPhone(value);
@@ -26,7 +31,7 @@ export function PhoneScreen({ navigation }: SignupScreenProps<'Phone'>) {
     setBusy(true);
     try {
       await api.sendOtp({ phone, language: signup.language });
-      updateSignup({ phone });
+      updateSignup({ phone, otpRejected: false });
       navigation.navigate('Otp');
     } catch (err) {
       setError(t(`errors.${errorCode(err)}`));
@@ -38,22 +43,31 @@ export function PhoneScreen({ navigation }: SignupScreenProps<'Phone'>) {
   return (
     <Screen
       title={t('signup.phoneTitle')}
-      subtitle={t('signup.step', { n: 2 })}
-      footer={<Button label={t('common.continue')} onPress={submit} loading={busy} />}
+      header={<StepProgress step={2} total={SIGNUP_STEPS} label={t('signup.step', { n: 2 })} />}
+      footer={<Button label={t('common.continue')} onPress={submit} loading={busy} disabled={!valid} />}
     >
-      <Text className="mb-5 text-sm text-ink-muted">{t('signup.phoneSubtitle')}</Text>
       <TextField
         label={t('signup.phoneLabel')}
         value={value}
-        onChangeText={setValue}
-        placeholder="09XX XXX XXX"
+        onChangeText={(v) => {
+          setValue(v);
+          setError(null);
+        }}
+        placeholder="0911 234 567"
         keyboardType="phone-pad"
         autoComplete="tel"
         textContentType="telephoneNumber"
         error={error}
         onSubmitEditing={submit}
+        returnKeyType="next"
         autoFocus
       />
+      <View className="flex-row items-start rounded-2xl bg-surface-muted p-3">
+        <View className="mr-2 mt-0.5">
+          <Icon as={Lock} size={14} color="inkMuted" />
+        </View>
+        <Text className="flex-1 text-xs leading-4 text-ink-muted">{t('signup.phoneSubtitle')}</Text>
+      </View>
     </Screen>
   );
 }

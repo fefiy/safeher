@@ -1,6 +1,8 @@
 import React from 'react';
 import { BackHandler, NativeModules, Pressable, Text } from 'react-native';
+import { X } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
+import { Icon } from './Icon';
 
 /** Closes SafeHer at once and removes it from recent apps (QuickExitModule.kt). */
 export function quickExit() {
@@ -12,6 +14,7 @@ export function quickExit() {
   }
 }
 
+/** Always top-right, same size and look on every screen, so it is found without thinking. */
 export function QuickExit() {
   const { t } = useTranslation();
   return (
@@ -19,10 +22,12 @@ export function QuickExit() {
       onPress={quickExit}
       accessibilityRole="button"
       accessibilityLabel={t('common.quickExitLabel')}
-      hitSlop={10}
-      className="rounded-full border border-line bg-surface-muted px-4 py-2 active:opacity-70"
+      hitSlop={12}
+      testID="quick-exit"
+      className="min-h-[40px] flex-row items-center rounded-full bg-ink px-3.5 py-2 active:opacity-70"
     >
-      <Text className="text-xs font-bold text-ink">{`✕ ${t('common.quickExit')}`}</Text>
+      <Icon as={X} size={16} color="canvas" strokeWidth={2.5} />
+      <Text className="ml-1 text-xs font-bold text-canvas">{t('common.quickExit')}</Text>
     </Pressable>
   );
 }

@@ -20,7 +20,9 @@
     "network": "Walqunnamtiin hin jiru. Interneetii kee mirkaneessii irra deebi'ii yaali.",
     "not_found": "Sana argachuu hin dandeenye.",
     "invalid": "Wanti tokko sirrii miti. Mirkaneessii irra deebi'ii yaali.",
-    "server": "Rakkoon uumameera. Maaloo irra deebi'ii yaali."
+    "server": "Rakkoon uumameera. Maaloo irra deebi'ii yaali.",
+    "rate_limited": "Yaaliin baay'eera. Daqiiqaa muraasa eegii irra deebi'ii yaali.",
+    "not_configured": "Tajaajilli kun ammallee hin qophoofne. Booda irra deebi'ii yaali."
   },
   "language": {
     "en": "English",
@@ -56,7 +58,8 @@
     "addContact": "Nama biraa dabali",
     "removeContact": "Haqi",
     "contactsInvalid": "Namni tokkoon tokkoon maqaa fi lakkoofsa moobaayilii Itoophiyaa barbaada.",
-    "contactsNo991": "991 hin fayyadamin. Lakkoofsa nama amantuu fayyadami."
+    "contactsNo991": "991 hin fayyadamin. Lakkoofsa nama amantuu fayyadami.",
+    "otpResendIn": "Koodii sekoondii {{s}} booda irra deebi'ii ergi"
   },
   "permissions": {
     "title": "Hayyama SafeHer barbaadu",
@@ -139,7 +142,18 @@
     "submit": "Gabaasa ergi",
     "missingType": "Waan ta'e filadhu.",
     "missingDescription": "Waan ta'e barreessi ykn waraabi.",
-    "micDenied": "Ergaa sagalee waraabuuf maaykiroofoonii hayyami."
+    "micDenied": "Ergaa sagalee waraabuuf maaykiroofoonii hayyami.",
+    "next": "Itti aanu",
+    "stepOf": "Tarkaanfii {{n}} kan 3 keessaa",
+    "steps": {
+      "what": "Maaltu ta'e",
+      "story": "Jecha kee",
+      "choice": "Filannoo kee"
+    },
+    "summary": "Osoo hin ergin dura mirkaneessi",
+    "photosCount": "Suuraa {{n}}",
+    "noLocation": "Bakki hin jiru",
+    "edit": "Sirreessi"
   },
   "submitted": {
     "title": "Gabaasni kee ergameera",
@@ -181,7 +195,9 @@
     "requestTitle": "Gabaasa kee gara tajaajila kanaatti ergi",
     "requestCaseCode": "Koodii dhimma keetii",
     "requestSent": "Gaaffiin ergameera. Tajaajilli kun gabaasa kee ni arga.",
-    "requestNeedsReport": "Koodii dhimmaa argachuuf dura gabaasa ergi."
+    "requestNeedsReport": "Koodii dhimmaa argachuuf dura gabaasa ergi.",
+    "recenter": "Bakka ani jiru",
+    "nearby": "Naannoo kee"
   },
   "guide": {
     "title": "Qajeelfama gargaarsaa",
@@ -190,7 +206,15 @@
     "listening": "Dhaggeeffachaa jira… dhaabuuf tuqi",
     "suggested": "Tajaajiloota si gargaaruu danda'an",
     "sosNow": "Yoo balaa keessa jirte, amma SOS qabadhu.",
-    "disclaimer": "Qajeelfamni kun gorsaa miti. Yeroo hunda namoota dhugaa waliin si quunnamsiisa."
+    "disclaimer": "Qajeelfamni kun gorsaa miti. Yeroo hunda namoota dhugaa waliin si quunnamsiisa.",
+    "typing": "Deebii barreessaa jira…",
+    "quick": {
+      "notSafe": "Amma nagaa hin qabu",
+      "hurt": "Miidhameera",
+      "legal": "Gargaarsa seeraa barbaada",
+      "talk": "Nama waliin dubbachuun barbaada",
+      "leave": "Mana keessaa ba'uun barbaada"
+    }
   },
   "settings": {
     "title": "Qindaa'ina SOS",

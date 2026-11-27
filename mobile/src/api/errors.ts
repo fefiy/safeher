@@ -1,4 +1,4 @@
-export type ApiErrorCode = 'network' | 'not_found' | 'invalid' | 'server';
+export type ApiErrorCode = 'network' | 'not_found' | 'invalid' | 'rate_limited' | 'not_configured' | 'server';
 
 /** Error shown to the user; never carries report text or phone numbers. */
 export class ApiError extends Error {

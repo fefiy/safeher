@@ -49,6 +49,12 @@ function toApiError(err: unknown): ApiError {
   if (status === 404) {
     return new ApiError('not_found');
   }
+  if (status === 429) {
+    return new ApiError('rate_limited');
+  }
+  if (status === 503) {
+    return new ApiError('not_configured');
+  }
   if (status >= 400 && status < 500) {
     return new ApiError('invalid');
   }

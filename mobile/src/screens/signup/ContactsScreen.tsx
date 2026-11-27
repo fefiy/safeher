@@ -9,9 +9,10 @@ import {
   type ContactDraft,
 } from '../../components/ContactsEditor';
 import { Screen } from '../../components/Screen';
-import { Button, ErrorText } from '../../components/ui';
+import { Button, ErrorText, StepProgress } from '../../components/ui';
 import type { SignupScreenProps } from '../../navigation/types';
 import { useAppStore } from '../../store/useAppStore';
+import { SIGNUP_STEPS } from './LanguageScreen';
 
 export function ContactsScreen({ navigation }: SignupScreenProps<'Contacts'>) {
   const { t } = useTranslation();
@@ -49,7 +50,7 @@ export function ContactsScreen({ navigation }: SignupScreenProps<'Contacts'>) {
   return (
     <Screen
       title={t('signup.contactsTitle')}
-      subtitle={t('signup.step', { n: 5 })}
+      header={<StepProgress step={5} total={SIGNUP_STEPS} label={t('signup.step', { n: 5 })} />}
       footer={
         <>
           <ErrorText text={error} />
@@ -57,7 +58,7 @@ export function ContactsScreen({ navigation }: SignupScreenProps<'Contacts'>) {
         </>
       }
     >
-      <Text className="mb-5 text-sm text-ink-muted">{t('signup.contactsSubtitle')}</Text>
+      <Text className="mb-5 text-sm leading-5 text-ink-muted">{t('signup.contactsSubtitle')}</Text>
       <ContactsEditor drafts={drafts} onChange={setDrafts} />
     </Screen>
   );

@@ -3,6 +3,8 @@ import { Pressable, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import type { StoredContact } from '../storage/secure';
 import { isBlockedEmergencyNumber, normalizeEthiopianPhone } from '../utils/validation';
+import { Trash2, UserPlus, UserRound } from 'lucide-react-native';
+import { Icon } from './Icon';
 import { Button, TextField } from './ui';
 
 export interface ContactDraft {
@@ -57,14 +59,22 @@ export function ContactsEditor({
       {drafts.map((d, i) => (
         <View key={i} className="mb-3 rounded-3xl border border-line bg-surface p-4">
           <View className="mb-3 flex-row items-center justify-between">
-            <Text className="text-sm font-semibold text-ink">{t('signup.contactN', { n: i + 1 })}</Text>
+            <View className="flex-row items-center">
+              <View className="mr-2 h-8 w-8 items-center justify-center rounded-full bg-brand-soft">
+                <Icon as={UserRound} size={16} color="brand" />
+              </View>
+              <Text className="text-sm font-semibold text-ink">{t('signup.contactN', { n: i + 1 })}</Text>
+            </View>
             {drafts.length > 1 ? (
               <Pressable
                 onPress={() => onChange(drafts.filter((_, j) => j !== i))}
                 accessibilityRole="button"
-                hitSlop={8}
+                accessibilityLabel={`${t('signup.removeContact')} ${t('signup.contactN', { n: i + 1 })}`}
+                hitSlop={12}
+                className="flex-row items-center"
               >
-                <Text className="text-xs font-semibold text-sos">{t('signup.removeContact')}</Text>
+                <Icon as={Trash2} size={14} color="sos" />
+                <Text className="ml-1 text-xs font-semibold text-sos">{t('signup.removeContact')}</Text>
               </Pressable>
             ) : null}
           </View>
@@ -85,7 +95,8 @@ export function ContactsEditor({
       ))}
       {drafts.length < MAX_CONTACTS ? (
         <Button
-          label={`+ ${t('signup.addContact')}`}
+          label={t('signup.addContact')}
+          icon={UserPlus}
           variant="secondary"
           onPress={() => onChange([...drafts, { name: '', phone: '' }])}
         />

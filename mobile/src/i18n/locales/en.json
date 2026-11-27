@@ -20,7 +20,9 @@
     "network": "No connection. Check your internet and try again.",
     "not_found": "We could not find that.",
     "invalid": "Something is not right. Please check and try again.",
-    "server": "Something went wrong. Please try again."
+    "server": "Something went wrong. Please try again.",
+    "rate_limited": "Too many tries. Please wait a few minutes and try again.",
+    "not_configured": "This service is not set up yet. Please try again later."
   },
   "language": {
     "en": "English",
@@ -56,7 +58,8 @@
     "addContact": "Add another contact",
     "removeContact": "Remove",
     "contactsInvalid": "Each contact needs a name and an Ethiopian mobile number.",
-    "contactsNo991": "Do not use 991. Use the number of a person you trust."
+    "contactsNo991": "Do not use 991. Use the number of a person you trust.",
+    "otpResendIn": "Send the code again in {{s}} s"
   },
   "permissions": {
     "title": "Permissions SafeHer needs",
@@ -139,7 +142,18 @@
     "submit": "Send report",
     "missingType": "Choose what happened.",
     "missingDescription": "Write or record what happened.",
-    "micDenied": "Allow the microphone to record a voice note."
+    "micDenied": "Allow the microphone to record a voice note.",
+    "next": "Next",
+    "stepOf": "Step {{n}} of 3",
+    "steps": {
+      "what": "What happened",
+      "story": "Your words",
+      "choice": "Your choice"
+    },
+    "summary": "Check before sending",
+    "photosCount": "{{n}} photos",
+    "noLocation": "No location",
+    "edit": "Edit"
   },
   "submitted": {
     "title": "Your report was sent",
@@ -181,7 +195,9 @@
     "requestTitle": "Send your report to this service",
     "requestCaseCode": "Your case code",
     "requestSent": "Request sent. This service will see your report.",
-    "requestNeedsReport": "Send a report first to get a case code."
+    "requestNeedsReport": "Send a report first to get a case code.",
+    "recenter": "My location",
+    "nearby": "Nearby"
   },
   "guide": {
     "title": "Help guide",
@@ -190,7 +206,15 @@
     "listening": "Listening… tap to stop",
     "suggested": "Services that can help",
     "sosNow": "If you are in danger, hold SOS now.",
-    "disclaimer": "This guide is not a counselor. It always connects you to real people."
+    "disclaimer": "This guide is not a counselor. It always connects you to real people.",
+    "typing": "Writing a reply…",
+    "quick": {
+      "notSafe": "I'm not safe right now",
+      "hurt": "I'm hurt",
+      "legal": "I need legal help",
+      "talk": "I want to talk to someone",
+      "leave": "I want to leave home"
+    }
   },
   "settings": {
     "title": "SOS settings",
