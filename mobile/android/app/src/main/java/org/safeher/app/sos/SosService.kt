@@ -25,6 +25,9 @@ import java.io.File
 import java.util.concurrent.Executors
 import org.safeher.app.MainActivity
 import org.safeher.app.R
+import org.safeher.app.voice.VoiceProfileStore
+import org.safeher.app.voice.VoiceState
+import org.safeher.app.voice.VoiceTrigger
 
 /**
  * Keeps SafeHer's SOS ready with the phone locked in a pocket.
@@ -51,6 +54,7 @@ class SosService : Service() {
   private var recorder: AudioChunkRecorder? = null
   private var wakeLock: PowerManager.WakeLock? = null
   private var micAllowed = false
+  private var voice: VoiceTrigger? = null
 
   private val screenEvents = ArrayDeque<Long>()
 
@@ -90,12 +94,14 @@ class SosService : Service() {
       ACTION_CANCEL -> cancelCountdown()
       ACTION_SAFE -> endAlert(intent.getStringExtra(EXTRA_PIN) ?: "")
       ACTION_STOP -> {
+        stopVoice()
         stopAlertWork()
         stopSelf()
         return START_NOT_STICKY
       }
       else -> if (config.alertActive && state == SosState.IDLE) resumeAlert()
     }
+    refreshVoice()
     return START_STICKY
   }
 
@@ -105,6 +111,7 @@ class SosService : Service() {
       unregisterReceiver(screenReceiver)
     } catch (e: Exception) {}
     main.removeCallbacksAndMessages(null)
+    stopVoice()
     recorder?.stop()
     caller.stop()
     releaseWakeLock()
@@ -132,6 +139,8 @@ class SosService : Service() {
   private fun trigger(trigger: String) {
     if (state != SosState.IDLE || !config.isConfigured) return
     state = SosState.COUNTDOWN
+    // The alert needs the microphone for its recording; the code-word listener pauses.
+    stopVoice()
     var left = CANCEL_WINDOW_S
     val tick =
         object : Runnable {
@@ -154,6 +163,40 @@ class SosService : Service() {
     state = SosState.IDLE
     main.removeCallbacksAndMessages(null)
     SosEvents.emit("cancelled")
+    refreshVoice()
+  }
+
+  // ---------------------------------------------------------------- voice code word (B3)
+
+  /**
+   * Listens for her code word only when: she turned it on, recorded it, the service has
+   * microphone access, no alert is running, and she is not recording/testing the word.
+   */
+  private fun refreshVoice() {
+    val engine = VoiceState.engine(this)
+    val profile = if (config.voiceTriggerEnabled) VoiceProfileStore.load(this) else null
+    val shouldRun =
+        profile != null &&
+            engine.available &&
+            micAllowed &&
+            state == SosState.IDLE &&
+            !config.alertActive &&
+            !VoiceState.enrolling &&
+            hasPermission(Manifest.permission.RECORD_AUDIO)
+    if (!shouldRun) {
+      stopVoice()
+      return
+    }
+    if (voice?.isRunning == true) return
+    voice =
+        VoiceTrigger(engine, profile!!) { main.post { trigger("codeword") } }.also {
+          if (!it.start()) voice = null
+        }
+  }
+
+  private fun stopVoice() {
+    voice?.stop()
+    voice = null
   }
 
   // ---------------------------------------------------------------- alert
@@ -249,6 +292,8 @@ class SosService : Service() {
     val alertId = config.alertId
     val recipients = config.recipients()
     stopAlertWork()
+    // She is safe now; uploads below may still take a while, but the alert is over.
+    config.alertActive = false
     restorePhoneSound()
     recipients.forEach { SilentSms.send(this, it, config.smsSafe) }
     io.execute {
@@ -262,6 +307,7 @@ class SosService : Service() {
       config.clearAlert()
     }
     SosEvents.emit("safe")
+    main.postDelayed({ refreshVoice() }, 2_000)
   }
 
   private fun stopAlertWork() {
@@ -391,6 +437,8 @@ class SosService : Service() {
     const val ACTION_CANCEL = "org.safeher.app.sos.CANCEL"
     const val ACTION_SAFE = "org.safeher.app.sos.SAFE"
     const val ACTION_STOP = "org.safeher.app.sos.STOP"
+    /** Re-checks whether the code-word listener should run (settings / enrollment changed). */
+    const val ACTION_VOICE_REFRESH = "org.safeher.app.sos.VOICE_REFRESH"
     const val EXTRA_TRIGGER = "trigger"
     const val EXTRA_PIN = "pin"
 

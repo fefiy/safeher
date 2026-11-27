@@ -16,6 +16,13 @@ import com.facebook.react.bridge.ReadableArray
 import com.facebook.react.bridge.ReadableMap
 import com.facebook.react.module.model.ReactModuleInfo
 import com.facebook.react.module.model.ReactModuleInfoProvider
+import java.util.concurrent.Executors
+import org.safeher.app.voice.CaptureResult
+import org.safeher.app.voice.EnrollResult
+import org.safeher.app.voice.VoiceCapture
+import org.safeher.app.voice.VoiceMatcher
+import org.safeher.app.voice.VoiceProfileStore
+import org.safeher.app.voice.VoiceState
 
 /**
  * JavaScript bridge for the SOS service (mobile/src/sos/SOS.ts).
@@ -126,19 +133,163 @@ class SosModule(reactContext: ReactApplicationContext) : ReactContextBaseJavaMod
   @ReactMethod
   fun setVoiceTriggerEnabled(enabled: Boolean, promise: Promise) {
     config.voiceTriggerEnabled = enabled
+    SosService.send(reactApplicationContext, SosService.ACTION_VOICE_REFRESH)
     promise.resolve(null)
   }
 
-  /** Voice code word (B3) is not built yet: always false. */
+  /** Kept for older JS: true when a code word is recorded. */
   @ReactMethod
   fun enrollCodeWord(promise: Promise) {
-    promise.resolve(false)
+    promise.resolve(VoiceProfileStore.exists(reactApplicationContext))
+  }
+
+  // ---- B3: voice code word ----
+  // Recording blocks for a few seconds, so it runs on its own thread.
+
+  private val voiceThread = Executors.newSingleThreadExecutor()
+
+  private fun refreshListener() = SosService.send(reactApplicationContext, SosService.ACTION_VOICE_REFRESH)
+
+  /** {available, enrolled, enabled, samplesNeeded} */
+  @ReactMethod
+  fun voiceStatus(promise: Promise) {
+    voiceThread.execute {
+      val ctx = reactApplicationContext
+      promise.resolve(
+          Arguments.createMap().apply {
+            putBoolean("available", VoiceState.engine(ctx).available)
+            putBoolean("enrolled", VoiceProfileStore.load(ctx) != null)
+            putBoolean("enabled", config.voiceTriggerEnabled)
+            putInt("samplesNeeded", VoiceMatcher.SAMPLES_NEEDED)
+          },
+      )
+    }
+  }
+
+  /** Starts a new enrollment: pauses the listener and forgets earlier recordings. */
+  @ReactMethod
+  fun voiceEnrollStart(promise: Promise) {
+    synchronized(VoiceState.session) { VoiceState.session.clear() }
+    VoiceState.enrolling = true
+    refreshListener()
+    promise.resolve(null)
+  }
+
+  /** Records one repetition. Resolves {ok, count} or {ok:false, reason}. */
+  @ReactMethod
+  fun voiceEnrollRecord(promise: Promise) {
+    voiceThread.execute {
+      val engine = VoiceState.engine(reactApplicationContext)
+      val res = Arguments.createMap()
+      when (val r = VoiceCapture.captureOne(engine)) {
+        is CaptureResult.Ok -> {
+          val count = synchronized(VoiceState.session) {
+            VoiceState.session += r.samples
+            VoiceState.session.size
+          }
+          res.putBoolean("ok", true)
+          res.putInt("count", count)
+        }
+        is CaptureResult.Failed -> {
+          res.putBoolean("ok", false)
+          res.putString("reason", r.reason)
+        }
+      }
+      promise.resolve(res)
+    }
+  }
+
+  /** Builds and saves her profile from the recordings. Resolves {ok} or {ok:false, reason}. */
+  @ReactMethod
+  fun voiceEnrollFinish(promise: Promise) {
+    voiceThread.execute {
+      val ctx = reactApplicationContext
+      val clips = synchronized(VoiceState.session) { VoiceState.session.toList() }
+      val res = Arguments.createMap()
+      when (val r = VoiceMatcher.enroll(clips, VoiceState.engine(ctx))) {
+        is EnrollResult.Ok -> {
+          VoiceProfileStore.save(ctx, r.profile)
+          res.putBoolean("ok", true)
+        }
+        is EnrollResult.Failed -> {
+          res.putBoolean("ok", false)
+          res.putString("reason", r.reason)
+        }
+      }
+      synchronized(VoiceState.session) { VoiceState.session.clear() }
+      VoiceState.enrolling = false
+      refreshListener()
+      promise.resolve(res)
+    }
+  }
+
+  @ReactMethod
+  fun voiceEnrollCancel(promise: Promise) {
+    synchronized(VoiceState.session) { VoiceState.session.clear() }
+    VoiceState.enrolling = false
+    refreshListener()
+    promise.resolve(null)
+  }
+
+  /**
+   * Test: she says something once; resolves the scores so the team can tune
+   * {ok, match, wordMatch, voiceMatch, wordDistance, wordThreshold, voiceScore, voiceThreshold}.
+   * Never triggers an SOS.
+   */
+  @ReactMethod
+  fun voiceTest(promise: Promise) {
+    voiceThread.execute {
+      val ctx = reactApplicationContext
+      val res = Arguments.createMap()
+      val profile = VoiceProfileStore.load(ctx)
+      if (profile == null) {
+        res.putBoolean("ok", false)
+        res.putString("reason", "not_enrolled")
+        promise.resolve(res)
+        return@execute
+      }
+      VoiceState.enrolling = true
+      refreshListener()
+      try {
+        val engine = VoiceState.engine(ctx)
+        when (val r = VoiceCapture.captureOne(engine)) {
+          is CaptureResult.Ok -> {
+            val m = VoiceMatcher.score(r.samples, profile, engine, alwaysScoreVoice = true)
+            res.putBoolean("ok", true)
+            res.putBoolean("match", m.match)
+            res.putBoolean("wordMatch", m.wordMatch)
+            res.putBoolean("voiceMatch", m.voiceMatch)
+            res.putDouble("wordDistance", m.wordDistance.toDouble())
+            res.putDouble("wordThreshold", profile.wordThreshold.toDouble())
+            res.putDouble("voiceScore", m.voiceScore.toDouble())
+            res.putDouble("voiceThreshold", profile.voiceThreshold.toDouble())
+          }
+          is CaptureResult.Failed -> {
+            res.putBoolean("ok", false)
+            res.putString("reason", r.reason)
+          }
+        }
+      } finally {
+        VoiceState.enrolling = false
+        refreshListener()
+      }
+      promise.resolve(res)
+    }
+  }
+
+  @ReactMethod
+  fun voiceDelete(promise: Promise) {
+    VoiceProfileStore.delete(reactApplicationContext)
+    config.voiceTriggerEnabled = false
+    refreshListener()
+    promise.resolve(null)
   }
 
   /** "Delete everything": stops the service and wipes the SOS config. */
   @ReactMethod
   fun reset(promise: Promise) {
     SosService.send(reactApplicationContext, SosService.ACTION_STOP)
+    VoiceProfileStore.delete(reactApplicationContext)
     config.wipe()
     promise.resolve(null)
   }
