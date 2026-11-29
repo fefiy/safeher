@@ -54,6 +54,11 @@ class SosConfig(context: Context) {
     get() = prefs.getString(K_SMS_SAFE, null) ?: DEFAULT_SMS_SAFE
     set(v) = prefs.edit().putString(K_SMS_SAFE, v).apply()
 
+  /** Second SOS text, with the live-tracking page. `{link}` is the tracking URL. */
+  var smsTracking: String
+    get() = prefs.getString(K_SMS_TRACKING, null) ?: DEFAULT_SMS_TRACKING
+    set(v) = prefs.edit().putString(K_SMS_TRACKING, v).apply()
+
   // ---- Active alert (survives the service being killed and restarted) ----
 
   var alertActive: Boolean
@@ -156,6 +161,7 @@ class SosConfig(context: Context) {
     private const val K_SMS_ALERT = "smsAlert"
     private const val K_SMS_ALERT_NOLOC = "smsAlertNoLocation"
     private const val K_SMS_SAFE = "smsSafe"
+    private const val K_SMS_TRACKING = "smsTracking"
     private const val K_ACTIVE = "alertActive"
     private const val K_ALERT_ID = "alertId"
     private const val K_ALERT_TRIGGER = "alertTrigger"
@@ -170,6 +176,7 @@ class SosConfig(context: Context) {
     const val DEFAULT_SMS_ALERT_NOLOC =
         "SafeHer SOS: I need help. You will receive a silent call. Stay quiet and listen. Do not call back."
     const val DEFAULT_SMS_SAFE = "SafeHer: I am safe now. Thank you."
+    const val DEFAULT_SMS_TRACKING = "SafeHer SOS: follow my live location here: {link}"
 
     fun isEmergencyNumber(phone: String): Boolean = phone.filter { it.isDigit() } == "991"
 

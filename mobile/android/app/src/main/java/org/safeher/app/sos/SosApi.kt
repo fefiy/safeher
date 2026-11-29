@@ -13,6 +13,7 @@ import okhttp3.Request
 import okhttp3.RequestBody
 import okhttp3.RequestBody.Companion.asRequestBody
 import okhttp3.RequestBody.Companion.toRequestBody
+import org.json.JSONArray
 import org.json.JSONObject
 
 /**
@@ -30,18 +31,31 @@ class SosApi(private val config: SosConfig) {
 
   private val jsonType = "application/json; charset=utf-8".toMediaType()
 
-  /** POST /api/alerts → alert id, or null when offline / failed. */
-  fun createAlert(trigger: String, lat: Double?, lng: Double?): String? {
-    val body = JSONObject().put("userId", config.userId).put("trigger", trigger)
+  data class CreatedAlert(val id: String, val trackingUrl: String?)
+
+  /**
+   * POST /api/alerts → the alert, or null when offline / failed. With [smsFromPhone]
+   * the server does not text the tracking link; the phone does (see SosService).
+   */
+  fun createAlert(trigger: String, lat: Double?, lng: Double?, smsFromPhone: Boolean): CreatedAlert? {
+    val body =
+        JSONObject().put("userId", config.userId).put("trigger", trigger).put("smsFromPhone", smsFromPhone)
     if (lat != null && lng != null) {
       body.put("location", JSONObject().put("lat", lat).put("lng", lng))
     }
     val res = post("/api/alerts", body.toString().toRequestBody(jsonType)) ?: return null
     return try {
-      JSONObject(res).getJSONObject("alert").getString("id")
+      val json = JSONObject(res)
+      CreatedAlert(json.getJSONObject("alert").getString("id"), json.optString("trackingUrl").ifEmpty { null })
     } catch (e: Exception) {
       null
     }
+  }
+
+  /** POST /api/alerts/:id/sms-fallback — numbers the phone could not text. */
+  fun smsFallback(alertId: String, phones: List<String>): Boolean {
+    val body = JSONObject().put("phones", JSONArray(phones)).toString().toRequestBody(jsonType)
+    return post("/api/alerts/$alertId/sms-fallback", body) != null
   }
 
   /** POST /api/alerts/:id/location */
@@ -64,9 +78,18 @@ class SosApi(private val config: SosConfig) {
     return post("/api/alerts/$alertId/audio", body) != null
   }
 
-  /** POST /api/alerts/:id/safe */
-  fun markSafe(alertId: String, pin: String): Boolean {
-    val body = JSONObject().put("pin", pin).toString().toRequestBody(jsonType)
+  /**
+   * POST /api/alerts/:id/safe. [smsFromPhone]: the phone already said "I'm safe" from
+   * her SIM, so the server texts only [failedPhones].
+   */
+  fun markSafe(alertId: String, pin: String, smsFromPhone: Boolean, failedPhones: List<String>): Boolean {
+    val body =
+        JSONObject()
+            .put("pin", pin)
+            .put("smsFromPhone", smsFromPhone)
+            .put("smsFailedPhones", JSONArray(failedPhones))
+            .toString()
+            .toRequestBody(jsonType)
     return post("/api/alerts/$alertId/safe", body) != null
   }
 

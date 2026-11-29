@@ -75,6 +75,7 @@ class SosModule(reactContext: ReactApplicationContext) : ReactContextBaseJavaMod
         options.getString("smsAlertNoLocation")?.let { config.smsAlertNoLocation = it }
       }
       if (options.hasKey("smsSafe")) options.getString("smsSafe")?.let { config.smsSafe = it }
+      if (options.hasKey("smsTracking")) options.getString("smsTracking")?.let { config.smsTracking = it }
       SosService.send(reactApplicationContext, SosService.ACTION_START)
       promise.resolve(null)
     } catch (e: Exception) {
@@ -301,6 +302,36 @@ class SosModule(reactContext: ReactApplicationContext) : ReactContextBaseJavaMod
     promise.resolve(
         SilentSms.send(reactApplicationContext, number, "SafeHer test: this is a silent SMS test. No action needed."),
     )
+  }
+
+  /** Can the phone text from her SIM (permission granted, phone has SMS)? */
+  @ReactMethod
+  fun canSendSms(promise: Promise) {
+    promise.resolve(SilentSms.canSend(reactApplicationContext))
+  }
+
+  /**
+   * Sends [{phone, text}] silently from her SIM and resolves with the numbers that
+   * could not be sent, so the app can ask the server to send those instead.
+   */
+  @ReactMethod
+  fun sendSmsBatch(messages: ReadableArray, promise: Promise) {
+    val list =
+        (0 until messages.size()).mapNotNull { i ->
+          val m = messages.getMap(i) ?: return@mapNotNull null
+          val phone = m.getString("phone") ?: return@mapNotNull null
+          val text = m.getString("text") ?: return@mapNotNull null
+          SilentSms.Message(phone, text)
+        }
+    Thread {
+          try {
+            val failed = SilentSms.sendAllConfirmed(reactApplicationContext, list)
+            promise.resolve(Arguments.fromList(failed))
+          } catch (e: Exception) {
+            promise.resolve(Arguments.fromList(list.map { it.phone }))
+          }
+        }
+        .start()
   }
 
   @ReactMethod

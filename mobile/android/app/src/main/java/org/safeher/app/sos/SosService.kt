@@ -255,10 +255,25 @@ class SosService : Service() {
   /** Runs on [io]. Creates the server alert once; retries on later ticks when offline. */
   private fun ensureAlertCreated(lat: Double?, lng: Double?): String? {
     config.alertId?.let { return it }
-    val id = api.createAlert(config.alertTrigger ?: "button", lat, lng) ?: return null
-    config.alertId = id
-    uploadPendingAudio(id)
-    return id
+    // Text the tracking link from her SIM when we can: free, and reaches any number
+    // (AfroMessage only reaches approved numbers during its beta).
+    val fromPhone = SilentSms.canSend(this)
+    val created = api.createAlert(config.alertTrigger ?: "button", lat, lng, fromPhone) ?: return null
+    config.alertId = created.id
+    if (fromPhone && created.trackingUrl != null) {
+      // Waiting for "sent" results takes a while: don't hold up location and audio.
+      val url = created.trackingUrl
+      Thread { sendTrackingLink(created.id, url) }.start()
+    }
+    uploadPendingAudio(created.id)
+    return created.id
+  }
+
+  /** Runs on its own thread. Numbers the SIM could not reach get the link through the server. */
+  private fun sendTrackingLink(alertId: String, url: String) {
+    val text = config.smsTracking.replace("{link}", url)
+    val failed = SilentSms.sendAllConfirmed(this, config.recipients().map { SilentSms.Message(it, text) })
+    if (failed.isNotEmpty()) api.smsFallback(alertId, failed)
   }
 
   private fun startRecording() {
@@ -295,12 +310,17 @@ class SosService : Service() {
     // She is safe now; uploads below may still take a while, but the alert is over.
     config.alertActive = false
     restorePhoneSound()
-    recipients.forEach { SilentSms.send(this, it, config.smsSafe) }
+    val safeText = config.smsSafe
     io.execute {
+      // "I'm safe" from her SIM first; the server texts only the numbers that failed.
+      val fromPhone = SilentSms.canSend(this)
+      val failed =
+          if (fromPhone) SilentSms.sendAllConfirmed(this, recipients.map { SilentSms.Message(it, safeText) })
+          else recipients
       val id = alertId ?: ensureAlertCreated(null, null)
       if (id != null) {
         uploadPendingAudio(id)
-        api.markSafe(id, pin)
+        api.markSafe(id, pin, fromPhone, failed)
       }
       // Never leave recordings on the phone, even ones that could not be sent.
       AudioChunkRecorder.pendingChunks(this).forEach { it.delete() }
