@@ -255,7 +255,8 @@
   "sms": {
     "alert": "SafeHer SOS፦ ሓገዝ የድልየኒ ኣሎ። ዘለኽዎ ቦታ፦ {link} ህዱእ ጻውዒት ክበጽሓካ እዩ። ስቕ ኢልካ ስማዕ። መሊስካ ኣይትደውል።",
     "alertNoLocation": "SafeHer SOS፦ ሓገዝ የድልየኒ ኣሎ። ህዱእ ጻውዒት ክበጽሓካ እዩ። ስቕ ኢልካ ስማዕ። መሊስካ ኣይትደውል።",
-    "safe": "SafeHer፦ ሕጂ ደሓን እየ። የቐንየለይ።"
+    "safe": "SafeHer፦ ሕጂ ደሓን እየ። የቐንየለይ።",
+    "tracking": "SafeHer SOS፦ ዘለኹዎ ቦታ ብቐጥታ ኣብዚ ተኸታተሉ፦ {link}"
   },
   "voice": {
     "title": "ናይ ድምጺ ምስጢራዊ ቃል",

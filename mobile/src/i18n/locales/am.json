@@ -255,7 +255,8 @@
   "sms": {
     "alert": "SafeHer SOS፦ እርዳታ እፈልጋለሁ። ያለሁበት ቦታ፦ {link} ጸጥ ያለ ጥሪ ይደርስሃል። ዝም ብለህ አዳምጥ። መልሰህ አትደውል።",
     "alertNoLocation": "SafeHer SOS፦ እርዳታ እፈልጋለሁ። ጸጥ ያለ ጥሪ ይደርስሃል። ዝም ብለህ አዳምጥ። መልሰህ አትደውል።",
-    "safe": "SafeHer፦ አሁን ደህና ነኝ። አመሰግናለሁ።"
+    "safe": "SafeHer፦ አሁን ደህና ነኝ። አመሰግናለሁ።",
+    "tracking": "SafeHer SOS፦ ቀጥታ ያለሁበትን ቦታ እዚህ ተከታተሉ፦ {link}"
   },
   "voice": {
     "title": "የድምጽ ሚስጥራዊ ቃል",

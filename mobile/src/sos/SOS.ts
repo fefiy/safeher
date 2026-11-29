@@ -26,6 +26,8 @@ export interface SosConfig {
   smsAlert?: string;
   smsAlertNoLocation?: string;
   smsSafe?: string;
+  /** Second SOS text with the live-tracking page; `{link}` is replaced. */
+  smsTracking?: string;
 }
 
 export type SosNativeState = 'idle' | 'countdown' | 'active';
@@ -75,6 +77,8 @@ interface NativeSosModule {
   getState(): Promise<SosNativeState>;
   reset(): Promise<void>;
   testSms(number: string): Promise<boolean>;
+  canSendSms(): Promise<boolean>;
+  sendSmsBatch(messages: Array<{ phone: string; text: string }>): Promise<string[]>;
   testCall(number: string): Promise<boolean>;
   openBatterySettings(): Promise<boolean>;
   isIgnoringBatteryOptimizations(): Promise<boolean>;
@@ -165,6 +169,12 @@ const stub: NativeSosModule = {
   async testSms() {
     return false;
   },
+  async canSendSms() {
+    return false;
+  },
+  async sendSmsBatch(messages) {
+    return messages.map((m) => m.phone);
+  },
   async testCall() {
     return false;
   },
@@ -214,6 +224,14 @@ export const SOS = {
   /** B1 test: silent SMS / silent call to a practice number (never 991). */
   testSms: (number: string) => impl.testSms(number),
   testCall: (number: string) => impl.testCall(number),
+  /** True when the phone can text from her SIM (SMS permission given). */
+  canSendSms: () => impl.canSendSms().catch(() => false),
+  /**
+   * Texts each number silently from her SIM. Resolves with the numbers that could not
+   * be sent (no airtime, no signal), for the server to send through AfroMessage.
+   */
+  sendSmsBatch: (messages: Array<{ phone: string; text: string }>) =>
+    impl.sendSmsBatch(messages).catch(() => messages.map((m) => m.phone)),
   openBatterySettings: () => impl.openBatterySettings(),
   isIgnoringBatteryOptimizations: () => impl.isIgnoringBatteryOptimizations(),
   voice: {

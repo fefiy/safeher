@@ -257,7 +257,8 @@
   "sms": {
     "alert": "SafeHer SOS: I need help. My location: {link} You will receive a silent call. Stay quiet and listen. Do not call back.",
     "alertNoLocation": "SafeHer SOS: I need help. You will receive a silent call. Stay quiet and listen. Do not call back.",
-    "safe": "SafeHer: I am safe now. Thank you."
+    "safe": "SafeHer: I am safe now. Thank you.",
+    "tracking": "SafeHer SOS: follow my live location here: {link}"
   },
   "voice": {
     "title": "Voice code word",

@@ -56,6 +56,7 @@ function startSos(session: StoredSession, settings: StoredSettings) {
     smsAlert: i18n.t('sms.alert'),
     smsAlertNoLocation: i18n.t('sms.alertNoLocation'),
     smsSafe: i18n.t('sms.safe'),
+    smsTracking: i18n.t('sms.tracking'),
   }).catch(() => {});
   SOS.setContacts(session.contacts).catch(() => {});
   SOS.setVoiceTriggerEnabled(settings.voiceTriggerEnabled).catch(() => {});

@@ -17,6 +17,7 @@ import type {
 } from './contract';
 import { ApiError } from './errors';
 import { mockApi } from './mock';
+import { SOS } from '../sos/SOS';
 import type { LocalFile, SafeHerApi } from './types';
 
 export { ApiError, errorCode } from './errors';
@@ -88,7 +89,22 @@ const multipart = { headers: { 'Content-Type': 'multipart/form-data' } };
 const realApi: SafeHerApi = {
   sendOtp: (body) => call(() => http.post<SendOtpResponse>('/api/auth/otp', body)),
   verifyOtp: (body) => call(() => http.post<VerifyOtpResponse>('/api/auth/verify', body)),
-  saveContacts: (body) => call(() => http.post<SaveContactsResponse>('/api/contacts', body)),
+  saveContacts: async (body) => {
+    // New contacts get the "you were added" text from her own SIM when possible:
+    // AfroMessage only reaches approved numbers during its beta. Numbers the phone
+    // cannot reach are sent through the server instead.
+    const smsFromPhone = await SOS.canSendSms();
+    const res = await call(() =>
+      http.post<SaveContactsResponse>('/api/contacts', { ...body, smsFromPhone }),
+    );
+    if (smsFromPhone && res.confirmSms?.length) {
+      const failed = await SOS.sendSmsBatch(res.confirmSms);
+      if (failed.length) {
+        await call(() => http.post('/api/contacts/sms-fallback', { phones: failed })).catch(() => {});
+      }
+    }
+    return res;
+  },
   uploadEvidence: (file) =>
     call(() => http.post<UploadEvidenceResponse>('/api/evidence', fileForm(file), multipart)),
   createReport: (body) => call(() => http.post<CreateReportResponse>('/api/reports', body)),

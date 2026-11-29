@@ -255,7 +255,8 @@
   "sms": {
     "alert": "SafeHer SOS: Gargaarsan barbaada. Bakki ani jiru: {link} Bilbila callisaa ni argatta. Callisii dhaggeeffadhu. Deebisii hin bilbilin.",
     "alertNoLocation": "SafeHer SOS: Gargaarsan barbaada. Bilbila callisaa ni argatta. Callisii dhaggeeffadhu. Deebisii hin bilbilin.",
-    "safe": "SafeHer: Amma nagaan jira. Galatoomi."
+    "safe": "SafeHer: Amma nagaan jira. Galatoomi.",
+    "tracking": "SafeHer SOS: bakka ani amma jiru asitti hordofi: {link}"
   },
   "voice": {
     "title": "Jecha iccitii sagaleen",
