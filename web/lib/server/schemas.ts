@@ -89,3 +89,20 @@ export const guideBody = z.object({
     .optional(),
   location: geoPoint.optional(),
 });
+
+export const rightsAskBody = z.object({
+  text: z.string().trim().min(1).max(2000),
+  language,
+  location: geoPoint.optional(),
+});
+
+export const createLegalQuestionBody = z.object({
+  question: z.string().trim().min(5).max(3000),
+  language,
+  aiAnswer: z.string().trim().max(6000).optional(),
+});
+
+export const answerLegalQuestionBody = z.object({
+  lawyerAnswer: z.string().trim().min(1).max(6000),
+  status: z.enum(['answered', 'referred']).optional(),
+});

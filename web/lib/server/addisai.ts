@@ -20,6 +20,8 @@ export async function transcribe(audio: Blob, filename: string, language: Langua
   form.append('audio', audio, filename);
   const url = new URL(`${BASE}/scribe/transcribe`);
   url.searchParams.set('language', language);
+  url.searchParams.set('backend', language === 'en' ? 'turbo' : 'standard');
+  url.searchParams.set('request_id', crypto.randomUUID());
   let res: Response;
   try {
     res = await fetch(url, {

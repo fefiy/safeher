@@ -1,4 +1,4 @@
-import type { Alert, Referral, Report, Service, TrustedContact, User } from '@/lib/contract';
+import type { Alert, LegalQuestion, Referral, Report, Service, TrustedContact, User } from '@/lib/contract';
 
 /* Database rows (snake_case) → API contract types (camelCase). */
 
@@ -77,5 +77,19 @@ export function toReferral(r: Row): Referral {
     status: r.status as Referral['status'],
     updatedAt: String(r.updated_at),
     note: s(r.note),
+  };
+}
+
+export function toLegalQuestion(r: Row): LegalQuestion {
+  return {
+    id: String(r.id),
+    code: String(r.code),
+    language: r.language as LegalQuestion['language'],
+    question: String(r.question),
+    aiAnswer: s(r.ai_answer),
+    status: r.status as LegalQuestion['status'],
+    lawyerAnswer: s(r.lawyer_answer),
+    answeredBy: s(r.answered_by),
+    createdAt: String(r.created_at),
   };
 }

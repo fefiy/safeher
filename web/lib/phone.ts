@@ -27,3 +27,8 @@ export function normalizeCaseCode(input: string): string | null {
   const m = input.trim().toUpperCase().match(/^SS-?(\d{4,6})$/);
   return m ? `SS-${m[1]}` : null;
 }
+
+export function normalizeQuestionCode(input: string): string | null {
+  const m = input.trim().toUpperCase().match(/^Q-?(\d{4,6})$/);
+  return m ? `Q-${m[1]}` : null;
+}

@@ -287,6 +287,8 @@ export interface GuideResponse {
 export interface RightsAskRequest {
   text: string;
   language: Language;
+  /** Used only to pick nearby free legal aid when there is no good match. */
+  location?: GeoPoint;
 }
 export interface RightsCitation {
   lawName: string;
@@ -309,8 +311,23 @@ export interface CreateLegalQuestionResponse {
   question: LegalQuestion;
 }
 
+export interface GetLegalQuestionResponse {
+  /** Public view by code: answeredBy is always null. */
+  question: LegalQuestion;
+}
+
+export interface ListLegalQuestionsResponse {
+  questions: LegalQuestion[];
+}
+
 export interface AnswerLegalQuestionRequest {
   lawyerAnswer: string;
+  /** 'referred' = sent on to a legal aid service. Default 'answered'. */
+  status?: 'answered' | 'referred';
+}
+
+export interface AnswerLegalQuestionResponse {
+  question: LegalQuestion;
 }
 
 // ============================================================================
