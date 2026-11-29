@@ -137,6 +137,7 @@ Web dashboard (Next.js) ◄── Supabase Realtime
 - `POST /api/auth/otp`, `POST /api/auth/verify`
 - `POST /api/contacts`, `GET /api/contacts/confirm/:token` (link in the "you were added" SMS)
 - `POST /api/alerts`, `POST /api/alerts/:id/location`, `POST /api/alerts/:id/audio`, `POST /api/alerts/:id/safe`
+- Phone-first SMS: the app sends `smsFromPhone: true` (on `POST /api/contacts`, `POST /api/alerts`, `POST /api/alerts/:id/safe`) when it can text from her SIM; the server then does not use AfroMessage, and numbers the SIM could not reach go to `POST /api/contacts/sms-fallback` / `POST /api/alerts/:id/sms-fallback` `{ phones }`. AfroMessage only reaches approved numbers during its beta.
 - `POST /api/reports`, `GET /api/reports/:caseCode`
 - `POST /api/evidence` (multipart `file` → `{ path }` in the private `evidence` bucket; used for report photos)
 - `GET /api/services/nearby?lat=&lng=&category=`, `POST /api/referrals` (by `reportId` or `caseCode`), `PATCH /api/referrals/:id`

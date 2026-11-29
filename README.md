@@ -66,6 +66,8 @@ Test it with **SOS settings → Test mode**: save a teammate's number, then use 
 
 The listener runs only while the SOS service has microphone access (open the app once after a reboot), pauses during an alert and while recording the word.
 
+**SMS: phone first, AfroMessage as backup.** When the SMS permission is given, every text to contacts goes silently from her own SIM: the "you were added" confirmation, the SOS location and tracking link, and "I'm safe". The phone waits for Android's "sent" result, and only the numbers that failed (no airtime, no signal) go through AfroMessage. Without the SMS permission, AfroMessage sends everything as before. The OTP code still comes from AfroMessage. Known limit: texts sent this way appear in the phone's SMS "Sent" list.
+
 ### Backend (Track C)
 
 - Database: `web/supabase/migrations/` — run with the Supabase CLI (`supabase link`, then `supabase db push`), or paste the SQL into the Supabase SQL editor. Then load services: `cd web && npm run seed:services`.
