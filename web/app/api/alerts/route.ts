@@ -12,7 +12,9 @@ import { db } from '@/lib/server/supabase';
 /**
  * POST /api/alerts — called by the phone's SOS service. Creates the alert (or returns
  * her alert that is already active), saves the first location and texts every
- * contact the live-tracking link /t/[token] through AfroMessage.
+ * contact the live-tracking link /t/[token] through AfroMessage — unless smsFromPhone:
+ * then the phone texts the link from her SIM and reports failures to
+ * POST /api/alerts/:id/sms-fallback.
  */
 export const POST = handler(async (req: Request) => {
   const userId = requireUser(req);
@@ -53,8 +55,11 @@ export const POST = handler(async (req: Request) => {
   }
 
   const trackingUrl = `${base}/t/${alert.trackingToken}`;
-  const { phones, language } = await contactPhonesAndLanguage(userId);
-  const smsDispatched = await sendSmsToAll(phones, SMS[language].alert(trackingUrl));
+  let smsDispatched = 0;
+  if (!body.smsFromPhone) {
+    const { phones, language } = await contactPhonesAndLanguage(userId);
+    smsDispatched = await sendSmsToAll(phones, SMS[language].alert(trackingUrl));
+  }
 
   return json<CreateAlertResponse>({ alert, trackingUrl, smsDispatched }, 201);
 });

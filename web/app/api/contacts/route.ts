@@ -1,4 +1,4 @@
-import type { Language, SaveContactsResponse } from '@/lib/contract';
+import type { Language, PhoneSms, SaveContactsResponse } from '@/lib/contract';
 import { sendSms } from '@/lib/server/afromessage';
 import { requireUser } from '@/lib/server/auth';
 import { ApiError, check, handler, json, publicBaseUrl, readJson } from '@/lib/server/http';
@@ -12,6 +12,10 @@ import { db } from '@/lib/server/supabase';
  * POST /api/contacts — replaces her 1–3 trusted contacts. New numbers get an SMS with
  * a link to confirm (GET /api/contacts/confirm/:token). Unchanged contacts keep their
  * confirmed state and are not texted again.
+ *
+ * With smsFromPhone the phone sends those texts itself from her SIM (AfroMessage can
+ * only reach approved numbers during its beta), so they come back in `confirmSms`;
+ * numbers the phone could not text go to POST /api/contacts/sms-fallback.
  */
 export const POST = handler(async (req: Request) => {
   const userId = requireUser(req);
@@ -50,13 +54,20 @@ export const POST = handler(async (req: Request) => {
   ) ?? []) as Row[];
 
   const base = publicBaseUrl(req);
-  await Promise.all(
-    rows
-      .filter((r) => !knownPhones.has(String(r.phone)))
-      .map((r) =>
-        sendSms(String(r.phone), SMS[language].contactAdded(`${base}/api/contacts/confirm/${r.confirm_token}`)),
-      ),
-  );
+  const fresh = rows.filter((r) => !knownPhones.has(String(r.phone)));
+  const confirmUrl = (r: Row) => `${base}/api/contacts/confirm/${r.confirm_token}`;
+  let confirmSms: PhoneSms[] | undefined;
+  if (body.smsFromPhone) {
+    confirmSms = fresh.map((r) => ({
+      phone: String(r.phone),
+      text: SMS[language].contactAddedFromPhone(confirmUrl(r)),
+    }));
+  } else {
+    await Promise.all(fresh.map((r) => sendSms(String(r.phone), SMS[language].contactAdded(confirmUrl(r)))));
+  }
 
-  return json<SaveContactsResponse>({ contacts: rows.sort((a, b) => Number(a.order) - Number(b.order)).map(toContact) });
+  return json<SaveContactsResponse>({
+    contacts: rows.sort((a, b) => Number(a.order) - Number(b.order)).map(toContact),
+    ...(confirmSms ? { confirmSms } : {}),
+  });
 });

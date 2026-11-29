@@ -74,3 +74,17 @@ describe('askRag', () => {
     expect(await askRag('q', 'en')).toBeNull();
   });
 });
+
+describe('phone-first SMS schemas', () => {
+  test('fallback takes 1-3 Ethiopian numbers', async () => {
+    const { smsFallbackBody, alertSafeBody, createAlertBody } = await import('@/lib/server/schemas');
+    expect(smsFallbackBody.parse({ phones: ['0911234567'] }).phones).toEqual(['+251911234567']);
+    expect(smsFallbackBody.safeParse({ phones: [] }).success).toBe(false);
+    expect(smsFallbackBody.safeParse({ phones: ['991'] }).success).toBe(false);
+    expect(alertSafeBody.parse({ pin: '1234', smsFromPhone: true, smsFailedPhones: [] }).smsFromPhone).toBe(true);
+    expect(
+      createAlertBody.parse({ userId: '00000000-0000-4000-8000-000000000000', trigger: 'button', smsFromPhone: true })
+        .smsFromPhone,
+    ).toBe(true);
+  });
+});

@@ -68,8 +68,10 @@ export const POST = handler(async (req: Request, ctx: Ctx<{ id: string }>) => {
     draftReportCaseCode = caseCode;
   }
 
+  // The phone usually said "I'm safe" from her SIM already; text only what it could not.
   const { phones, language } = await contactPhonesAndLanguage(userId);
-  await sendSmsToAll(phones, SMS[language].safe);
+  const failed = new Set(body.smsFailedPhones ?? []);
+  await sendSmsToAll(body.smsFromPhone ? phones.filter((p) => failed.has(p)) : phones, SMS[language].safe);
 
   return json<AlertSafeResponse>({ ok: true, alert: toAlert(updated), draftReportCaseCode });
 });
