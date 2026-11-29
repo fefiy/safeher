@@ -46,3 +46,23 @@ test('guide shows SOS on danger words', async () => {
   expect((await mockApi.guide({ message: 'he has a knife', language: 'en' })).showSOS).toBe(true);
   expect((await mockApi.guide({ message: 'I need a lawyer', language: 'en' })).showSOS).toBe(false);
 });
+
+test('rights: answer with citations, fallback, and SOS', async () => {
+  const answer = await mockApi.rightsAsk({ text: 'My husband beats me', language: 'en' });
+  expect(answer.type).toBe('answer');
+  if (answer.type === 'answer') {
+    expect(answer.citations[0].article).toBe('Art. 564');
+  }
+  const fallback = await mockApi.rightsAsk({ text: 'how do I register a business', language: 'en' });
+  expect(fallback.type).toBe('fallback');
+  expect((await mockApi.rightsAsk({ text: 'he has a knife', language: 'en' })).type).toBe('sos');
+});
+
+test('ask a lawyer: question code can be checked', async () => {
+  const { code } = await mockApi.createLegalQuestion({ question: 'Can I keep the house?', language: 'am' });
+  expect(code).toMatch(/^Q-\d{4}$/);
+  const { question } = await mockApi.getLegalQuestion(code.toLowerCase());
+  expect(question.status).toBe('open');
+  expect(question.lawyerAnswer).toBeNull();
+  await expect(mockApi.getLegalQuestion('Q-0000')).rejects.toEqual(new ApiError('not_found'));
+});

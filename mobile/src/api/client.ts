@@ -1,11 +1,14 @@
 import axios, { AxiosError } from 'axios';
 import { APP_CONFIG } from '../config';
 import type {
+  CreateLegalQuestionResponse,
   CreateReferralResponse,
   CreateReportResponse,
+  GetLegalQuestionResponse,
   GetReportByCaseCodeResponse,
   GuideResponse,
   NearbyServicesResponse,
+  RightsAskResponse,
   SaveContactsResponse,
   SendOtpResponse,
   SttResponse,
@@ -103,6 +106,15 @@ const realApi: SafeHerApi = {
     ),
   createReferral: (body) => call(() => http.post<CreateReferralResponse>('/api/referrals', body)),
   guide: (body) => call(() => http.post<GuideResponse>('/api/guide', body)),
+  // Legal answers can take a while (retrieval + model), so allow longer than usual.
+  rightsAsk: (body) =>
+    call(() => http.post<RightsAskResponse>('/api/rights/ask', body, { timeout: 40_000 })),
+  createLegalQuestion: (body) =>
+    call(() => http.post<CreateLegalQuestionResponse>('/api/rights/questions', body)),
+  getLegalQuestion: (code) =>
+    call(() =>
+      http.get<GetLegalQuestionResponse>(`/api/rights/questions/${encodeURIComponent(code)}`),
+    ),
 };
 
 export const api: SafeHerApi = APP_CONFIG.useMockApi ? mockApi : realApi;

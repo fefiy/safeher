@@ -1,11 +1,15 @@
 import {
   MOCK_GUIDE_RESPONSE,
+  MOCK_LEGAL_QUESTIONS,
+  MOCK_RIGHTS_RESPONSE,
   MOCK_REPORTS,
   MOCK_SERVICES,
   type CaseStatus,
   type GeoPoint,
   type GetReportByCaseCodeResponse,
   type GuideResponse,
+  type LegalQuestion,
+  type RightsAskResponse,
   type Report,
   type Service,
   type TrustedContact,
@@ -56,6 +60,35 @@ function withDistance(point: GeoPoint, services: Service[]): Service[] {
 }
 
 const DANGER_WORDS = /(danger|kill|knife|gun|right now|help me|ይገድለኛል|አደጋ|balaa|ajjeesa|ይቐትለኒ)/i;
+
+const legalQuestions: LegalQuestion[] = [
+  ...MOCK_LEGAL_QUESTIONS,
+  {
+    id: 'lq-2',
+    code: 'Q-5521',
+    language: 'en',
+    question: 'My parents want me to marry next month. I am 16. What can I do?',
+    aiAnswer: null,
+    status: 'answered',
+    lawyerAnswer:
+      'Under the Revised Family Code (Art. 7) nobody under 18 may marry, and a marriage needs your free consent (Art. 6). You can ask the women and children unit at a police station or a free legal aid center to stop it.',
+    answeredBy: null,
+    createdAt: '2026-11-25T09:00:00Z',
+  },
+];
+
+/** Words that the mock "knows" an article for (violence at home → Art. 564). */
+const MOCK_LAW_WORDS = /(beat|hit|husband|partner|violence|ይደበድበኛል|ባለቤቴ|rukuta|abbaan manaa|ይወቕዓኒ|ሰብኣየይ)/i;
+
+function mockRightsReply(text: string): RightsAskResponse {
+  if (DANGER_WORDS.test(text)) {
+    return { type: 'sos' };
+  }
+  if (MOCK_LAW_WORDS.test(text)) {
+    return MOCK_RIGHTS_RESPONSE;
+  }
+  return { type: 'fallback', suggestedServiceIds: MOCK_SERVICES.filter((s) => s.category === 'legal').map((s) => s.id) };
+}
 
 function mockGuideReply(message: string): GuideResponse {
   if (DANGER_WORDS.test(message)) {
@@ -200,4 +233,36 @@ export const mockApi: SafeHerApi = {
     }),
 
   guide: (body) => mock(() => mockGuideReply(body.message)),
+
+  rightsAsk: (body) => mock(() => mockRightsReply(body.text)),
+
+  createLegalQuestion: (body) =>
+    mock(() => {
+      let code: string;
+      do {
+        code = `Q-${Math.floor(1000 + Math.random() * 9000)}`;
+      } while (legalQuestions.some((q) => q.code === code));
+      const question: LegalQuestion = {
+        id: `lq-${legalQuestions.length + 1}`,
+        code,
+        language: body.language,
+        question: body.question,
+        aiAnswer: body.aiAnswer ?? null,
+        status: 'open',
+        lawyerAnswer: null,
+        answeredBy: null,
+        createdAt: new Date().toISOString(),
+      };
+      legalQuestions.push(question);
+      return { code, question };
+    }),
+
+  getLegalQuestion: (code) =>
+    mock(() => {
+      const question = legalQuestions.find((q) => q.code === code.toUpperCase());
+      if (!question) {
+        throw new ApiError('not_found');
+      }
+      return { question: { ...question } };
+    }),
 };

@@ -37,3 +37,8 @@ export function normalizeCaseCode(input: string): string | null {
 export function maskPhone(phone: string): string {
   return `${phone.slice(0, 4)} ••• ••• •${phone.slice(-2)}`;
 }
+
+export function normalizeQuestionCode(input: string): string | null {
+  const m = input.trim().toUpperCase().match(/^Q-?(\d{4,6})$/);
+  return m ? `Q-${m[1]}` : null;
+}

@@ -1,14 +1,19 @@
 import type {
+  CreateLegalQuestionRequest,
+  CreateLegalQuestionResponse,
   CreateReferralRequest,
   CreateReferralResponse,
   CreateReportRequest,
   CreateReportResponse,
   GeoPoint,
+  GetLegalQuestionResponse,
   GetReportByCaseCodeResponse,
   GuideRequest,
   GuideResponse,
   Language,
   NearbyServicesResponse,
+  RightsAskRequest,
+  RightsAskResponse,
   SaveContactsRequest,
   SaveContactsResponse,
   SendOtpRequest,
@@ -38,4 +43,7 @@ export interface SafeHerApi {
   nearbyServices(point: GeoPoint, category?: ServiceCategory): Promise<NearbyServicesResponse>;
   createReferral(body: CreateReferralRequest): Promise<CreateReferralResponse>;
   guide(body: GuideRequest): Promise<GuideResponse>;
+  rightsAsk(body: RightsAskRequest): Promise<RightsAskResponse>;
+  createLegalQuestion(body: CreateLegalQuestionRequest): Promise<CreateLegalQuestionResponse>;
+  getLegalQuestion(code: string): Promise<GetLegalQuestionResponse>;
 }
