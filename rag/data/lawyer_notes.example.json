@@ -1,0 +1,13 @@
+[
+  {
+    "_note": "Copy to lawyer_notes.json. Each note is written or checked by a partner lawyer; set approved to true only after that review. Lawyer notes rank above law text.",
+    "source": "lawyer_note",
+    "law_name": "Criminal Code (Proclamation 414/2004)",
+    "article": "Art. 564",
+    "title": "What to do after violence at home",
+    "language": "en",
+    "content": "Write the lawyer's plain-language note here: where she can report, what evidence helps (for example a medical certificate from a one-stop center), and where free legal aid is available.",
+    "version": "notes-1",
+    "approved": false
+  }
+]
