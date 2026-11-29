@@ -159,9 +159,28 @@ export interface SaveContactsRequest {
     phone: string;
     order: 1 | 2 | 3;
   }>;
+  /**
+   * True when the phone will text new contacts itself from her SIM (free, works for
+   * any number). The server then returns the texts in `confirmSms` instead of sending.
+   */
+  smsFromPhone?: boolean;
+}
+/** A text for the phone to send from her SIM. */
+export interface PhoneSms {
+  phone: string;
+  text: string;
 }
 export interface SaveContactsResponse {
   contacts: TrustedContact[];
+  /** Only with smsFromPhone: the confirmation texts the phone should send. */
+  confirmSms?: PhoneSms[];
+}
+/** Numbers the phone could not text: the server sends these through AfroMessage. */
+export interface SmsFallbackRequest {
+  phones: string[];
+}
+export interface SmsFallbackResponse {
+  sent: number;
 }
 
 // Alerts (SOS)
@@ -169,6 +188,8 @@ export interface CreateAlertRequest {
   userId: string;
   trigger: AlertTrigger;
   location?: GeoPoint;
+  /** The phone texts the tracking link itself; failures go to /api/alerts/:id/sms-fallback. */
+  smsFromPhone?: boolean;
 }
 export interface CreateAlertResponse {
   alert: Alert;
@@ -193,6 +214,9 @@ export interface AlertAudioResponse {
 
 export interface AlertSafeRequest {
   pin: string;
+  /** The phone already sent "I'm safe" from her SIM; the server texts only smsFailedPhones. */
+  smsFromPhone?: boolean;
+  smsFailedPhones?: string[];
 }
 export interface AlertSafeResponse {
   ok: boolean;

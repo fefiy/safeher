@@ -40,12 +40,16 @@ export const saveContactsBody = z.object({
     .array(z.object({ name: z.string().trim().min(1).max(80), phone, order: z.union([z.literal(1), z.literal(2), z.literal(3)]) }))
     .min(1)
     .max(3),
+  smsFromPhone: z.boolean().optional(),
 });
+
+export const smsFallbackBody = z.object({ phones: z.array(phone).min(1).max(3) });
 
 export const createAlertBody = z.object({
   userId: z.string().uuid(),
   trigger: z.enum(['button', 'power', 'codeword']),
   location: geoPoint.optional(),
+  smsFromPhone: z.boolean().optional(),
 });
 
 export const alertLocationBody = z.object({
@@ -53,7 +57,11 @@ export const alertLocationBody = z.object({
   recordedAt: z.string().datetime({ offset: true }).optional(),
 });
 
-export const alertSafeBody = z.object({ pin });
+export const alertSafeBody = z.object({
+  pin,
+  smsFromPhone: z.boolean().optional(),
+  smsFailedPhones: z.array(phone).max(3).optional(),
+});
 
 export const createReportBody = z.object({
   userId: z.string().uuid().nullable().optional(),
