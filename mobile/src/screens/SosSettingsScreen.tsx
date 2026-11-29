@@ -89,7 +89,9 @@ export function SosSettingsScreen({ navigation }: AppScreenProps<'SosSettings'>)
     setContactsError(null);
     setSavingContacts(true);
     try {
-      await api.saveContacts({ userId: session.userId, contacts: result.contacts });
+      if (session.userId) {
+        await api.saveContacts({ userId: session.userId, contacts: result.contacts });
+      }
       await setContacts(result.contacts);
       setContactsSaved(true);
     } catch (err) {

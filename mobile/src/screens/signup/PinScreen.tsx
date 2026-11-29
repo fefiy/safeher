@@ -1,7 +1,6 @@
 import React, { useRef, useState } from 'react';
 import { Text } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import { api, errorCode, setAuthToken } from '../../api/client';
 import { Screen } from '../../components/Screen';
 import { Button, StepProgress, TextField, type TextInputRef } from '../../components/ui';
 import type { SignupScreenProps } from '../../navigation/types';
@@ -13,15 +12,14 @@ export function PinScreen({ navigation }: SignupScreenProps<'Pin'>) {
   const { t } = useTranslation();
   const signup = useAppStore((s) => s.signup);
   const updateSignup = useAppStore((s) => s.updateSignup);
-  const [pin, setPin] = useState('');
-  const [confirm, setConfirm] = useState('');
+  const [pin, setPin] = useState(signup.pin ?? '');
+  const [confirm, setConfirm] = useState(signup.pin ?? '');
   const [error, setError] = useState<string | null>(null);
-  const [busy, setBusy] = useState(false);
   const confirmRef = useRef<TextInputRef>(null);
 
   const digits = (v: string) => v.replace(/\D/g, '').slice(0, 6);
 
-  const submit = async () => {
+  const submit = () => {
     if (!isValidPin(pin)) {
       setError(t('signup.pinInvalid'));
       return;
@@ -30,47 +28,34 @@ export function PinScreen({ navigation }: SignupScreenProps<'Pin'>) {
       setError(t('signup.pinMismatch'));
       return;
     }
-    if (!signup.phone || !signup.code) {
-      navigation.navigate('Phone');
-      return;
-    }
     setError(null);
-    setBusy(true);
-    try {
-      const res = await api.verifyOtp({
-        phone: signup.phone,
-        code: signup.code,
-        pin,
-        language: signup.language,
-      });
-      setAuthToken(res.token);
-      updateSignup({ userId: res.user.id, token: res.token, pin, code: undefined });
-      navigation.navigate('Contacts');
-    } catch (err) {
-      const code = errorCode(err);
-      if (code === 'invalid') {
-        // Most likely a wrong SMS code: send her back to fix it.
-        updateSignup({ code: undefined, otpRejected: true });
-        navigation.navigate('Otp');
-        return;
-      }
-      setError(t(`errors.${code}`));
-    } finally {
-      setBusy(false);
-    }
+    updateSignup({ pin, step: 'Contacts' });
+    navigation.navigate('Contacts');
+  };
+
+  const skip = () => {
+    setError(null);
+    updateSignup({ step: 'Contacts' });
+    navigation.navigate('Contacts');
   };
 
   return (
     <Screen
       title={t('signup.pinTitle')}
-      header={<StepProgress step={4} total={SIGNUP_STEPS} label={t('signup.step', { n: 4 })} />}
+      header={<StepProgress step={3} total={SIGNUP_STEPS} label={t('signup.step', { n: 3 })} />}
       footer={
-        <Button
-          label={t('common.continue')}
-          onPress={submit}
-          loading={busy}
-          disabled={pin.length < 4 || confirm.length < 4}
-        />
+        <>
+          <Button
+            label={t('common.continue')}
+            onPress={submit}
+            disabled={pin.length < 4 || confirm.length < 4}
+          />
+          <Button
+            variant="ghost"
+            label={t('common.skipForNow')}
+            onPress={skip}
+          />
+        </>
       }
     >
       <Text className="mb-5 text-sm leading-5 text-ink-muted">{t('signup.pinSubtitle')}</Text>

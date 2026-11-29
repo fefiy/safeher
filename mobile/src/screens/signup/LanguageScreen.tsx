@@ -26,7 +26,15 @@ export function LanguageScreen({ navigation }: SignupScreenProps<'Language'>) {
     <Screen
       title={t('signup.languageTitle')}
       header={<StepProgress step={1} total={SIGNUP_STEPS} label={t('signup.step', { n: 1 })} />}
-      footer={<Button label={t('common.continue')} onPress={() => navigation.navigate('Phone')} />}
+      footer={
+        <Button
+          label={t('common.continue')}
+          onPress={() => {
+            updateSignup({ step: 'Permissions' });
+            navigation.navigate('Permissions');
+          }}
+        />
+      }
     >
       <View className="mb-6 flex-row items-center rounded-3xl bg-brand-soft p-4">
         <View className="mr-3 h-11 w-11 items-center justify-center rounded-2xl bg-brand">

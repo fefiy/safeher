@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Pressable, Text, TextInput, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import { api, errorCode } from '../../api/client';
+import { api, errorCode, setAuthToken } from '../../api/client';
 import { Screen } from '../../components/Screen';
 import { Button, ErrorText, StepProgress, type TextInputRef } from '../../components/ui';
 import { APP_CONFIG } from '../../config';
@@ -25,9 +25,11 @@ export function OtpScreen({ navigation }: SignupScreenProps<'Otp'>) {
   const { colors } = useTheme();
   const signup = useAppStore((s) => s.signup);
   const updateSignup = useAppStore((s) => s.updateSignup);
+  const finishSignup = useAppStore((s) => s.finishSignup);
   const input = useRef<TextInputRef>(null);
   const [code, setCode] = useState('');
   const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
   const [resending, setResending] = useState(false);
   const [wait, setWait] = useState(RESEND_AFTER_S);
 
@@ -41,13 +43,36 @@ export function OtpScreen({ navigation }: SignupScreenProps<'Otp'>) {
     return () => clearTimeout(id);
   }, [wait]);
 
-  const submit = (value = code) => {
+  const submit = async (value = code) => {
     if (!CODE_RE.test(value)) {
       setError(t('signup.otpInvalid'));
       return;
     }
-    updateSignup({ code: value, otpRejected: false });
-    navigation.navigate('Pin');
+    if (!signup.phone) {
+      navigation.navigate('Phone');
+      return;
+    }
+    setError(null);
+    setBusy(true);
+    try {
+      const res = await api.verifyOtp({
+        phone: signup.phone,
+        code: value,
+        pin: signup.pin || '0000',
+        language: signup.language,
+      });
+      setAuthToken(res.token);
+      if (signup.contacts?.length) {
+        await api.saveContacts({ userId: res.user.id, contacts: signup.contacts });
+      }
+      updateSignup({ userId: res.user.id, token: res.token, code: undefined, otpRejected: false });
+      await finishSignup();
+    } catch (err) {
+      const c = errorCode(err);
+      setError(c === 'invalid' ? t('signup.otpInvalid') : t(`errors.${c}`));
+    } finally {
+      setBusy(false);
+    }
   };
 
   const onChange = (v: string) => {
@@ -82,9 +107,22 @@ export function OtpScreen({ navigation }: SignupScreenProps<'Otp'>) {
   return (
     <Screen
       title={t('signup.otpTitle')}
-      header={<StepProgress step={3} total={SIGNUP_STEPS} label={t('signup.step', { n: 3 })} />}
+      header={<StepProgress step={5} total={SIGNUP_STEPS} label={t('signup.step', { n: 5 })} />}
       footer={
-        <Button label={t('common.continue')} onPress={() => submit()} disabled={code.length < CODE_LENGTH} />
+        <>
+          <Button
+            label={t('common.continue')}
+            onPress={() => submit()}
+            loading={busy}
+            disabled={code.length < CODE_LENGTH}
+          />
+          <Button
+            variant="ghost"
+            label={t('common.skipForNow')}
+            onPress={() => finishSignup()}
+            disabled={busy}
+          />
+        </>
       }
     >
       <Text className="mb-5 text-sm leading-5 text-ink-muted">

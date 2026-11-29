@@ -7,9 +7,11 @@ import { SOS, type SosEvent } from '../sos/SOS';
 import {
   DEFAULT_SETTINGS,
   secureStore,
+  type SignupStep,
   type StoredContact,
   type StoredSession,
   type StoredSettings,
+  type StoredSignupDraft,
 } from '../storage/secure';
 
 export type SosStatus =
@@ -17,17 +19,11 @@ export type SosStatus =
   | { state: 'countdown'; secondsLeft: number }
   | { state: 'active' };
 
-/** Signup answers kept in memory only until signup finishes. */
-export interface SignupDraft {
-  language: Language;
-  phone?: string;
+/** Signup answers kept in encrypted draft storage until signup finishes. */
+export interface SignupDraft extends StoredSignupDraft {
   code?: string;
-  userId?: string;
-  token?: string;
-  pin?: string;
   /** Set when the server rejected the SMS code, so the code screen shows an error. */
   otpRejected?: boolean;
-  contacts?: StoredContact[];
 }
 
 interface AppState {
@@ -40,13 +36,17 @@ interface AppState {
   hydrate(): Promise<void>;
   updateSignup(patch: Partial<SignupDraft>): void;
   finishSignup(): Promise<void>;
+  resumeSetup(step?: SignupStep): Promise<void>;
   setContacts(contacts: StoredContact[]): Promise<void>;
   updateSettings(patch: Partial<StoredSettings>): Promise<void>;
   wipeEverything(): Promise<void>;
 }
 
 function startSos(session: StoredSession, settings: StoredSettings) {
-  setAuthToken(session.token);
+  setAuthToken(session.token || null);
+  if (!session.userId || !session.pin) {
+    return;
+  }
   SOS.start({
     userId: session.userId,
     apiBaseUrl: APP_CONFIG.apiBaseUrl,
@@ -69,41 +69,64 @@ export const useAppStore = create<AppState>((set, get) => ({
   sos: { state: 'idle' },
 
   async hydrate() {
-    const [session, settings] = await Promise.all([
+    const [session, settings, draft] = await Promise.all([
       secureStore.loadSession(),
       secureStore.loadSettings(),
+      secureStore.loadSignupDraft(),
     ]);
-    await i18n.changeLanguage(settings.language);
+    const activeLanguage = session ? settings.language : (draft?.language ?? settings.language);
+    await i18n.changeLanguage(activeLanguage);
     if (session) {
       startSos(session, settings);
     }
-    set({ hydrated: true, session, settings, signup: { language: settings.language } });
+    const signup: SignupDraft = draft ?? { language: activeLanguage };
+    set({ hydrated: true, session, settings, signup });
   },
 
   updateSignup(patch) {
-    set({ signup: { ...get().signup, ...patch } });
+    const next: SignupDraft = { ...get().signup, ...patch };
+    set({ signup: next });
+    const { code: _c, otpRejected: _o, ...persisted } = next;
+    secureStore.saveSignupDraft(persisted).catch(() => {});
   },
 
   async finishSignup() {
     const { signup, settings } = get();
-    const contacts = signup.contacts;
-    if (!signup.userId || !signup.token || !signup.phone || !signup.pin || !contacts?.length) {
-      throw new Error('signup_incomplete');
-    }
     const session: StoredSession = {
-      userId: signup.userId,
-      token: signup.token,
-      phone: signup.phone,
+      userId: signup.userId ?? '',
+      token: signup.token ?? '',
+      phone: signup.phone ?? '',
       language: signup.language,
-      pin: signup.pin,
-      contacts,
+      pin: signup.pin ?? '',
+      contacts: signup.contacts ?? [],
     };
     const nextSettings = { ...settings, language: signup.language };
     await secureStore.saveSession(session);
     await secureStore.saveSettings(nextSettings);
+    await secureStore.clearSignupDraft();
     startSos(session, nextSettings);
     // Drop the draft (it holds the OTP code and PIN) as soon as it is saved.
     set({ session, settings: nextSettings, signup: { language: signup.language } });
+  },
+
+  async resumeSetup(step) {
+    const { session, settings } = get();
+    if (!session) {
+      return;
+    }
+    const firstMissing: SignupStep =
+      step ?? (!session.pin ? 'Pin' : !session.contacts.length ? 'Contacts' : 'Phone');
+    const draft: StoredSignupDraft = {
+      language: settings.language,
+      step: firstMissing,
+      phone: session.phone || undefined,
+      userId: session.userId || undefined,
+      token: session.token || undefined,
+      pin: session.pin || undefined,
+      contacts: session.contacts.length ? session.contacts : undefined,
+    };
+    await secureStore.saveSignupDraft(draft);
+    set({ session: null, signup: draft });
   },
 
   async setContacts(contacts) {

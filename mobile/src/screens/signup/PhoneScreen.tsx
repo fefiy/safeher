@@ -15,6 +15,7 @@ export function PhoneScreen({ navigation }: SignupScreenProps<'Phone'>) {
   const { t } = useTranslation();
   const signup = useAppStore((s) => s.signup);
   const updateSignup = useAppStore((s) => s.updateSignup);
+  const finishSignup = useAppStore((s) => s.finishSignup);
   const [value, setValue] = useState(signup.phone ?? '');
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -31,7 +32,7 @@ export function PhoneScreen({ navigation }: SignupScreenProps<'Phone'>) {
     setBusy(true);
     try {
       await api.sendOtp({ phone, language: signup.language });
-      updateSignup({ phone, otpRejected: false });
+      updateSignup({ phone, otpRejected: false, step: 'Otp' });
       navigation.navigate('Otp');
     } catch (err) {
       setError(t(`errors.${errorCode(err)}`));
@@ -43,8 +44,18 @@ export function PhoneScreen({ navigation }: SignupScreenProps<'Phone'>) {
   return (
     <Screen
       title={t('signup.phoneTitle')}
-      header={<StepProgress step={2} total={SIGNUP_STEPS} label={t('signup.step', { n: 2 })} />}
-      footer={<Button label={t('common.continue')} onPress={submit} loading={busy} disabled={!valid} />}
+      header={<StepProgress step={5} total={SIGNUP_STEPS} label={t('signup.step', { n: 5 })} />}
+      footer={
+        <>
+          <Button label={t('common.continue')} onPress={submit} loading={busy} disabled={!valid} />
+          <Button
+            variant="ghost"
+            label={t('common.skipForNow')}
+            onPress={() => finishSignup()}
+            disabled={busy}
+          />
+        </>
+      }
     >
       <TextField
         label={t('signup.phoneLabel')}

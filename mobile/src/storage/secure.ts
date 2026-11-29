@@ -30,9 +30,22 @@ export interface StoredSettings {
   testContactPhone: string | null;
 }
 
+export type SignupStep = 'Language' | 'Permissions' | 'Pin' | 'Contacts' | 'Phone' | 'Otp';
+
+export interface StoredSignupDraft {
+  language: Language;
+  step?: SignupStep;
+  phone?: string;
+  userId?: string;
+  token?: string;
+  pin?: string;
+  contacts?: StoredContact[];
+}
+
 const KEYS = {
   session: 'safeher.session',
   settings: 'safeher.settings',
+  signupDraft: 'safeher.signupDraft',
 } as const;
 
 export const DEFAULT_SETTINGS: StoredSettings = {
@@ -58,6 +71,10 @@ export const secureStore = {
     return { ...DEFAULT_SETTINGS, ...(await readJson<Partial<StoredSettings>>(KEYS.settings)) };
   },
   saveSettings: (s: StoredSettings) => EncryptedStorage.setItem(KEYS.settings, JSON.stringify(s)),
+  loadSignupDraft: () => readJson<StoredSignupDraft>(KEYS.signupDraft),
+  saveSignupDraft: (d: StoredSignupDraft) =>
+    EncryptedStorage.setItem(KEYS.signupDraft, JSON.stringify(d)),
+  clearSignupDraft: () => EncryptedStorage.removeItem(KEYS.signupDraft).catch(() => {}),
   /** "Delete everything": removes every SafeHer value from the phone. */
   wipeAll: () => EncryptedStorage.clear(),
 };

@@ -4,7 +4,7 @@ import { Check, MapPin, MessageSquare, Mic, Phone, type LucideIcon } from 'lucid
 import { Icon } from '../../components/Icon';
 import { useTranslation } from 'react-i18next';
 import { Screen } from '../../components/Screen';
-import { Button, Card, ErrorText } from '../../components/ui';
+import { Button, Card, StepProgress } from '../../components/ui';
 import type { SignupScreenProps } from '../../navigation/types';
 import {
   checkGroup,
@@ -14,7 +14,7 @@ import {
   type PermissionGroup,
 } from '../../sos/permissions';
 import { useAppStore } from '../../store/useAppStore';
-import { errorCode } from '../../api/client';
+import { SIGNUP_STEPS } from './LanguageScreen';
 
 const ITEMS: Array<{ group: PermissionGroup; title: string; desc: string; icon: LucideIcon }> = [
   { group: 'location', title: 'permissions.location', desc: 'permissions.locationDesc', icon: MapPin },
@@ -92,31 +92,27 @@ export function PermissionsList() {
   );
 }
 
-export function PermissionsScreen(_props: SignupScreenProps<'Permissions'>) {
+export function PermissionsScreen({ navigation }: SignupScreenProps<'Permissions'>) {
   const { t } = useTranslation();
-  const finishSignup = useAppStore((s) => s.finishSignup);
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const updateSignup = useAppStore((s) => s.updateSignup);
 
-  const finish = async () => {
-    setBusy(true);
-    setError(null);
-    try {
-      // Saving the session switches the app to Home.
-      await finishSignup();
-    } catch (err) {
-      setError(t(`errors.${errorCode(err)}`));
-      setBusy(false);
-    }
+  const next = () => {
+    updateSignup({ step: 'Pin' });
+    navigation.navigate('Pin');
   };
 
   return (
     <Screen
       title={t('permissions.title')}
+      header={<StepProgress step={2} total={SIGNUP_STEPS} label={t('signup.step', { n: 2 })} />}
       footer={
         <>
-          <ErrorText text={error} />
-          <Button label={t('permissions.finish')} onPress={finish} loading={busy} />
+          <Button label={t('common.continue')} onPress={next} />
+          <Button
+            variant="ghost"
+            label={t('common.skipForNow')}
+            onPress={next}
+          />
         </>
       }
     >
