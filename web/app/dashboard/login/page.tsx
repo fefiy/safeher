@@ -3,6 +3,7 @@
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { Loader2, Lock, ShieldAlert } from 'lucide-react';
+import { homeFor } from '@/components/dashboard/Shell';
 import { Button } from '@/components/ui/button';
 import { source } from '@/lib/dashboard/source';
 
@@ -25,7 +26,7 @@ export default function LoginPage() {
     setError(null);
     try {
       await source.signIn(email.trim(), password);
-      router.replace('/dashboard/reports');
+      router.replace(homeFor(await source.me()));
     } catch (err) {
       setError(ERRORS[(err as Error).message] ?? 'Could not sign in. Check your connection and try again.');
       setBusy(false);

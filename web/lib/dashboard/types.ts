@@ -1,4 +1,12 @@
-import type { AbuseType, AlertStatus, AlertTrigger, CaseStatus, ConsentChoice, UrgencyLevel } from '@/lib/contract';
+import type {
+  AbuseType,
+  AlertStatus,
+  AlertTrigger,
+  CaseStatus,
+  ConsentChoice,
+  LegalQuestion,
+  UrgencyLevel,
+} from '@/lib/contract';
 
 /** One row in the caseworker inbox = one referral of a report to this service. */
 export interface InboxItem {
@@ -59,6 +67,9 @@ export interface DashboardSource {
   alertAudio(alertId: string): Promise<EvidenceItem[]>;
   /** Calls back whenever alerts or locations change. Returns an unsubscribe function. */
   watchAlerts(onChange: () => void): () => void;
+  /** Lawyers: anonymous legal questions (SPEC M7). */
+  questions(): Promise<LegalQuestion[]>;
+  answerQuestion(id: string, lawyerAnswer: string, status: 'answered' | 'referred'): Promise<LegalQuestion>;
 }
 
 export const STATUS_ORDER: CaseStatus[] = ['received', 'contacted', 'supported', 'closed'];

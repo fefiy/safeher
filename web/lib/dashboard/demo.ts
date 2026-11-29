@@ -1,4 +1,4 @@
-import type { CaseStatus } from '@/lib/contract';
+import type { CaseStatus, LegalQuestion } from '@/lib/contract';
 import type { AlertSummary, DashboardSource, InboxItem, TrailPoint } from './types';
 
 /**
@@ -100,6 +100,44 @@ const safeAlert: AlertSummary = {
   ],
 };
 
+const questions: LegalQuestion[] = [
+  {
+    id: 'demo-lq-1',
+    code: 'Q-7315',
+    language: 'en',
+    question: 'Can I get a protection order if my husband keeps threatening me? We have two children.',
+    aiAnswer: null,
+    status: 'open',
+    lawyerAnswer: null,
+    answeredBy: null,
+    createdAt: iso(40),
+  },
+  {
+    id: 'demo-lq-2',
+    code: 'Q-2096',
+    language: 'am',
+    question: 'ባለቤቴ ቤቱ የእኔ ብቻ ነው ይላል። በትዳር ውስጥ የገዛነው ቤት ላይ መብት አለኝ?',
+    aiAnswer:
+      'በተሻሻለው የቤተሰብ ሕግ አንቀጽ 62 መሠረት በትዳር ጊዜ የተገኘ ገቢና በዚያ የተገዛ ንብረት የሁለቱም የጋራ ንብረት ነው። ይህ አጠቃላይ መረጃ ነው፤ የሕግ ምክር አይደለም።',
+    status: 'open',
+    lawyerAnswer: null,
+    answeredBy: null,
+    createdAt: iso(190),
+  },
+  {
+    id: 'demo-lq-3',
+    code: 'Q-5521',
+    language: 'en',
+    question: 'My parents want me to marry next month. I am 16. What can I do?',
+    aiAnswer: null,
+    status: 'answered',
+    lawyerAnswer:
+      'Under the Revised Family Code (Art. 7) nobody under 18 may marry, and a marriage needs your free consent (Art. 6). You can ask the women and children unit at the nearest police station or a free legal aid center to stop it. You do not need your parents to come with you.',
+    answeredBy: 'demo-lawyer',
+    createdAt: iso(60 * 26),
+  },
+];
+
 const wait = (ms = 250) => new Promise((r) => setTimeout(r, ms));
 
 export const demoSource: DashboardSource = {
@@ -145,6 +183,17 @@ export const demoSource: DashboardSource = {
   watchAlerts(onChange) {
     const id = setInterval(onChange, 15_000);
     return () => clearInterval(id);
+  },
+  async questions() {
+    await wait();
+    return questions.map((q) => ({ ...q }));
+  },
+  async answerQuestion(id, lawyerAnswer, status) {
+    await wait();
+    const found = questions.find((q) => q.id === id);
+    if (!found) throw new Error('not_found');
+    Object.assign(found, { lawyerAnswer, status, answeredBy: 'demo-lawyer' });
+    return { ...found };
   },
 };
 

@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { createContext, useContext, useEffect, useState } from 'react';
-import { Inbox, LogOut, Radio, ShieldAlert } from 'lucide-react';
+import { Inbox, LogOut, Radio, Scale, ShieldAlert } from 'lucide-react';
 import { ThemeToggle } from '@/components/theme-toggle';
 import { source } from '@/lib/dashboard/source';
 import type { StaffProfile } from '@/lib/dashboard/types';
@@ -12,10 +12,21 @@ import { cn } from '@/lib/utils';
 const StaffContext = createContext<StaffProfile | null>(null);
 export const useStaff = () => useContext(StaffContext);
 
-const NAV = [
+const CASEWORKER_NAV = [
   { href: '/dashboard/reports', label: 'Cases', Icon: Inbox },
   { href: '/dashboard/alerts', label: 'Live alerts', Icon: Radio },
 ];
+const LAWYER_NAV = [{ href: '/dashboard/questions', label: 'Legal questions', Icon: Scale }];
+
+/** Lawyers see only legal questions; caseworkers see cases and alerts; demo shows everything. */
+function navFor(staff: StaffProfile) {
+  if (source.mode === 'demo') return [...CASEWORKER_NAV, ...LAWYER_NAV];
+  return staff.role === 'lawyer' ? LAWYER_NAV : CASEWORKER_NAV;
+}
+
+export function homeFor(staff: StaffProfile | null): string {
+  return staff?.role === 'lawyer' && source.mode !== 'demo' ? '/dashboard/questions' : '/dashboard/reports';
+}
 
 /** Signed-in frame for every dashboard page. Sends signed-out visitors to the login page. */
 export function DashboardShell({ children }: { children: React.ReactNode }) {
@@ -33,12 +44,13 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
         if (!alive) return;
         setStaff(me);
         if (!me) router.replace('/dashboard/login');
+        else if (!navFor(me).some((n) => pathname.startsWith(n.href))) router.replace(homeFor(me));
       })
       .catch(() => alive && router.replace('/dashboard/login'));
     return () => {
       alive = false;
     };
-  }, [isLogin, router]);
+  }, [isLogin, router, pathname]);
 
   if (isLogin) return <>{children}</>;
 
@@ -50,6 +62,8 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
     );
   }
 
+  const NAV = navFor(staff);
+
   const signOut = async () => {
     await source.signOut();
     router.replace('/dashboard/login');
@@ -59,7 +73,7 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
     <StaffContext.Provider value={staff}>
       <div className="min-h-screen lg:grid lg:grid-cols-[260px_1fr]">
         <aside className="hidden border-r border-line bg-surface lg:flex lg:flex-col">
-          <Brand />
+          <Brand href={homeFor(staff)} />
           <nav className="flex-1 space-y-1 px-3" aria-label="Dashboard">
             {NAV.map(({ href, label, Icon }) => {
               const active = pathname.startsWith(href);
@@ -95,7 +109,7 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
         {/* Phone / tablet header */}
         <header className="sticky top-0 z-20 border-b border-line bg-surface/95 backdrop-blur lg:hidden">
           <div className="flex items-center justify-between px-4 py-3">
-            <Brand compact />
+            <Brand compact href={homeFor(staff)} />
             <button
               type="button"
               onClick={signOut}
@@ -140,15 +154,15 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
   );
 }
 
-function Brand({ compact = false }: { compact?: boolean }) {
+function Brand({ compact = false, href }: { compact?: boolean; href: string }) {
   return (
-    <Link href="/dashboard/reports" className={cn('flex items-center gap-2.5', !compact && 'px-6 py-6')}>
+    <Link href={href} className={cn('flex items-center gap-2.5', !compact && 'px-6 py-6')}>
       <span className="flex size-9 items-center justify-center rounded-2xl bg-brand text-brand-fg">
         <ShieldAlert className="size-5" aria-hidden />
       </span>
       <span>
         <span className="block text-sm font-bold leading-tight text-ink">SafeHer</span>
-        <span className="block text-[11px] leading-tight text-ink-muted">Caseworker dashboard</span>
+        <span className="block text-[11px] leading-tight text-ink-muted">Staff dashboard</span>
       </span>
     </Link>
   );

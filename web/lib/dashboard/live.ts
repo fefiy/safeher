@@ -1,7 +1,7 @@
 'use client';
 
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
-import type { CaseStatus } from '@/lib/contract';
+import type { AnswerLegalQuestionResponse, CaseStatus, ListLegalQuestionsResponse } from '@/lib/contract';
 import type { AlertSummary, DashboardSource, EvidenceItem, InboxItem } from './types';
 
 /**
@@ -164,5 +164,18 @@ export const liveSource: DashboardSource = {
       clearInterval(poll);
       sb().removeChannel(channel);
     };
+  },
+
+  async questions() {
+    const res = await api<ListLegalQuestionsResponse>('/api/rights/questions');
+    return res.questions;
+  },
+
+  async answerQuestion(id, lawyerAnswer, status) {
+    const res = await api<AnswerLegalQuestionResponse>(`/api/rights/questions/${id}`, {
+      method: 'PATCH',
+      body: JSON.stringify({ lawyerAnswer, status }),
+    });
+    return res.question;
   },
 };
