@@ -159,7 +159,11 @@ Web dashboard (Next.js) ◄── Supabase Realtime
 - `GROQ_API_KEY` (help guide + urgency, secret), `GROQ_MODEL` (optional)
 - `SESSION_SECRET` (signs app session tokens, secret)
 - `PUBLIC_BASE_URL` (address used in SMS links)
-- `RAG_SERVICE_URL` (optional)
+- `RAG_SERVICE_URL` (optional; without it Know your rights always shows the legal-aid fallback)
+- `RAG_SERVICE_KEY` (shared secret sent to the RAG service as `x-rag-key`)
+
+### `rag/.env.example`
+- `DATABASE_URL` (Neon), `RAG_EMBEDDER`, `RAG_EMBED_MODEL`, `RAG_THRESHOLD`, `RAG_TOP_K`, `RAG_INCLUDE_UNAPPROVED`, `GROQ_API_KEY`, `GROQ_MODEL`, `RAG_SERVICE_KEY`
 
 ### `mobile/.env.example`
 - `API_BASE_URL` (e.g. `http://10.0.2.2:3000` for Android emulator or `http://<LAN_IP>:3000` for a real phone)

@@ -305,10 +305,10 @@ Read docs/SPEC.md first. In web/, add a public page /t/[token] that loads one ac
 **Uses:** Python, FastAPI + Uvicorn, Neon PostgreSQL + pgvector, psycopg + pgvector, sentence-transformers with BGE-M3 (or a smaller multilingual model), PyMuPDF, pytesseract with the Amharic pack, groq SDK, pydantic, Addis AI translate.
 
 ### E1. Law knowledge
-- [ ] Get the official texts: Criminal Code 414/2004, Revised Family Code 213/2000, Constitution Art. 35 (English and Amharic).
-- [ ] Turn PDFs into clean text (OCR for scanned Amharic) and split by article.
-- [ ] Neon table `law_chunks` (source, law_name, article, title, language, content, version, approved, embedding vector(1024), search text) with HNSW and text indexes.
-- [ ] Ingestion script: embed every article and load it; lawyer notes go in the same table with `source = lawyer_note`.
+- [ ] Get the official texts: Criminal Code 414/2004, Revised Family Code 213/2000, Constitution Art. 35 (English and Amharic). *(Not done: put the PDFs in `rag/laws/`. Until then `rag/data/seed_articles.json` has 15 short starter summaries, not lawyer-approved.)*
+- [x] Turn PDFs into clean text (OCR for scanned Amharic) and split by article. *(`rag/ingest.py` + `safeher_rag/articles.py`; English, Amharic and Ethiopic numerals tested; not yet run on the real PDFs.)*
+- [x] Neon table `law_chunks` (source, law_name, article, title, language, content, version, approved, embedding vector(1024), search text) with HNSW and text indexes. *(`rag/schema.sql`; not yet created in Neon.)*
+- [x] Ingestion script: embed every article and load it; lawyer notes go in the same table with `source = lawyer_note`.
 
 **Prompt:**
 ```text
@@ -318,11 +318,11 @@ Read docs/SPEC.md first. Create rag/ (Python, FastAPI). Write ingest.py that rea
 **Done when:** searching "my husband beats me" returns Criminal Code Art. 564 near the top.
 
 ### E2. Ask endpoint
-- [ ] `POST /ask`: danger check → embed question → top 5 approved chunks (lawyer notes first) → score threshold.
-- [ ] Good match: Groq answers with a strict prompt (only these articles, her language, simple words, cite articles, disclaimer).
-- [ ] No good match: return fallback so the app shows nearby legal aid and "Ask a lawyer".
-- [ ] If Groq's Amharic or Oromo is weak: answer in English, translate with Addis AI.
-- [ ] Next.js `POST /api/rights/ask` calls the Python service; the app never calls it directly.
+- [x] `POST /ask`: danger check → embed question → top 5 approved chunks (lawyer notes first) → score threshold.
+- [x] Good match: Groq answers with a strict prompt (only these articles, her language, simple words, cite articles, disclaimer).
+- [x] No good match: return fallback so the app shows nearby legal aid and "Ask a lawyer".
+- [x] If Groq's Amharic or Oromo is weak: answer in English, translate with Addis AI. *(In the Next.js route; checked live in Amharic.)*
+- [x] Next.js `POST /api/rights/ask` calls the Python service; the app never calls it directly.
 
 **Prompt:**
 ```text
@@ -332,10 +332,10 @@ Read docs/SPEC.md first. In rag/, add FastAPI POST /ask {text, lang}: if the tex
 **Done when:** a question in Amharic gets an Amharic answer citing the right article, and an unrelated question returns the fallback.
 
 ### E3. Ask a lawyer and quality
-- [ ] Supabase table `legal_questions` (code, language, question, AI answer, status, lawyer answer, answered_by); no user ID; lawyer role only.
-- [ ] Endpoints: send question (returns Q-code), check by code, lawyer answers; phone numbers stripped from the text.
-- [ ] App: rights chat screen, "Ask a lawyer", "Check my question"; dashboard: legal questions inbox.
-- [ ] 50 test questions with lawyer-approved answers; run them after every change and tune the threshold.
+- [x] Supabase table `legal_questions` (code, language, question, AI answer, status, lawyer answer, answered_by); no user ID; lawyer role only.
+- [x] Endpoints: send question (returns Q-code), check by code, lawyer answers; phone numbers stripped from the text.
+- [x] App: rights chat screen, "Ask a lawyer", "Check my question"; dashboard: legal questions inbox. *(Not yet tested on a phone.)*
+- [ ] 50 test questions with lawyer-approved answers; run them after every change and tune the threshold. *(Started: 24 questions in `rag/data/test_questions.json` and `rag/eval.py` with a threshold sweep. Needs a lawyer and a run with BGE-M3.)*
 
 **Done when:** a question with no match goes to the dashboard, the lawyer answers, and the answer shows on the phone by code.
 

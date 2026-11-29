@@ -82,6 +82,13 @@ The listener runs only while the SOS service has microphone access (open the app
   `insert into staff (id, service_id, email, role) values ('<auth user id>', (select id from services where slug = '<service slug>'), '<email>', 'caseworker');`
 - Services list: `npm run export:osm` writes unchecked OpenStreetMap places to `docs/services.candidates.json`. Check each one, copy 20–30 good ones into `docs/services.json`, then `npm run seed:services`.
 
+### Know your rights (Track E)
+
+- Python RAG service in `rag/` (FastAPI + Neon pgvector + BGE-M3 + Groq). Setup, loading the law and tuning: [rag/README.md](rag/README.md).
+- Web: `POST /api/rights/ask` (proxies to the service; falls back to nearby free legal aid when it is off), `POST /api/rights/questions` (anonymous "Ask a lawyer", returns a `Q-` code), `GET /api/rights/questions/:code`, `PATCH /api/rights/questions/:id` (lawyers).
+- Dashboard: lawyers sign in and see only **Legal questions** (`/dashboard/questions`). Add a lawyer like a caseworker, with `role = 'lawyer'` (`service_id` can be null).
+- App: Home → Know your rights (answers with tappable article citations), Ask a lawyer, Check my question.
+
 ## Theme & design tokens
 
 Both `web/` and `mobile/` use centralized pastel theme variables with full Light and Dark mode support:
