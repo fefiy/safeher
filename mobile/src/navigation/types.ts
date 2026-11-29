@@ -18,6 +18,9 @@ export type AppStackParamList = {
     | { reportId?: string; caseCode?: string; focusServiceId?: string }
     | undefined;
   HelpGuide: undefined;
+  Rights: undefined;
+  AskLawyer: { question?: string; aiAnswer?: string } | undefined;
+  CheckQuestion: { code?: string } | undefined;
   SosSettings: undefined;
   VoiceEnroll: undefined;
 };

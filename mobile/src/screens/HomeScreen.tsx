@@ -5,6 +5,7 @@ import {
   FileText,
   MapPin,
   MessageCircleHeart,
+  Scale,
   SearchCheck,
   Settings,
   type LucideIcon,
@@ -14,6 +15,7 @@ import { Icon } from '../components/Icon';
 import { Screen } from '../components/Screen';
 import { SosButton } from '../components/SosButton';
 import type { AppScreenProps } from '../navigation/types';
+import { useAppStore } from '../store/useAppStore';
 import type { ThemeColors } from '../theme/colors';
 
 type Tile = {
@@ -34,12 +36,29 @@ const TILES: Tile[] = [
 
 export function HomeScreen({ navigation }: AppScreenProps<'Home'>) {
   const { t } = useTranslation();
+  const session = useAppStore((s) => s.session);
+  const resumeSetup = useAppStore((s) => s.resumeSetup);
+  const needsSetup = Boolean(session && (!session.userId || !session.contacts.length || !session.pin));
 
   return (
     <Screen title={t('common.appName')} subtitle={t('home.tagline')} showBack={false}>
       <View className="mb-6">
         <SosButton />
       </View>
+
+      {needsSetup ? (
+        <Pressable
+          onPress={() => resumeSetup()}
+          accessibilityRole="button"
+          className="mb-4 flex-row items-center rounded-3xl border border-brand bg-brand-soft px-4 py-3.5 active:opacity-80"
+        >
+          <View className="flex-1 pr-2">
+            <Text className="text-sm font-bold text-ink">{t('home.finishSetup')}</Text>
+            <Text className="mt-0.5 text-xs text-ink-muted">{t('home.finishSetupDesc')}</Text>
+          </View>
+          <Icon as={ChevronRight} size={20} color="brand" />
+        </Pressable>
+      ) : null}
 
       <View className="flex-row flex-wrap justify-between">
         {TILES.map((tile) => (
@@ -59,6 +78,23 @@ export function HomeScreen({ navigation }: AppScreenProps<'Home'>) {
           </Pressable>
         ))}
       </View>
+
+      <Pressable
+        onPress={() => navigation.navigate('Rights')}
+        accessibilityRole="button"
+        accessibilityLabel={t('home.rights')}
+        accessibilityHint={t('home.rightsDesc')}
+        className="mb-3 min-h-[76px] flex-row items-center rounded-3xl border border-line bg-surface p-4 active:bg-surface-muted"
+      >
+        <View className="mr-3 h-11 w-11 items-center justify-center rounded-2xl bg-lavender-soft">
+          <Icon as={Scale} size={22} color="lavender" />
+        </View>
+        <View className="flex-1 pr-2">
+          <Text className="text-[15px] font-bold text-ink">{t('home.rights')}</Text>
+          <Text className="mt-0.5 text-xs leading-4 text-ink-muted">{t('home.rightsDesc')}</Text>
+        </View>
+        <Icon as={ChevronRight} size={20} color="inkMuted" />
+      </Pressable>
 
       <Pressable
         onPress={() => navigation.navigate('SosSettings')}

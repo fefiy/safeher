@@ -11,9 +11,12 @@ import { PermissionsScreen } from '../screens/signup/PermissionsScreen';
 import { HomeScreen } from '../screens/HomeScreen';
 import { ReportScreen } from '../screens/ReportScreen';
 import { ReportSubmittedScreen } from '../screens/ReportSubmittedScreen';
+import { AskLawyerScreen } from '../screens/AskLawyerScreen';
 import { CheckCaseScreen } from '../screens/CheckCaseScreen';
+import { CheckQuestionScreen } from '../screens/CheckQuestionScreen';
 import { ServicesMapScreen } from '../screens/ServicesMapScreen';
 import { HelpGuideScreen } from '../screens/HelpGuideScreen';
+import { RightsScreen } from '../screens/RightsScreen';
 import { SosSettingsScreen } from '../screens/SosSettingsScreen';
 import { VoiceEnrollScreen } from '../screens/VoiceEnrollScreen';
 
@@ -23,14 +26,15 @@ const AppStack = createNativeStackNavigator<AppStackParamList>();
 const screenOptions = { headerShown: false, animation: 'fade' as const };
 
 function SignupNavigator() {
+  const initialStep = useAppStore((s) => s.signup.step) ?? 'Language';
   return (
-    <SignupStack.Navigator screenOptions={screenOptions}>
+    <SignupStack.Navigator screenOptions={screenOptions} initialRouteName={initialStep}>
       <SignupStack.Screen name="Language" component={LanguageScreen} />
-      <SignupStack.Screen name="Phone" component={PhoneScreen} />
-      <SignupStack.Screen name="Otp" component={OtpScreen} />
+      <SignupStack.Screen name="Permissions" component={PermissionsScreen} />
       <SignupStack.Screen name="Pin" component={PinScreen} />
       <SignupStack.Screen name="Contacts" component={ContactsScreen} />
-      <SignupStack.Screen name="Permissions" component={PermissionsScreen} />
+      <SignupStack.Screen name="Phone" component={PhoneScreen} />
+      <SignupStack.Screen name="Otp" component={OtpScreen} />
     </SignupStack.Navigator>
   );
 }
@@ -44,6 +48,9 @@ function AppNavigator() {
       <AppStack.Screen name="CheckCase" component={CheckCaseScreen} />
       <AppStack.Screen name="ServicesMap" component={ServicesMapScreen} />
       <AppStack.Screen name="HelpGuide" component={HelpGuideScreen} />
+      <AppStack.Screen name="Rights" component={RightsScreen} />
+      <AppStack.Screen name="AskLawyer" component={AskLawyerScreen} />
+      <AppStack.Screen name="CheckQuestion" component={CheckQuestionScreen} />
       <AppStack.Screen name="SosSettings" component={SosSettingsScreen} />
       <AppStack.Screen name="VoiceEnroll" component={VoiceEnrollScreen} />
     </AppStack.Navigator>

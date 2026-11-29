@@ -4,6 +4,7 @@
     "quickExit": "Ba'i",
     "quickExitLabel": "Appii amma cufi",
     "continue": "Itti fufi",
+    "skipForNow": "Ammaaf irra darbi",
     "back": "Duubatti",
     "save": "Olkaa'i",
     "cancel": "Haqi",
@@ -98,7 +99,9 @@
     "mapDesc": "Fayyaa, seeraa, gorsa, poolisii",
     "checkCase": "Dhimma koo ilaali",
     "checkCaseDesc": "Koodii dhimma kee fayyadami",
-    "settings": "Qindaa'ina SOS"
+    "settings": "Qindaa'ina SOS",
+    "rights": "Mirga kee beeki",
+    "rightsDesc": "Seerri Itoophiyaa maal jedha, ykn abukaatoo gaafadhu"
   },
   "report": {
     "title": "Iccitiidhaan gabaasi",
@@ -293,6 +296,57 @@
       "voice_unreadable": "Sagalee kee dubbisuu hin dandeenye. Bakka callisaa ta'etti irra deebi'ii yaali.",
       "not_enough": "Maaloo waraabbiiwwan hunda xumuri.",
       "not_enrolled": "Dura jecha iccitii kee qopheessi."
+    }
+  },
+  "rights": {
+    "title": "Mirga kee beeki",
+    "disclaimer": "Deebiin seera Itoophiyaa irraa dhufa. Odeeffannoo waliigalaa ti, gorsa seeraa miti.",
+    "disclaimerShort": "Odeeffannoo waliigalaa ti, gorsa seeraa miti.",
+    "intro": "Waa'ee mirga keetii jecha keetiin na gaafadhu. Seera Itoophiyaa irraa deebii siif kenna, keewwattoota illee sitti agarsiisa.",
+    "placeholder": "Gaaffii kee barreessi",
+    "searching": "Seera keessa barbaadaa jira…",
+    "sources": "Seera irraa",
+    "citationHint": "Barreeffama keewwata kanaa agarsiisa",
+    "noMatch": "Seera ani beeku keessatti deebii ifa ta'e hin arganne. Tajaajilli gargaarsa seeraa bilisaa ykn abukaatoon si gargaaruu danda'a.",
+    "legalAid": "Gargaarsa seeraa bilisaa",
+    "askLawyer": "Abukaatoo dhoksaan gaafadhu",
+    "askLawyerAbout": "Waa'ee kanaa abukaatoo gaafadhu",
+    "checkQuestion": "Koodii gaaffii koo ilaali",
+    "sos": "Balaa keessa jirtu fakkaata. Nageenyi kee dursa: gargaarsa callisaan waamuuf SOS qabadhu.",
+    "examples": {
+      "violence": "Abbaan manaa koo na rukuta. Yakkaa?",
+      "childMarriage": "Intalli umuriin ishee 18 gadi ta'e heerumuu dandeessii?",
+      "forced": "Maatiin koo akkan heerumu na dirqisiisuu danda'aa?",
+      "property": "Yoo hiikne qabeenya ni argadhaa?",
+      "fgm": "Dhaqna qabaa dubartootaa seeraan dhorkaadhaa?"
+    }
+  },
+  "askLawyer": {
+    "title": "Abukaatoo gaafadhu",
+    "privacy": "Maqaan kee fi lakkoofsi bilbila kee hin ergamu. Maqaa, lakkoofsa bilbilaa ykn teessoo hin barreessin. Deebii dubbisuuf koodii ni argatta.",
+    "label": "Gaaffii kee",
+    "placeholder": "Gaaffii kee jecha keetiin barreessi",
+    "tooShort": "Maaloo xiqqoo dabalii barreessi.",
+    "send": "Abukaatootti ergi",
+    "sentTitle": "Gaaffiin ergameera",
+    "sentBody": "Abukaatoon hiriyaa keenyaa ni deebisa. Deebiin yeroo baay'ee guyyoota muraasa fudhata.",
+    "yourCode": "Koodii gaaffii kee",
+    "keepCode": "Koodii kana yaadadhu ykn bakka nagaa ta'etti barreessi. Bilbila kana irratti hin kuufamu.",
+    "checkLater": "Deebii ilaali",
+    "backHome": "Gara fuula duraatti deebi'i"
+  },
+  "checkQuestion": {
+    "title": "Gaaffii koo ilaali",
+    "subtitle": "Koodii yeroo abukaatoo gaafatte argatte galchi.",
+    "label": "Koodii gaaffii",
+    "invalidCode": "Koodii akka Q-7315 galchi.",
+    "notFound": "Gaaffiin koodii kanaan hin jiru. Koodii mirkaneessiitii irra deebi'ii yaali.",
+    "answer": "Deebii abukaatoo",
+    "waiting": "Ammaaf deebiin hin jiru. Maaloo booda irra deebi'ii ilaali.",
+    "status": {
+      "open": "Eegaa jira",
+      "answered": "Deebi'eera",
+      "referred": "Gara gargaarsa seeraatti ergameera"
     }
   }
 }
