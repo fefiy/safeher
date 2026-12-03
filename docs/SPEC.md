@@ -251,20 +251,16 @@ Provider portal (Next.js, role-based) ◄── Supabase Realtime
 
 ## 6. Main API endpoints
 
-- `GET /api/health`
-- `POST /api/auth/otp`, `POST /api/auth/verify` (app SOS accounts)
-- `POST /api/contacts`
+- `GET /api/health` (connectivity test for mobile/web)
+- `POST /api/auth/otp`, `POST /api/auth/verify`
+- `POST /api/contacts`, `GET /api/contacts/confirm/:token` (link in the "you were added" SMS)
 - `POST /api/alerts`, `POST /api/alerts/:id/location`, `POST /api/alerts/:id/audio`, `POST /api/alerts/:id/safe`
-- Website auth via Supabase Auth (email + password) directly from the client
-- `POST /api/reports` (runs triage) · `GET /api/my/cases` · `POST /api/my/cases/link` (walk-in case code + link code)
-- `POST /api/portal/access-requests`, `PATCH /api/my/access-requests/:id`
-- `GET /api/case/plan`, `PATCH /api/case/needs/:need` (she turns needs on/off), `POST /api/case/consents`, `DELETE /api/case/consents/:id`
-- `GET /api/portal/cases`, `GET /api/portal/cases/:id` (consent-filtered, logged), `POST /api/portal/cases` (staff intake)
-- `POST /api/referrals`, `PATCH /api/referrals/:id`, `POST /api/referrals/:id/forward`
-- `POST /api/notes`
-- `GET /api/services/nearby`, `PATCH /api/services/:id`
-- `GET /api/stats` (coordinator, anonymous)
-- `POST /api/ussd`
+- Phone-first SMS: the app sends `smsFromPhone: true` (on `POST /api/contacts`, `POST /api/alerts`, `POST /api/alerts/:id/safe`) when it can text from her SIM; the server then does not use AfroMessage, and numbers the SIM could not reach go to `POST /api/contacts/sms-fallback` / `POST /api/alerts/:id/sms-fallback` `{ phones }`. AfroMessage only reaches approved numbers during its beta.
+- `POST /api/reports`, `GET /api/reports/:caseCode`
+- `POST /api/evidence` (multipart `file` → `{ path }` in the private `evidence` bucket; used for report photos)
+- `GET /api/services/nearby?lat=&lng=&category=`, `POST /api/referrals` (by `reportId` or `caseCode`), `PATCH /api/referrals/:id`
+- `POST /api/stt` (multipart `file`+`language`, or `audio`+`lang` from the website), `POST /api/guide`, `POST /api/rights/ask`, `POST /api/rights/questions`, `GET /api/rights/questions/:key`
+- **Website** (survivor accounts with Supabase Auth email + password; see [WEBSITE_PHASES.md](WEBSITE_PHASES.md)): Create referral, My cases (plan, consent, access requests, walk-in link), the `/portal` staff pages and Ask a lawyer run as server actions with the same checks as RLS, plus `POST /api/assist`, `POST /api/referral/extract`, `POST /api/voice/upload`, `POST /api/account/delete`.
 - `POST /api/stt`, `POST /api/guide`
 - `POST /api/rights/ask`, `POST /api/rights/questions`, `GET /api/rights/questions/:code`, `PATCH /api/rights/questions/:id`
 
@@ -278,9 +274,15 @@ Provider portal (Next.js, role-based) ◄── Supabase Realtime
 - `SUPABASE_SERVICE_ROLE_KEY` (secret, server only)
 - `AFROMESSAGE_TOKEN`, `AFROMESSAGE_IDENTIFIER_ID`, `AFROMESSAGE_SENDER` (secret; used only by mobile SOS / OTP endpoints, never by website pages)
 - `ADDIS_AI_API_KEY` (secret)
-- `LLM_API_KEY` (optional fallback, secret)
-- `RAG_SERVICE_URL` (optional)
-- `DEMO_MODE` (`true` shows the role switcher; never in production)
+- `GROQ_API_KEY` (help guide + urgency, secret), `GROQ_MODEL` (optional)
+- `SESSION_SECRET` (signs app session tokens, secret)
+- `PUBLIC_BASE_URL` (address used in SMS links)
+- `RAG_SERVICE_URL` (optional; without it Know your rights always shows the legal-aid fallback)
+- `RAG_SERVICE_KEY` (shared secret sent to the RAG service as `x-rag-key`)
+- `DEMO_MODE` (`true` shows the website portal's role switcher; never in production), `DASHBOARD_DEMO` (`true` runs `/dashboard` on mock data)
+
+### `rag/.env.example`
+- `DATABASE_URL` (Neon), `RAG_EMBEDDER`, `RAG_EMBED_MODEL`, `RAG_THRESHOLD`, `RAG_TOP_K`, `RAG_INCLUDE_UNAPPROVED`, `GROQ_API_KEY`, `GROQ_MODEL`, `RAG_SERVICE_KEY`
 
 ### `mobile/.env.example`
 - `API_BASE_URL` (e.g. `http://10.0.2.2:3000` for Android emulator or `http://<LAN_IP>:3000` for a real phone)

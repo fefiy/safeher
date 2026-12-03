@@ -40,7 +40,9 @@ function getServerSnapshot(): ThemePref {
   return 'system';
 }
 
-export function ThemeToggle({ t }: { t: { label: string; light: string; dark: string; auto: string } }) {
+const DEFAULT_LABELS = { label: 'Colour theme', light: 'Light', dark: 'Dark', auto: 'Auto' };
+
+export function ThemeToggle({ t = DEFAULT_LABELS }: { t?: { label: string; light: string; dark: string; auto: string } }) {
   const pref = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 
   useEffect(() => {

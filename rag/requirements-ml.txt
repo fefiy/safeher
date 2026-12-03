@@ -1,0 +1,5 @@
+# BGE-M3 embeddings (downloads ~2 GB the first time) and OCR for scanned Amharic pages.
+# OCR also needs the tesseract program with the "amh" language pack installed.
+sentence-transformers>=3.0
+pytesseract>=0.3
+pillow>=10.0

@@ -100,12 +100,12 @@ export function VoiceRecorder({ t, locale, onText, label, className, big, initia
     setPhase('transcribing');
     try {
       const form = new FormData();
-      form.append('audio', blob, 'voice');
+      form.append('audio', blob); // the server picks a file name from the type
       form.append('lang', lang);
       const res = await fetch('/api/stt', { method: 'POST', body: form });
       const json = (await res.json().catch(() => ({}))) as { text?: string; error?: string };
       if (!res.ok || !json.text) {
-        setError(json.error === 'empty' ? t.empty : t.failed);
+        setError(res.ok || json.error === 'empty' ? t.empty : t.failed);
         setPhase('idle');
         return;
       }

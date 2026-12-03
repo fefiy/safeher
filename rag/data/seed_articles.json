@@ -1,0 +1,138 @@
+[
+  {
+    "_note": "Starter summaries written to test the pipeline. NOT the official text and NOT lawyer-approved: replace with the ingested proclamations and lawyer notes. Only used when RAG_INCLUDE_UNAPPROVED=true.",
+    "source": "seed_summary",
+    "law_name": "Criminal Code (Proclamation 414/2004)",
+    "article": "Art. 564",
+    "title": "Violence against a marriage partner or a person cohabiting in an irregular union",
+    "language": "en",
+    "content": "Summary: a person who does violence to a husband or wife, or to a partner they live with without marriage, and causes injury to that person's physical or mental health, is punished under the Criminal Code's provisions on injury to body and health. Beating, hitting or hurting a wife or partner at home is a crime.",
+    "version": "seed-1"
+  },
+  {
+    "source": "seed_summary",
+    "law_name": "Criminal Code (Proclamation 414/2004)",
+    "article": "Art. 620",
+    "title": "Rape",
+    "language": "en",
+    "content": "Summary: compelling a woman to submit to sexual intercourse outside wedlock, by violence, grave intimidation, or after making her unconscious or unable to resist, is the crime of rape. Being forced to have sex is a crime.",
+    "version": "seed-1"
+  },
+  {
+    "source": "seed_summary",
+    "law_name": "Criminal Code (Proclamation 414/2004)",
+    "article": "Art. 626",
+    "title": "Sexual outrage committed on minors between the ages of thirteen and eighteen years",
+    "language": "en",
+    "content": "Summary: performing sexual intercourse or a similar act with a girl or boy between thirteen and eighteen years old is a crime, even if the child seems to agree. Sexual abuse of a teenager is a crime.",
+    "version": "seed-1"
+  },
+  {
+    "source": "seed_summary",
+    "law_name": "Criminal Code (Proclamation 414/2004)",
+    "article": "Art. 627",
+    "title": "Sexual outrage committed on infants",
+    "language": "en",
+    "content": "Summary: performing sexual intercourse or a similar act with a child under thirteen years old is a serious crime. Sexual abuse of a young child is a crime.",
+    "version": "seed-1"
+  },
+  {
+    "source": "seed_summary",
+    "law_name": "Criminal Code (Proclamation 414/2004)",
+    "article": "Art. 565",
+    "title": "Female circumcision",
+    "language": "en",
+    "content": "Summary: circumcising a woman or girl of any age (female genital cutting) is a crime under the Criminal Code, as a harmful traditional practice.",
+    "version": "seed-1"
+  },
+  {
+    "source": "seed_summary",
+    "law_name": "Criminal Code (Proclamation 414/2004)",
+    "article": "Art. 566",
+    "title": "Infibulation of the female genitalia",
+    "language": "en",
+    "content": "Summary: infibulating (sewing closed) the genitals of a woman or girl is a crime, punished more severely than circumcision, and more severely again if it causes serious injury.",
+    "version": "seed-1"
+  },
+  {
+    "source": "seed_summary",
+    "law_name": "Revised Family Code (Proclamation 213/2000)",
+    "article": "Art. 6",
+    "title": "Consent",
+    "language": "en",
+    "content": "Summary: a marriage is valid only when both spouses have given their free and full consent. No woman can be lawfully married without her own agreement; a forced marriage does not meet this condition.",
+    "version": "seed-1"
+  },
+  {
+    "source": "seed_summary",
+    "law_name": "Revised Family Code (Proclamation 213/2000)",
+    "article": "Art. 7",
+    "title": "Age",
+    "language": "en",
+    "content": "Summary: neither a man nor a woman who has not reached eighteen years of age may conclude marriage. Marrying a girl under eighteen (child marriage, early marriage) is not allowed by the Family Code.",
+    "version": "seed-1"
+  },
+  {
+    "source": "seed_summary",
+    "law_name": "Revised Family Code (Proclamation 213/2000)",
+    "article": "Art. 49",
+    "title": "Mutual respect, support and assistance",
+    "language": "en",
+    "content": "Summary: spouses owe each other respect, faithfulness, support and assistance. A husband and wife have equal duties toward each other in marriage.",
+    "version": "seed-1"
+  },
+  {
+    "source": "seed_summary",
+    "law_name": "Revised Family Code (Proclamation 213/2000)",
+    "article": "Art. 50",
+    "title": "Management of the family",
+    "language": "en",
+    "content": "Summary: husband and wife have equal rights in the management of the family. They cooperate to protect the family and bring up their children; neither one rules over the other.",
+    "version": "seed-1"
+  },
+  {
+    "source": "seed_summary",
+    "law_name": "Revised Family Code (Proclamation 213/2000)",
+    "article": "Art. 62",
+    "title": "Common property",
+    "language": "en",
+    "content": "Summary: income earned by either spouse during marriage, and property bought with it, is the common property of both spouses, even if it is registered in only one name. A wife has a share in property gained during the marriage, including when the marriage ends by divorce.",
+    "version": "seed-1"
+  },
+  {
+    "source": "seed_summary",
+    "law_name": "Constitution of the FDRE (1995)",
+    "article": "Art. 35",
+    "title": "Rights of women",
+    "language": "en",
+    "content": "Summary: women have equal rights with men, including in marriage. The state must protect women from harmful customs and practices that oppress them or cause them bodily or mental harm. Women have equal rights to acquire, administer, use and transfer property, including land and inheritance, equal rights in employment, and the right to information and services for family planning.",
+    "version": "seed-1"
+  },
+  {
+    "source": "seed_summary",
+    "law_name": "Constitution of the FDRE (1995)",
+    "article": "Art. 34",
+    "title": "Marital, personal and family rights",
+    "language": "en",
+    "content": "Summary: men and women who have reached marriageable age have the right to marry and found a family, and have equal rights when entering marriage, during marriage and at divorce. Marriage may only be entered into with the free and full consent of the intending spouses.",
+    "version": "seed-1"
+  },
+  {
+    "source": "seed_summary",
+    "law_name": "Constitution of the FDRE (1995)",
+    "article": "Art. 16",
+    "title": "The right of the security of person",
+    "language": "en",
+    "content": "Summary: everyone has the right to protection against bodily harm. No one, including a husband, family member or partner, has the right to physically hurt her.",
+    "version": "seed-1"
+  },
+  {
+    "source": "seed_summary",
+    "law_name": "Constitution of the FDRE (1995)",
+    "article": "Art. 18",
+    "title": "Prohibition against inhuman treatment",
+    "language": "en",
+    "content": "Summary: everyone has the right to protection against cruel, inhuman or degrading treatment or punishment. Slavery, servitude and trafficking in human beings are prohibited, and no one may be made to do forced or compulsory labour.",
+    "version": "seed-1"
+  }
+]

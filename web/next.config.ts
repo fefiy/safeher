@@ -14,18 +14,25 @@ const PRIVATE = [{ key: 'Cache-Control', value: 'private, no-store' }, { key: 'X
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
-  // Expose only the public Supabase settings to the browser (RLS protects the data).
+  // Browser gets only the public Supabase settings (RLS protects the data); the
+  // service-role key is never exposed. DASHBOARD_DEMO=true runs the dashboard on mock data.
   env: {
     NEXT_PUBLIC_SUPABASE_URL: process.env.SUPABASE_URL ?? '',
     NEXT_PUBLIC_SUPABASE_ANON_KEY: process.env.SUPABASE_ANON_KEY ?? '',
+    NEXT_PUBLIC_DASHBOARD_DEMO: process.env.DASHBOARD_DEMO ?? '',
   },
   async headers() {
     return [
       { source: '/:path*', headers: SECURITY_HEADERS },
-      ...['/my-cases/:path*', '/portal/:path*', '/rights/questions/:path*', '/referral/:path*', '/account/:path*'].map((source) => ({
-        source,
-        headers: PRIVATE,
-      })),
+      ...[
+        '/my-cases/:path*',
+        '/portal/:path*',
+        '/rights/questions/:path*',
+        '/referral/:path*',
+        '/account/:path*',
+        '/dashboard/:path*',
+        '/t/:path*',
+      ].map((source) => ({ source, headers: PRIVATE })),
     ];
   },
 };

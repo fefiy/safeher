@@ -18,7 +18,7 @@ type Aid = { id: string; name: string; phone: string | null; address: string | n
 type Result =
   | { type: 'sos'; selfHarm?: boolean }
   | { type: 'answer'; text: string; citations: Citation[]; source: 'rag' | 'builtin'; answerLang: Language; legalAid: Aid[] }
-  | { type: 'fallback' | 'unavailable'; legalAid: Aid[] };
+  | { type: 'fallback'; legalAid: Aid[]; unavailable?: boolean };
 
 /** Her question, kept across Log in (sessionStorage, read once, 30 minutes). */
 const LAWYER_HANDOFF_KEY = 'safeher:lawyer-question';
@@ -95,7 +95,7 @@ export function AskRights({
       if (!res.ok) return setError(t.ask.error);
       const json = (await res.json()) as Result;
       setResult(json);
-      if (json.type === 'fallback' || json.type === 'unavailable') setShowLawyer(true);
+      if (json.type === 'fallback') setShowLawyer(true);
     } catch {
       setError(t.ask.error);
     } finally {
@@ -237,14 +237,14 @@ export function AskRights({
           </article>
         )}
 
-        {(result?.type === 'fallback' || result?.type === 'unavailable') && (
+        {result?.type === 'fallback' && (
           <div className="rounded-3xl bg-surface-muted p-4">
-            <p className="font-semibold text-ink">{result.type === 'fallback' ? t.ask.fallbackTitle : t.ask.unavailable}</p>
-            {result.type === 'fallback' && <p className="mt-1 text-sm text-ink-muted">{t.ask.fallbackBody}</p>}
+            <p className="font-semibold text-ink">{result.unavailable ? t.ask.unavailable : t.ask.fallbackTitle}</p>
+            {!result.unavailable && <p className="mt-1 text-sm text-ink-muted">{t.ask.fallbackBody}</p>}
           </div>
         )}
 
-        {aid.length > 0 && (result?.type === 'fallback' || result?.type === 'unavailable' || showLawyer) && (
+        {aid.length > 0 && (result?.type === 'fallback' || showLawyer) && (
           <div>
             <p className="text-sm font-semibold text-ink">{t.legalAid}</p>
             <ul className="mt-2 grid gap-2 sm:grid-cols-2">

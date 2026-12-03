@@ -72,6 +72,17 @@ def enableProguardInReleaseBuilds = false
  */
 def jscFlavor = 'io.github.react-native-community:jsc-android:2026004.+'
 
+// Track B3 voice code word: on only when `npm run voice:fetch` has downloaded the
+// sherpa-onnx AAR and models. Otherwise a stub is compiled and the feature reports
+// itself unavailable, so the app still builds.
+def voiceAar = file("libs/sherpa-onnx.aar")
+def voiceEnabled = voiceAar.exists() &&
+    file("src/main/assets/sherpa/silero_vad.onnx").exists() &&
+    file("src/main/assets/sherpa/speaker.onnx").exists()
+if (!voiceEnabled) {
+    logger.warn("SafeHer: voice code word disabled (run `npm run voice:fetch` in mobile/ to enable).")
+}
+
 android {
     ndkVersion rootProject.ext.ndkVersion
     buildToolsVersion rootProject.ext.buildToolsVersion
@@ -84,6 +95,15 @@ android {
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1
         versionName "1.0"
+    }
+    sourceSets {
+        main {
+            java.srcDirs += [voiceEnabled ? "src/voice/java" : "src/novoice/java"]
+        }
+    }
+    androidResources {
+        // Models are memory-mapped by sherpa-onnx; keep them uncompressed in the APK.
+        noCompress += ["onnx"]
     }
     signingConfigs {
         debug {
@@ -110,6 +130,20 @@ android {
 dependencies {
     // The version of react-native is set by the React Native Gradle Plugin
     implementation("com.facebook.react:react-android")
+
+    // Track B (SOS service)
+    // Keep play-services-location on 18.x: react-native-geolocation-service is compiled against it
+    // and breaks at runtime with 21.x (FusedLocationProviderClient became an interface).
+    implementation("com.google.android.gms:play-services-location:18.0.0")
+    implementation("com.squareup.okhttp3:okhttp:4.9.2")
+    implementation("androidx.security:security-crypto:1.1.0-alpha06")
+    implementation("androidx.core:core-ktx:1.13.1")
+    if (voiceEnabled) {
+        implementation(files("libs/sherpa-onnx.aar"))
+    }
+
+    // JVM unit tests (voice matching maths): ./gradlew :app:testDebugUnitTest
+    testImplementation("junit:junit:4.13.2")
 
     if (hermesEnabled.toBoolean()) {
         implementation("com.facebook.react:hermes-android")

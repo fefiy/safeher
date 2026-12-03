@@ -1,6 +1,5 @@
-// Server only. Know your rights answers.
-// 1. The Python RAG service (RAG_SERVICE_URL + /ask), when it is running.
-// 2. Otherwise a built-in answerer that may only use the vetted LAW_ARTICLES list: the model
+// Server only. Built-in Know your rights answerer, used by /api/rights/ask when the
+// Python RAG service (lib/server/rights.ts) is not running: a built-in answerer that may only use the vetted LAW_ARTICLES list: the model
 //    picks article ids and writes the answer; citations always come from our own list, so a
 //    model can never invent a law or an article number.
 // Question and answer text are never logged.
@@ -27,52 +26,7 @@ export type RightsResult =
   | { type: 'fallback'; suggestedServiceIds: string[] };
 
 // ---------------------------------------------------------------------------
-// 1. Python RAG
-// ---------------------------------------------------------------------------
-const ragSchema = z.discriminatedUnion('type', [
-  z.object({ type: z.literal('sos') }),
-  z.object({ type: z.literal('fallback'), suggestedServiceIds: z.array(z.string()).optional() }),
-  z.object({
-    type: z.literal('answer'),
-    text: z.string().min(1),
-    citations: z
-      .array(
-        z.object({
-          lawName: z.string(),
-          article: z.union([z.string(), z.number()]).transform(String),
-          title: z.string().optional(),
-          excerpt: z.string().optional(),
-        }),
-      )
-      .default([]),
-  }),
-]);
-
-/** null when the service is not configured, not running or returned something unexpected. */
-export async function askRag(text: string, lang: Language): Promise<RightsResult | null> {
-  const base = process.env.RAG_SERVICE_URL;
-  if (!base) return null;
-  try {
-    const res = await fetch(`${base.replace(/\/$/, '')}/ask`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ text, lang }),
-      signal: AbortSignal.timeout(25_000),
-    });
-    if (!res.ok) return null;
-    const parsed = ragSchema.safeParse(await res.json());
-    if (!parsed.success) return null;
-    const r = parsed.data;
-    if (r.type === 'sos') return r;
-    if (r.type === 'fallback') return { type: 'fallback', suggestedServiceIds: r.suggestedServiceIds ?? [] };
-    return { type: 'answer', text: r.text, citations: r.citations, source: 'rag', answerLang: lang };
-  } catch {
-    return null;
-  }
-}
-
-// ---------------------------------------------------------------------------
-// 2. Built-in answerer (vetted articles only)
+// Built-in answerer (vetted articles only)
 // ---------------------------------------------------------------------------
 async function groq(system: string, user: string, json: boolean): Promise<string | null> {
   const key = process.env.GROQ_API_KEY;

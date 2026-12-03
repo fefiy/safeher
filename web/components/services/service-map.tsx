@@ -7,10 +7,14 @@ import type { PublicService } from '@/lib/types';
 
 type MapLibre = typeof import('maplibre-gl');
 
-// The package is CommonJS: depending on the bundler the API is on `default` or the module itself.
+// Depending on the bundler the API is on `default` or the module itself. MapLibre 6 loads
+// its web worker from a separate file, copied to public/ on npm install
+// (scripts/copy-maplibre-worker.mjs), the same way as components/maps/LiveMap.tsx.
 async function loadMaplibre(): Promise<MapLibre> {
   const mod = (await import('maplibre-gl')) as MapLibre & { default?: MapLibre };
-  return mod.default ?? mod;
+  const lib = mod.default ?? mod;
+  lib.setWorkerUrl('/maplibre-gl-worker.mjs');
+  return lib;
 }
 
 const STYLE_URL = 'https://tiles.openfreemap.org/styles/liberty';

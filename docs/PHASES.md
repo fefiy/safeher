@@ -47,16 +47,15 @@ The build has three parts: Phase 0 together, then tracks built side by side (one
 **Uses:** GitHub, Node.js 20+, JDK 17, Android Studio, React Native CLI (no Expo), Next.js, Supabase, AfroMessage, Addis AI, your AI coding tool.
 
 **Checklist:**
-- [ ] Repo `safeher` with `mobile/`, `web/`, `docs/`, `rag/`; everyone added.
-- [ ] React Native app in `mobile/` runs on a real Android phone.
-- [ ] Next.js app in `web/` (TypeScript, App Router, Tailwind, shadcn/ui) runs.
-- [ ] Supabase project created, PostGIS on, private Storage bucket `evidence`.
+- [x] Create the GitHub repo `safeher` with folders `mobile/`, `web/`, `docs/` and add everyone.
+- [ ] Create the React Native app in `mobile/` and run it on a real Android phone.
+- [x] Create the Next.js app in `web/` (TypeScript, App Router, Tailwind) and run it.
+- [ ] Create the Supabase project, turn on PostGIS, create a private Storage bucket `evidence`.
 - [ ] Sign up for AfroMessage (request the sender name early) and Addis AI.
-- [ ] `docs/SPEC.md` is the single source of truth; every AI prompt points to it.
-- [ ] `web/lib/contract.ts`: request/response types for every endpoint in SPEC §6, plus mock responses, so A and D can build before the real API exists. Include the shared enums: roles, needs, priorities, referral statuses.
-- [ ] `.env` files shared privately; never committed.
-- [ ] Phone reaches the API: laptop Wi-Fi IP, `adb reverse`, ngrok, or Vercel. One config file in `mobile/`.
-- [ ] Agree on the demo case (sexual violence "last night", Amharic) so every track tests the same story.
+- [x] Write `docs/SPEC.md`: copy in the MVP spec tab (features, data model, endpoints, safety rules). Every AI prompt points to this file.
+- [x] Write `web/lib/contract.ts`: request and response types for every endpoint, plus mock responses, so A and D can build before the real API exists.
+- [x] Create `.env` files and share the keys privately; never commit them.
+- [x] Connect the phone to the API: the phone cannot reach localhost. Use the laptop's Wi-Fi IP (same network), an ngrok tunnel, or deploy `web/` to Vercel. Put the API address in one config file in `mobile/`.
 
 **Environment variables:**
 
@@ -84,21 +83,14 @@ Read docs/SPEC.md first. In web/lib/contract.ts, write TypeScript types and mock
 
 **Uses:** React Navigation, react-native-encrypted-storage, i18next + react-i18next, react-native-permissions, axios, zustand, @maplibre/maplibre-react-native with OpenFreeMap, react-native-geolocation-service, react-native-image-picker, an audio recorder library.
 
-### A1. Home, safety and languages
-- [ ] App opens straight to Home (no PIN on opening).
-- [ ] Quick Exit button on every screen that closes the app instantly.
-- [ ] Four languages: `en`, `am`, `om`, `ti` (text from Track B).
-- [ ] Home: big SOS button (hold 3 s), Get help (guide), Report, Services, My case, Know your rights.
-- [ ] SOS setup (only if she wants SOS): phone OTP → SOS PIN → 1–3 trusted contacts. Reporting never needs this.
-
-**Done when:** the app reopens on Home, and switching language changes every screen.
-
-### A2. Report and triage result
-- [ ] Report form: abuse type, **when it happened (required quick choices: Today / Yesterday / 2–3 days ago / Longer ago / I don't remember)**, injured?, in danger now?, under 18?, where (optional), description, photos, voice note.
-- [ ] Voice note → `POST /api/stt` → fills the description for her to review.
-- [ ] Consent: "Only record it" / "I want help".
-- [ ] She is logged in with her Supabase account (email + password); show the case code clearly. Keep nothing sensitive on the phone.
-- [ ] **Triage result screen:** if critical, show the 72h countdown, the plain-language health message and the nearest open 24h facility with Call and Directions. "In danger" → SOS and shelter first.
+### A1. Signup and home
+- [x] After signup, the app opens straight to Home (no PIN on opening).
+- [x] Quick-exit button on every screen that closes the app instantly.
+- [x] Signup: language → phone → OTP → set SOS cancel PIN → add 1–3 trusted contacts.
+- [x] Four languages: `en.json`, `am.json`, `om.json`, `ti.json` (text from Track D). *(Drafts in `mobile/src/i18n/locales/`; am/om/ti still need native-speaker review.)*
+- [x] Permission screen explaining location ("Allow all the time"), microphone, SMS and phone.
+- [x] Home screen: big SOS button (hold 3 seconds), Report, Help guide, Map, Check my case.
+- [x] App name and icon: SafeHer.
 
 **Prompt:**
 ```text
@@ -107,11 +99,11 @@ Read docs/SPEC.md first (M1, M2). In mobile/, build a Report screen with the M1 
 
 **Done when:** "sexual, last night" shows a CRITICAL countdown and the nearest One-Stop Centre; "physical, longer ago" shows the normal plan.
 
-### A3. My case (plan and consent)
-- [ ] "My cases": log in with the same Supabase account → `GET /api/my/cases`.
-- [ ] Shows her plan: each need with priority, status and who it's with.
-- [ ] Turn each need on / later / off; choose which fields each need can see; revoke consent.
-- [ ] "Who opened my case" list from the access log.
+### A2. Report and case check
+- [x] Report form: abuse type, when, where (optional), description, photos, voice note, consent ("Only record it" / "I want help").
+- [x] Voice note uploads to the speech-to-text endpoint and fills the description for her to review.
+- [x] Submit, then show the case code clearly; keep nothing sensitive on the phone.
+- [x] "Check my case" screen: enter case code, see status.
 
 **Done when:** she turns on legal aid on the phone and the case manager sees it in the portal.
 
@@ -120,7 +112,18 @@ Read docs/SPEC.md first (M1, M2). In mobile/, build a Report screen with the M1 
 - [ ] Service card: Call, Directions (Google Maps link), Request help (consent).
 - [ ] Help guide chat (text + mic): calls `POST /api/guide`, shows suggested services and needs as buttons, shows SOS when `showSOS` is true, and can turn the chat into a draft report.
 
-**Done when:** the map shows real places with working buttons, and the guide answers in Amharic and creates a draft report.
+### A3. Services map and help guide
+- [x] Map with OpenFreeMap style, her location dot, and category filters (health, legal, psychosocial, protection).
+- [x] Service card: address, phone, hours, Call, Directions (opens Google Maps app by link), Request help.
+- [x] Help guide chat screen with text and microphone; suggested services show as buttons; "show SOS" answers bring up the SOS button.
+- [x] SOS settings screen: contacts, test mode contact, voice trigger on/off, enroll code word (uses Track B).
+
+**Prompt:**
+```text
+Read docs/SPEC.md first. In mobile/, build a Services map using @maplibre/maplibre-react-native with style https://tiles.openfreemap.org/styles/liberty, the user's location from react-native-geolocation-service, category filter chips, markers from GET /api/services/nearby, and a bottom card with Call, Directions (Linking to https://www.google.com/maps/dir/?api=1&destination=lat,lng) and Request help (POST /api/referrals). Build a HelpGuide chat screen that calls POST /api/guide and shows suggestedServiceIds as buttons and the SOS button when showSOS is true.
+```
+
+**Done when:** the map shows real places near you with working buttons, and the help guide answers in Amharic.
 
 ---
 
@@ -145,15 +148,15 @@ Read docs/SPEC.md first. In mobile/android, create a minimal Kotlin native modul
 **Done when:** a teammate gets the SMS and the call, and the demo phone makes no sound.
 
 ### B2. SOS service
-- [ ] `SosService` foreground service that starts on boot and keeps running.
-- [ ] Triggers: SOS button from the app, and power button pressed 3 times within 2 seconds (counted as screen on/off changes).
-- [ ] 5-second silent cancel window (cancel with PIN), then put the phone in silent mode.
-- [ ] SMS from the phone to all contacts: map link + "You will receive a silent call. Stay quiet and listen. Do not call back."
-- [ ] Call `POST /api/alerts` (server sends the AfroMessage SMS with the tracking link).
-- [ ] Silent call to contact 1; if no answer, contacts 2 and 3.
-- [ ] Record audio in 15-second chunks and upload; send location every 30 seconds; use last known location if GPS is off.
-- [ ] "I'm safe" with PIN stops everything and calls `POST /api/alerts/:id/safe`.
-- [ ] Bridge to React Native: `SOS.start()`, `SOS.setContacts()`, `SOS.trigger()`, `SOS.cancel(pin)`, events back to JavaScript.
+- [x] `SosService` foreground service that starts on boot and keeps running. *(code done, not yet tested on a phone)*
+- [x] Triggers: SOS button from the app, and power button pressed 3 times within 2 seconds (counted as screen on/off changes). *(code done, not yet tested on a phone)*
+- [x] 5-second silent cancel window (cancel with PIN), then put the phone in silent mode. *(code done, not yet tested on a phone)*
+- [x] SMS from the phone to all contacts: map link + "You will receive a silent call. Stay quiet and listen. Do not call back." *(code done, not yet tested on a phone)*
+- [x] Call `POST /api/alerts` (server sends the AfroMessage SMS with the tracking link). *(code done, not yet tested on a phone)*
+- [x] Silent call to contact 1; if no answer, contacts 2 and 3. *(code done, not yet tested on a phone)*
+- [x] Record audio in 15-second chunks and upload; send location every 30 seconds; use last known location if GPS is off. *(code done, not yet tested on a phone)*
+- [x] "I'm safe" with PIN stops everything and calls `POST /api/alerts/:id/safe`. *(code done, not yet tested on a phone)*
+- [x] Bridge to React Native: `SOS.start()`, `SOS.setContacts()`, `SOS.trigger()`, `SOS.cancel(pin)`, events back to JavaScript. *(code done, not yet tested on a phone)*
 
 **Prompt:**
 ```text
@@ -164,11 +167,11 @@ Read docs/SPEC.md first. In mobile/android, write a Kotlin React Native native m
 
 ### B3. Voice trigger (additional feature)
 - [ ] Install the sherpa-onnx speaker identification demo APK and check how well it recognizes your voices.
-- [ ] Add the sherpa-onnx Android library and the models `silero_vad.onnx` and a small speaker-embedding model.
-- [ ] Enrollment: she says her code word 5 times; save the word templates and her voiceprint, encrypted, on the phone.
-- [ ] Listening in `SosService`: speech detected → code word matches (MFCC + DTW) → voice matches (speaker verification) → same trigger as the power button.
+- [x] Add the sherpa-onnx Android library and the models `silero_vad.onnx` and a small speaker-embedding model. *(code done, not yet tested on a phone)*
+- [x] Enrollment: she says her code word 5 times; save the word templates and her voiceprint, encrypted, on the phone. *(code done, not yet tested on a phone)*
+- [x] Listening in `SosService`: speech detected → code word matches (MFCC + DTW) → voice matches (speaker verification) → same trigger as the power button. *(code done, not yet tested on a phone)*
 - [ ] Tune thresholds so her voice passes and teammates fail; test in street noise, in a taxi, and with music.
-- [ ] On/off switch in settings.
+- [x] On/off switch in settings.
 
 **Prompt:**
 ```text
@@ -185,17 +188,11 @@ Read docs/SPEC.md first. In mobile/android, integrate the sherpa-onnx Android li
 
 **Uses:** Supabase (PostgreSQL + PostGIS, Storage, Auth, Realtime), Supabase CLI migrations, @supabase/supabase-js (server), Next.js route handlers, Zod, bcrypt, AfroMessage, Addis AI.
 
-### C1. Database and roles
-- [ ] Migrations in `supabase/migrations` for every table in SPEC §5, including `organizations`, `staff` (role, org_id, service_type), `referrals` (need, priority, due_at, escalated, added_by, forwarded_from), `consents`, `case_notes`, `case_events`, `access_log`.
-- [ ] RLS on every table, with no public access. Policies:
-  - `provider`: referrals for own org only; report fields only where a consent exists for that need.
-  - `case_manager`: cases assigned to them.
-  - `org_admin`: own org's staff and services.
-  - `coordinator`: no case rows, only stats views.
-  - `case_notes`: own org only.
-- [ ] Views for stats (aggregated; hide groups smaller than 5).
-- [ ] `nearby_services(lat, lng, service_type, open_now)` ordered by distance.
-- [ ] Seed: `docs/services.json`, organisations, and one test login per role (credentials in a seed file, not in chat).
+### C1. Database
+- [x] SQL migrations in `supabase/migrations` for: users, trusted_contacts, alerts, alert_locations, recordings, reports, services, referrals, staff. Location columns are `geography(Point, 4326)`. *(code done, not yet run against Supabase/AfroMessage)*
+- [x] Row Level Security on for every table with no public access; only the server reads and writes. Staff can read only their own service's cases. *(code done, not yet run against Supabase/AfroMessage)*
+- [x] SQL function `nearby_services(lat, lng, category)` sorted by distance. *(code done, not yet run against Supabase/AfroMessage)*
+- [x] Seed script that loads `docs/services.json` (from Track D). *(code done, not yet run against Supabase/AfroMessage)*
 
 **Prompt:**
 ```text
@@ -204,11 +201,14 @@ Read docs/SPEC.md first (sections 1, 3 M6, 5, 8). In web/, write Supabase SQL mi
 
 **Done when:** logged in as the health provider you see only health-consented fields; as the coordinator you see no case at all.
 
-### C2. Cases, triage and case plan
-- [ ] `POST /api/reports`: save the case, link it to the logged-in survivor, generate a code (`SS-4821-KQ`), run triage, create needs and referrals, and write `case_events`.
-- [ ] Triage function (pure, unit-tested) with the rules in SPEC M2: sexual < 72h or unknown → health critical + `health_deadline`; injured → health high; in danger → protection/shelter first; minor flag.
-- [ ] `GET /api/my/cases`, `POST /api/my/cases/link` (walk-in link code, rate-limited), access requests, `GET /api/case/plan`, `PATCH /api/case/needs/:need`, consent create/revoke.
-- [ ] `POST /api/portal/cases` for staff intake (same triage).
+### C2. API endpoints and SMS
+- [x] `POST /api/auth/otp`, `POST /api/auth/verify` (AfroMessage OTP). *(code done, not yet run against Supabase/AfroMessage)*
+- [x] `POST /api/contacts` (sends the "you were added as an emergency contact" SMS). *(code done, not yet run against Supabase/AfroMessage)*
+- [x] `POST /api/alerts`, `POST /api/alerts/:id/location`, `POST /api/alerts/:id/audio`, `POST /api/alerts/:id/safe`. *(code done, not yet run against Supabase/AfroMessage)*
+- [x] `POST /api/reports` (generates a unique case code like `SS-4821`), `GET /api/reports/:caseCode`. *(code done, not yet run against Supabase/AfroMessage)*
+- [x] `GET /api/services/nearby`, `POST /api/referrals`, `PATCH /api/referrals/:id`. *(code done, not yet run against Supabase/AfroMessage)*
+- [x] Evidence uploads go into the private `evidence` bucket; only the file path is saved; the dashboard gets short-lived signed links. *(code done, not yet run against Supabase/AfroMessage)*
+- [x] Limit how often OTP and alert endpoints can be called; never write report text into logs. *(code done, not yet run against Supabase/AfroMessage)*
 
 **Prompt:**
 ```text
@@ -217,12 +217,11 @@ Read docs/SPEC.md first (M1–M4). In web/lib/triage.ts, write a pure function t
 
 **Done when:** the unit tests pass, and the demo case comes back CRITICAL with a 72h deadline and a health referral to the nearest open 24h facility.
 
-### C3. Referrals, forwarding and escalation
-- [ ] `POST /api/referrals`, `PATCH /api/referrals/:id` (status flow from SPEC M5), `POST /api/referrals/:id/forward` (consented packet travels).
-- [ ] Providers can suggest a need (`suggested`); it becomes active when she or the case manager confirms.
-- [ ] Escalation job (Supabase cron or Vercel cron): critical referral not accepted within 30 min → next nearest open facility, `escalated = true`, event logged.
-- [ ] Overdue flag when `due_at` has passed.
-- [ ] Evidence uploads go to the private `evidence` bucket; staff get short-lived signed links only for consented evidence.
+### C3. Speech-to-text and AI help guide
+- [x] `POST /api/stt`: audio in, text out, through Addis AI (Amharic, Afaan Oromo). *(code done, not yet run against Supabase/AfroMessage)*
+- [x] `POST /api/guide`: chat with a fixed safety system prompt and the services list as context; replies in her language; returns `{reply, suggestedServiceIds, showSOS}`. *(code done, not yet run against Supabase/AfroMessage)*
+- [x] Guide rules: ask if she is safe; danger → showSOS; injury or sexual assault → health or one-stop center; justice → legal aid; talk → counseling; leave home → shelter; never blame; always offer a human service. *(code done, not yet run against Supabase/AfroMessage)*
+- [x] Urgency label (high, medium, low) added to each new report for the dashboard. *(code done, not yet run against Supabase/AfroMessage)*
 
 **Done when:** an unaccepted critical referral escalates by itself, and a forwarded referral shows up at legal aid with only the timeline fields.
 
@@ -243,6 +242,45 @@ Read docs/SPEC.md first (M1–M4). In web/lib/triage.ts, write a pure function t
 
 The website is planned on its own in [WEBSITE_PHASES.md](WEBSITE_PHASES.md): public pages, survivor accounts (email + password), Create referral, My cases, Assist bot, role-based portal, services data and translations. The website does not use AfroMessage.
 
+Built on the mobile track: the caseworker dashboard (`/dashboard`) and the live tracking page (`/t/[token]`) below. The website's own staff portal is `/portal` (WEBSITE_PHASES W7).
+
+**Delivers:** the caseworker website, the live tracking page for trusted contacts, the services list and the translations.
+
+**Uses:** Next.js pages in `web/`, Tailwind + shadcn/ui, Supabase Auth (staff login), Supabase Realtime (live updates), maplibre-gl with OpenFreeMap, Overpass Turbo (overpass-turbo.eu) for OpenStreetMap data.
+
+### D1. Services data and translations
+- [x] Export police stations, hospitals and clinics in Addis Ababa from Overpass Turbo. *(`npm run export:osm` → `docs/services.candidates.json`, 262 unchecked places)*
+- [ ] Add by hand: one-stop centers, legal aid offices, counseling centers, shelters, women's associations.
+- [ ] Check each place: name, category, address, phone, opening hours, GPS point; keep 20–30 good ones in `docs/services.json`.
+- [ ] Write all app text in English, then get Amharic, Afaan Oromo and Tigrinya versions checked by native speakers (`en.json`, `am.json`, `om.json`, `ti.json`).
+
+**Done when:** `docs/services.json` and the four language files are in the repo.
+
+### D2. Caseworker dashboard
+- [x] Staff login with Supabase Auth; each staff account belongs to one service. *(built; try it with DASHBOARD_DEMO=true; not yet run against Supabase)*
+- [x] Reports inbox: urgency, type, date, status; filter by status. *(built; try it with DASHBOARD_DEMO=true; not yet run against Supabase)*
+- [x] Case page: report text, evidence, audio player, status (Received → Contacted → Supported → Closed), notes. *(built; try it with DASHBOARD_DEMO=true; not yet run against Supabase)*
+- [x] Live alerts page: map with active alerts, location trail, audio as it arrives, "I'm safe" status, updated live with Supabase Realtime. *(built; try it with DASHBOARD_DEMO=true; not yet run against Supabase)*
+
+**Prompt:**
+```text
+Read docs/SPEC.md first. In web/ (Next.js App Router, Tailwind, shadcn/ui), add Supabase Auth email login linked to the staff table. Build /dashboard/reports (table with urgency, type, date, status, filters), /dashboard/reports/[id] (details, evidence, audio player using signed URLs, status select that calls PATCH /api/referrals/:id), and /dashboard/alerts (maplibre-gl map with style https://tiles.openfreemap.org/styles/liberty showing active alerts and their location trails, updated live with Supabase Realtime on the alerts and alert_locations tables). Use mock data from web/lib/contract.ts until the API is ready.
+```
+
+**Done when:** a report sent from the phone appears in the inbox, and changing its status shows on the phone's case check.
+
+### D3. Live tracking page
+- [x] Public page `/t/[token]` that shows one alert's live location on a map for trusted contacts. *(built; try it with DASHBOARD_DEMO=true; not yet run against Supabase)*
+- [x] Shows "She is safe" when the alert ends, and the link stops working after that. *(built; try it with DASHBOARD_DEMO=true; not yet run against Supabase)*
+- [x] No other data about her on the page.
+
+**Prompt:**
+```text
+Read docs/SPEC.md first. In web/, add a public page /t/[token] that loads one active alert by token, shows its latest location and trail on a maplibre-gl map with OpenFreeMap, updates live with Supabase Realtime, shows "She is safe" when the alert is closed, and returns not found for unknown or expired tokens. Show no name, phone or report data.
+```
+
+**Done when:** the tracking link from the SMS opens on a teammate's phone and moves as the demo phone moves.
+
 ---
 
 ## Track E — Know your rights RAG in Python (person C, or a fifth teammate)
@@ -252,16 +290,19 @@ The website is planned on its own in [WEBSITE_PHASES.md](WEBSITE_PHASES.md): pub
 **Uses:** Python, FastAPI + Uvicorn, Neon PostgreSQL + pgvector, sentence-transformers BGE-M3, groq SDK, pydantic, Addis AI translate.
 
 ### E1. Law knowledge
-- [ ] Pick ~30 key articles from the Criminal Code 414/2004 and Revised Family Code 213/2000 (English and Amharic) and clean them by hand.
-- [ ] Neon table `law_chunks` with HNSW and text indexes; ingestion script; lawyer notes with `source = lawyer_note`.
+- [ ] Get the official texts: Criminal Code 414/2004, Revised Family Code 213/2000, Constitution Art. 35 (English and Amharic). *(Not done: put the PDFs in `rag/laws/`. Until then `rag/data/seed_articles.json` has 15 short starter summaries, not lawyer-approved.)*
+- [x] Turn PDFs into clean text (OCR for scanned Amharic) and split by article. *(`rag/ingest.py` + `safeher_rag/articles.py`; English, Amharic and Ethiopic numerals tested; not yet run on the real PDFs.)*
+- [x] Neon table `law_chunks` (source, law_name, article, title, language, content, version, approved, embedding vector(1024), search text) with HNSW and text indexes. *(`rag/schema.sql`; not yet created in Neon.)*
+- [x] Ingestion script: embed every article and load it; lawyer notes go in the same table with `source = lawyer_note`.
 
 **Done when:** "my husband beats me" returns the right Criminal Code article near the top.
 
 ### E2. Ask endpoint
-- [ ] `POST /ask`: danger check → embed → top 5 approved chunks (lawyer notes first) → threshold.
-- [ ] Good match: Groq answers only from these articles, in her language, with citations and "General information, not legal advice."
-- [ ] No match: fallback to nearby free legal aid and "Ask a lawyer".
-- [ ] Next.js `POST /api/rights/ask` proxies it; the app and website never call it directly.
+- [x] `POST /ask`: danger check → embed question → top 5 approved chunks (lawyer notes first) → score threshold.
+- [x] Good match: Groq answers with a strict prompt (only these articles, her language, simple words, cite articles, disclaimer).
+- [x] No good match: return fallback so the app shows nearby legal aid and "Ask a lawyer".
+- [x] If Groq's Amharic or Oromo is weak: answer in English, translate with Addis AI. *(In the Next.js route; checked live in Amharic.)*
+- [x] Next.js `POST /api/rights/ask` calls the Python service; the app never calls it directly.
 
 **Prompt:**
 ```text
@@ -270,10 +311,12 @@ Read docs/SPEC.md first (M11). In rag/, add FastAPI POST /ask {text, lang}: if t
 
 **Done when:** an Amharic question gets an Amharic answer citing the right article, and an unrelated one returns the fallback.
 
-### E3. Ask a lawyer
-- [ ] `legal_questions` endpoints (Q-code, check by code, lawyer answers); phone numbers stripped from the text.
-- [ ] Legal questions inbox in the portal for `provider` with `service_type = legal`.
-- [ ] 20 test questions with lawyer-approved answers; rerun after every change.
+### E3. Ask a lawyer and quality
+- [x] Supabase table `legal_questions` (code, language, question, AI answer, status, lawyer answer, answered_by); no user ID; lawyer role only.
+- [x] Endpoints: send question (returns Q-code), check by code, lawyer answers; phone numbers stripped from the text.
+- [x] App: rights chat screen, "Ask a lawyer", "Check my question"; dashboard: legal questions inbox. *(Not yet tested on a phone.)*
+- [ ] 50 test questions with lawyer-approved answers; run them after every change and tune the threshold. *(Started: 24 questions in `rag/data/test_questions.json` and `rag/eval.py` with a threshold sweep. Needs a lawyer and a run with BGE-M3.)*
+- [x] Website: Ask a lawyer for logged-in survivors (answer on `/rights/questions/[code]` and in My cases) and the lawyer inbox `/portal/questions` (WEBSITE_PHASES W6.5).
 
 **Done when:** an unmatched question reaches the portal, the lawyer answers, and the answer shows by code.
 
