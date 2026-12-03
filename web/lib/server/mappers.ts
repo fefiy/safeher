@@ -56,11 +56,29 @@ export function toReport(r: Row): Report {
   };
 }
 
+// The website added categories (one_stop, police, shelter, ...). The mobile app only knows
+// these four, so each new one is shown as the closest of them.
+const MOBILE_CATEGORY: Record<string, Service['category']> = {
+  health: 'health',
+  one_stop: 'health',
+  legal: 'legal',
+  psychosocial: 'psychosocial',
+  association: 'psychosocial',
+  livelihood: 'psychosocial',
+  protection: 'protection',
+  police: 'protection',
+  shelter: 'protection',
+};
+
+export function mobileCategory(category: unknown): Service['category'] {
+  return MOBILE_CATEGORY[String(category)] ?? 'protection';
+}
+
 export function toService(r: Row): Service {
   return {
     id: String(r.id),
     name: String(r.name),
-    category: r.category as Service['category'],
+    category: mobileCategory(r.category),
     address: String(r.address ?? ''),
     phone: String(r.phone ?? ''),
     hours: String(r.hours ?? ''),

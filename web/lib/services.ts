@@ -8,11 +8,16 @@ function toService(row: Row): PublicService {
   const str = (k: string) => (typeof row[k] === 'string' && row[k] ? (row[k] as string) : null);
   const num = (k: string) => (typeof row[k] === 'number' ? (row[k] as number) : null);
   const hours = str('hours');
+  const slug = str('slug');
+  // Before the website migrations the database has no one_stop category, so the seed stores
+  // One-Stop Centres as health; their slug still says what they are.
+  const category =
+    row.category === 'health' && slug?.endsWith('-one-stop-center') ? 'one_stop' : (row.category as ServiceType);
   return {
     id: String(row.id),
-    slug: str('slug'),
+    slug,
     name: String(row.name ?? ''),
-    category: row.category as ServiceType,
+    category,
     description: str('description'),
     address: str('address'),
     phone: str('phone'),
