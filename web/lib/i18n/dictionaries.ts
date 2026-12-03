@@ -128,6 +128,7 @@ const en = {
     count: 'services',
     showMap: 'Map',
     showList: 'List',
+    showMore: 'Show more',
     back: 'All services',
     emergency: 'In immediate danger? Call the police: 991',
   },

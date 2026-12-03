@@ -10,6 +10,8 @@ import { ServiceCard } from './service-card';
 import { ServiceMap } from './service-map';
 
 const SLUGS = Object.keys(SERVICE_CATEGORY_SLUGS) as ServiceCategorySlug[];
+// The directory has a few hundred places; the list shows them a page at a time (the map shows all).
+const PAGE = 30;
 
 function distanceKm(a: { lat: number; lng: number }, b: { lat: number; lng: number }) {
   const R = 6371;
@@ -38,6 +40,7 @@ export function ServiceDirectory({
   const [locStatus, setLocStatus] = useState<'idle' | 'locating' | 'denied'>('idle');
   const [selected, setSelected] = useState<string | null>(null);
   const [mobileView, setMobileView] = useState<'list' | 'map'>('list');
+  const [shown, setShown] = useState(PAGE);
 
   const visible = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -59,6 +62,7 @@ export function ServiceDirectory({
     navigator.geolocation.getCurrentPosition(
       (pos) => {
         setMe({ lat: pos.coords.latitude, lng: pos.coords.longitude });
+        setShown(PAGE);
         setLocStatus('idle');
       },
       () => setLocStatus('denied'),
@@ -99,13 +103,19 @@ export function ServiceDirectory({
           <input
             type="search"
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            onChange={(e) => {
+              setQuery(e.target.value);
+              setShown(PAGE);
+            }}
             placeholder={t.search}
             className="h-11 w-full rounded-2xl border border-line bg-surface pl-10 pr-4 text-sm text-ink placeholder:text-ink-muted/70 focus-visible:outline-2 focus-visible:outline-brand/30"
           />
         </label>
         <label className="inline-flex h-11 items-center gap-2 rounded-2xl border border-line bg-surface px-4 text-sm text-ink">
-          <input type="checkbox" checked={only24h} onChange={(e) => setOnly24h(e.target.checked)} className="h-4 w-4 accent-brand" />
+          <input type="checkbox" checked={only24h} onChange={(e) => {
+              setOnly24h(e.target.checked);
+              setShown(PAGE);
+            }} className="h-4 w-4 accent-brand" />
           {t.only24h}
         </label>
         <button
@@ -151,7 +161,7 @@ export function ServiceDirectory({
           {visible.length === 0 ? (
             <p className="rounded-3xl border border-dashed border-line p-8 text-center text-sm text-ink-muted">{t.empty}</p>
           ) : (
-            visible.map(({ s, d }) => (
+            visible.slice(0, shown).map(({ s, d }) => (
               <ServiceCard
                 key={s.id}
                 service={s}
@@ -163,13 +173,27 @@ export function ServiceDirectory({
               />
             ))
           )}
+          {visible.length > shown && (
+            <button
+              type="button"
+              onClick={() => setShown((n) => n + PAGE)}
+              className="h-11 w-full rounded-2xl border border-line bg-surface text-sm font-medium text-ink hover:bg-surface-muted"
+            >
+              {t.showMore} ({visible.length - shown})
+            </button>
+          )}
         </div>
         <div className={cn(mobileView === 'list' && 'hidden lg:block')}>
           <div className="sticky top-20">
             <ServiceMap
               services={visible.map((v) => v.s)}
               selectedId={selected}
-              onSelect={setSelected}
+              onSelect={(id) => {
+                setSelected(id);
+                // A marker past the current page: show the list down to its card.
+                const i = visible.findIndex((v) => v.s.id === id);
+                if (i >= shown) setShown(Math.ceil((i + 1) / PAGE) * PAGE);
+              }}
               me={me}
               className="h-[60vh] min-h-80 w-full overflow-hidden rounded-3xl border border-line lg:h-[calc(100vh-7rem)]"
             />
