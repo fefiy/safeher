@@ -250,8 +250,8 @@ Built on the mobile track: the caseworker dashboard (`/dashboard`) and the live 
 
 ### D1. Services data and translations
 - [x] Export police stations, hospitals and clinics in Addis Ababa from Overpass Turbo. *(`npm run export:osm` → `docs/services.candidates.json`, 262 unchecked places)*
-- [ ] Add by hand: one-stop centers, legal aid offices, counseling centers, shelters, women's associations.
-- [ ] Check each place: name, category, address, phone, opening hours, GPS point; keep 20–30 good ones in `docs/services.json`.
+- [x] Add by hand: one-stop centers, legal aid offices, counseling centers, shelters, women's associations. *(26 places in `docs/services.json`: the 5 Addis one-stop centres, 5 hospitals, 3 legal, 8 police, 2 shelters, 1 counselling, 1 association; each with its public source.)*
+- [ ] Check each place: name, category, address, phone, opening hours, GPS point; keep 20–30 good ones in `docs/services.json`. *(Researched, not yet phoned: work through each entry's `needsCheck`, then set `verified: true`. 10 have no phone yet; 7 have landmark GPS.)*
 - [ ] Write all app text in English, then get Amharic, Afaan Oromo and Tigrinya versions checked by native speakers (`en.json`, `am.json`, `om.json`, `ti.json`).
 
 **Done when:** `docs/services.json` and the four language files are in the repo.
