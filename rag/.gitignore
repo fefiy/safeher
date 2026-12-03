@@ -2,5 +2,8 @@
 __pycache__/
 .pytest_cache/
 .env
-laws/
+# Law PDFs (the article files made from them, data/laws/*.json, are committed)
+/laws/
+# Saved embeddings (rebuilt automatically)
+data/.cache/
 data/lawyer_notes.json

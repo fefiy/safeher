@@ -29,7 +29,7 @@ def build_answerer(settings: Settings) -> Answerer:
             raise RuntimeError("RAG_STORE=pg needs DATABASE_URL")
         store = PgStore(settings.database_url)
     else:
-        store = MemoryStore.from_files(embedder, settings.memory_files)
+        store = MemoryStore.from_files(embedder, settings.memory_files, settings.cache_path)
     return Answerer(settings, store, embedder, groq_chat(settings))
 
 
@@ -48,6 +48,20 @@ def create_app(answerer: Answerer | None = None, settings: Settings | None = Non
     @app.get("/health")
     def health() -> dict:
         return {"ok": True, "store": settings.store, "embedder": settings.embedder}
+
+    @app.get("/stats", dependencies=[Depends(check_key)])
+    def stats() -> dict:
+        # Counts only (no text): how much law the service has loaded, for the demo check.
+        store = get_answerer().store
+        chunks = getattr(store, "chunks", None)
+        if chunks is None:
+            return {"store": settings.store}
+        laws: dict[str, dict[str, int]] = {}
+        for c in chunks:
+            entry = laws.setdefault(f"{c.law_name} [{c.language}]", {"chunks": 0, "approved": 0})
+            entry["chunks"] += 1
+            entry["approved"] += c.approved
+        return {"store": settings.store, "chunks": len(chunks), "laws": laws}
 
     @app.post("/ask", dependencies=[Depends(check_key)])
     def ask(body: AskBody) -> dict:

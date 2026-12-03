@@ -10,6 +10,9 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 
 
+DEFAULT_FILES = "data/laws,data/lawyer_notes.json,data/seed_articles.json"
+
+
 def _load_dotenv() -> None:
     """Tiny .env reader so the service runs without python-dotenv. Real env wins."""
     path = ROOT / ".env"
@@ -43,6 +46,7 @@ class Settings:
     groq_model: str
     service_key: str | None
     memory_files: tuple[Path, ...]
+    cache_path: Path | None
 
 
 def load_settings() -> Settings:
@@ -51,7 +55,8 @@ def load_settings() -> Settings:
     store = os.environ.get("RAG_STORE", "").strip().lower() or ("pg" if database_url else "memory")
     memory_files = tuple(
         Path(p) if Path(p).is_absolute() else ROOT / p
-        for p in (os.environ.get("RAG_MEMORY_FILES") or "data/seed_articles.json").split(",")
+        # Files or folders. data/laws/ holds the law texts made by `ingest.py --pdf`.
+        for p in (os.environ.get("RAG_MEMORY_FILES") or DEFAULT_FILES).split(",")
         if p.strip()
     )
     return Settings(
@@ -68,4 +73,13 @@ def load_settings() -> Settings:
         groq_model=os.environ.get("GROQ_MODEL", "openai/gpt-oss-120b").strip(),
         service_key=os.environ.get("RAG_SERVICE_KEY", "").strip() or None,
         memory_files=memory_files,
+        # Saved embeddings, so a restart does not embed every article again. "off" disables it.
+        cache_path=_cache_path(os.environ.get("RAG_CACHE", "").strip()),
     )
+
+
+def _cache_path(value: str) -> Path | None:
+    if value.lower() in {"off", "none", "false", "0"}:
+        return None
+    path = Path(value or "data/.cache/embeddings.npz")
+    return path if path.is_absolute() else ROOT / path

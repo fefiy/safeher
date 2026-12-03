@@ -1,13 +1,17 @@
-"""Where law chunks live: Neon PostgreSQL + pgvector, or memory (JSON files) for dev."""
+"""Where law chunks live: local JSON files searched in memory (the default), or Neon
+PostgreSQL + pgvector (optional, for later)."""
 
 from __future__ import annotations
 
 import json
+import logging
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Protocol
 
-from .embed import Embedder, cosine
+from .embed import Embedder, content_hash
+
+log = logging.getLogger("safeher_rag")
 
 SOURCES = ("law", "lawyer_note", "seed_summary")
 
@@ -62,39 +66,147 @@ def load_chunk_file(path: Path) -> list[Chunk]:
     return chunks
 
 
-class MemoryStore:
-    """Everything in memory, embedded at start-up. For development, tests and demos
-    without Neon. Same ranking rules as the database."""
+def chunk_files(paths: tuple[Path, ...] | list[Path]) -> list[Path]:
+    """Files to load: each path is a JSON file or a folder of them (e.g. data/laws/).
+    Paths that do not exist are skipped, so optional files can stay in the list."""
+    out: list[Path] = []
+    for p in paths:
+        if p.is_dir():
+            out += sorted(f for f in p.glob("*.json") if not f.name.startswith("."))
+        elif p.exists():
+            out.append(p)
+    return out
 
-    def __init__(self, embedder: Embedder, chunks: list[Chunk] | None = None) -> None:
+
+def chunk_to_row(c: Chunk) -> dict:
+    row = asdict(c)
+    row.pop("id")
+    row.pop("embedding")
+    return row
+
+
+def chunk_key(c: Chunk) -> tuple:
+    return (c.source, c.law_name, c.article, c.language, c.version, c.chunk_no)
+
+
+def write_chunk_file(path: Path, chunks: list[Chunk]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    text = json.dumps([chunk_to_row(c) for c in chunks], ensure_ascii=False, indent=2)
+    path.write_text(text + "\n", encoding="utf-8")
+
+
+class EmbeddingCache:
+    """Embeddings saved next to the data (data/.cache/), so the service does not embed
+    every article again at each start. Keyed by model + text: a changed article or another
+    model is embedded again; nothing goes stale."""
+
+    def __init__(self, path: Path | None) -> None:
+        self.path = path
+        self.vectors: dict[str, list[float]] = {}
+        self.dirty = False
+        if path and path.exists():
+            import numpy as np
+
+            try:
+                with np.load(path) as data:
+                    self.vectors = {k: list(map(float, v)) for k, v in zip(data["keys"], data["vectors"])}
+            except Exception:  # a broken cache is only slower, never wrong
+                log.warning("Ignoring unreadable embedding cache %s", path)
+                self.vectors = {}
+
+    @staticmethod
+    def key(model: str, text: str) -> str:
+        return content_hash(f"{model}\n{text}")
+
+    def get(self, key: str) -> list[float] | None:
+        return self.vectors.get(key)
+
+    def put(self, key: str, vector: list[float]) -> None:
+        self.vectors[key] = vector
+        self.dirty = True
+
+    def save(self) -> None:
+        if not (self.path and self.dirty):
+            return
+        import numpy as np
+
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        keys = list(self.vectors)
+        tmp = self.path.with_suffix(".tmp.npz")
+        np.savez(tmp, keys=np.array(keys), vectors=np.array([self.vectors[k] for k in keys], dtype=np.float32))
+        tmp.replace(self.path)
+        self.dirty = False
+
+
+class MemoryStore:
+    """Law chunks from local JSON files, searched in memory. Same ranking rules as the
+    database. A few thousand articles take well under a second to search."""
+
+    def __init__(self, embedder: Embedder, chunks: list[Chunk] | None = None, cache: EmbeddingCache | None = None) -> None:
         self.embedder = embedder
+        self.cache = cache or EmbeddingCache(None)
         self.chunks: list[Chunk] = []
+        self._matrix = None
         if chunks:
             self.upsert(chunks)
 
     @classmethod
-    def from_files(cls, embedder: Embedder, files: tuple[Path, ...]) -> "MemoryStore":
+    def from_files(cls, embedder: Embedder, files: tuple[Path, ...], cache_path: Path | None = None) -> "MemoryStore":
         chunks: list[Chunk] = []
-        for f in files:
-            if f.exists():
-                chunks += load_chunk_file(f)
-        return cls(embedder, chunks)
+        for f in chunk_files(files):
+            chunks += load_chunk_file(f)
+        # The starter summaries are only a stand-in: once real law text is loaded they would
+        # repeat it in weaker words, so they are left out.
+        if any(c.source == "law" for c in chunks):
+            dropped = sum(c.source == "seed_summary" for c in chunks)
+            chunks = [c for c in chunks if c.source != "seed_summary"]
+            if dropped:
+                log.info("Law text found: left out %d starter summaries", dropped)
+        return cls(embedder, chunks, EmbeddingCache(cache_path))
 
     def upsert(self, chunks: list[Chunk]) -> int:
-        missing = [c for c in chunks if c.embedding is None]
-        if missing:
-            for c, v in zip(missing, self.embedder.embed([c.embed_text() for c in missing])):
-                c.embedding = v
+        model = getattr(self.embedder, "name", "embedder")
+        todo: list[tuple[Chunk, str]] = []
+        for c in chunks:
+            if c.embedding is not None:
+                continue
+            key = EmbeddingCache.key(model, c.embed_text())
+            cached = self.cache.get(key)
+            if cached is not None:
+                c.embedding = cached
+            else:
+                todo.append((c, key))
+        if todo:
+            log.info("Embedding %d new chunks with %s", len(todo), model)
+            for i in range(0, len(todo), 64):
+                batch = todo[i : i + 64]
+                for (c, key), v in zip(batch, self.embedder.embed([c.embed_text() for c, _ in batch])):
+                    c.embedding = v
+                    self.cache.put(key, v)
+            self.cache.save()
         for i, c in enumerate(chunks, start=len(self.chunks) + 1):
             c.id = c.id or i
         self.chunks += chunks
+        self._matrix = None
         return len(chunks)
 
+    def _vectors(self):
+        import numpy as np
+
+        if self._matrix is None:
+            self._matrix = np.array([c.embedding for c in self.chunks], dtype=np.float32).reshape(len(self.chunks), -1)
+        return self._matrix
+
     def search(self, vector: list[float], text: str, k: int, include_unapproved: bool) -> list[Hit]:
-        pool = [c for c in self.chunks if c.approved or include_unapproved]
-        hits = [Hit(c, cosine(vector, c.embedding or [])) for c in pool]
-        hits.sort(key=lambda h: -h.score)
-        return hits[: max(k * 4, 20)]
+        import numpy as np
+
+        if not self.chunks:
+            return []
+        # Vectors are normalized, so a dot product is the cosine similarity.
+        scores = self._vectors() @ np.asarray(vector, dtype=np.float32)
+        allowed = [i for i, c in enumerate(self.chunks) if c.approved or include_unapproved]
+        allowed.sort(key=lambda i: -scores[i])
+        return [Hit(self.chunks[i], float(scores[i])) for i in allowed[: max(k * 4, 20)]]
 
 
 class PgStore:

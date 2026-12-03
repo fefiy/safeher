@@ -1,14 +1,18 @@
-"""Load law texts and lawyer notes into law_chunks (Neon) with embeddings.
+"""Turn law PDFs into article chunks the service can search.
 
-Examples:
-  python ingest.py --init                                   # create the table and indexes
+Local files (default, no database):
   python ingest.py --pdf laws/criminal-code-en.pdf --law "Criminal Code (Proclamation 414/2004)" --lang en --version 2004
+      -> writes data/laws/criminal-code-en.json (one entry per article, approved = false)
   python ingest.py --pdf laws/family-code-am.pdf --law "የተሻሻለው የቤተሰብ ሕግ (አዋጅ 213/2000)" --lang am --version 2000 --ocr
-  python ingest.py --json data/lawyer_notes.json            # lawyer notes / seed summaries
   python ingest.py --pdf ... --dry-run                      # only print the articles found
+  python ingest.py --approve data/laws/criminal-code-en.json --articles "Art. 564,Art. 565"
+  python ingest.py --approve data/laws/criminal-code-en.json --all   # after a lawyer checked the whole file
+  python ingest.py --warm                                   # embed everything now, so the service starts fast
 
-Law text from a PDF goes in with approved = false. A lawyer checks it, then:
-  update law_chunks set approved = true where law_name = '...' and version = '...';
+Neon (optional, when DATABASE_URL is set):
+  python ingest.py --init                                   # create the table and indexes
+  python ingest.py --pdf ... / --json data/lawyer_notes.json   # load into law_chunks
+  then: update law_chunks set approved = true where law_name = '...' and version = '...';
 """
 
 from __future__ import annotations
@@ -20,7 +24,14 @@ from pathlib import Path
 from safeher_rag.articles import split_articles
 from safeher_rag.config import ROOT, load_settings
 from safeher_rag.embed import make_embedder
-from safeher_rag.store import Chunk, PgStore, load_chunk_file
+from safeher_rag.store import (
+    Chunk,
+    MemoryStore,
+    PgStore,
+    chunk_key,
+    load_chunk_file,
+    write_chunk_file,
+)
 
 BATCH = 32
 
@@ -71,6 +82,47 @@ def chunks_from_pdf(args) -> list[Chunk]:
     ]
 
 
+def write_local(chunks: list[Chunk], out: Path) -> None:
+    """Save chunks to a local file. Re-running on a new edition keeps the lawyer's approval
+    for every article whose text did not change; changed articles need checking again."""
+    old = {chunk_key(c): c for c in load_chunk_file(out)} if out.exists() else {}
+    kept = 0
+    for c in chunks:
+        prev = old.get(chunk_key(c))
+        if prev and prev.approved and prev.content == c.content and prev.title == c.title:
+            c.approved = True
+            kept += 1
+    write_chunk_file(out, chunks)
+    print(f"Wrote {len(chunks)} chunks to {out.relative_to(ROOT) if out.is_relative_to(ROOT) else out}"
+          + (f" ({kept} unchanged articles stay approved)" if kept else " (approved = false until a lawyer checks them)"))
+
+
+def approve(path: Path, articles: str | None, everything: bool) -> None:
+    chunks = load_chunk_file(path)
+    if everything:
+        wanted = None
+    elif articles:
+        wanted = {a.strip().lower() for a in articles.split(",") if a.strip()}
+    else:
+        sys.exit("Say what a lawyer checked: --articles \"Art. 564,Art. 565\" or --all.")
+    changed = 0
+    for c in chunks:
+        if (wanted is None or c.article.lower() in wanted) and not c.approved:
+            c.approved = True
+            changed += 1
+    found = {c.article.lower() for c in chunks}
+    missing = sorted(wanted - found) if wanted else []
+    write_chunk_file(path, chunks)
+    print(f"Approved {changed} chunks in {path.name}." + (f" Not found: {', '.join(missing)}" if missing else ""))
+
+
+def warm(settings) -> None:
+    embedder = make_embedder(settings.embedder, settings.embed_model)
+    store = MemoryStore.from_files(embedder, settings.memory_files, settings.cache_path)
+    approved = sum(c.approved for c in store.chunks)
+    print(f"{len(store.chunks)} chunks ready ({approved} approved) with {embedder.name}; cache: {settings.cache_path}")
+
+
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--init", action="store_true", help="create law_chunks from schema.sql")
@@ -81,9 +133,20 @@ def main() -> None:
     p.add_argument("--ocr", action="store_true", help="OCR scanned pages (needs tesseract + the language pack)")
     p.add_argument("--json", help="JSON file of chunks (lawyer notes, seed summaries)")
     p.add_argument("--dry-run", action="store_true", help="print what would be loaded, load nothing")
+    p.add_argument("--out", help="local JSON file to write (default with --pdf: data/laws/<pdf name>.json)")
+    p.add_argument("--approve", help="local JSON file whose articles a lawyer has checked")
+    p.add_argument("--articles", help='with --approve: comma-separated, e.g. "Art. 564,Art. 565"')
+    p.add_argument("--all", action="store_true", help="with --approve: every article in the file")
+    p.add_argument("--warm", action="store_true", help="embed all local files now and save the cache")
     args = p.parse_args()
 
     settings = load_settings()
+    if args.approve:
+        approve(Path(args.approve), args.articles, args.all)
+        return
+    if args.warm:
+        warm(settings)
+        return
     if args.init:
         if not settings.database_url:
             sys.exit("DATABASE_URL is not set.")
@@ -111,8 +174,18 @@ def main() -> None:
         print(f"{len(chunks)} chunks")
         return
 
-    if not settings.database_url:
-        sys.exit("DATABASE_URL is not set (Neon connection string).")
+    local = args.out or settings.store != "pg"
+    if local:
+        if args.json and not args.out:
+            sys.exit(
+                f"{args.json} is already a local file: the service reads it directly when it is in "
+                "RAG_MEMORY_FILES (data/lawyer_notes.json and data/laws/ are by default). Nothing to do."
+            )
+        out = Path(args.out) if args.out else ROOT / "data" / "laws" / f"{Path(args.pdf).stem}.json"
+        write_local(chunks, out if out.is_absolute() else Path.cwd() / out)
+        print("Run `python ingest.py --warm` to embed it now, or restart the service.")
+        return
+
     embedder = make_embedder(settings.embedder, settings.embed_model)
     store = PgStore(settings.database_url)
     done = 0

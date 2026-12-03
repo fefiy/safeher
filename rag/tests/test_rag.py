@@ -126,3 +126,71 @@ def test_api_key_and_body(settings, answerer):
     assert res.status_code == 200 and res.json() == {"type": "sos"}
     assert client.post("/ask", json={"text": "", "lang": "en"}, headers={"x-rag-key": "s3cret"}).status_code == 422
     assert client.get("/health").json()["ok"] is True
+
+
+# --- Local files (no database) ---------------------------------------------------------
+
+
+def _law(article: str, content: str, approved: bool = False) -> Chunk:
+    return Chunk("law", "Criminal Code", article, f"Title {article}", "en", content, version="2004", approved=approved)
+
+
+class CountingEmbedder(HashEmbedder):
+    def __init__(self) -> None:
+        self.calls = 0
+
+    def embed(self, texts):
+        self.calls += len(texts)
+        return super().embed(texts)
+
+
+def test_folder_of_law_files_replaces_starter_summaries(tmp_path):
+    from safeher_rag.store import write_chunk_file
+
+    laws = tmp_path / "laws"
+    write_chunk_file(laws / "criminal-code-en.json", [_law("Art. 564", "violence against a marriage partner injury")])
+    store = MemoryStore.from_files(HashEmbedder(), (laws, DATA / "seed_articles.json", tmp_path / "missing.json"))
+    assert {c.source for c in store.chunks} == {"law"}  # seed summaries left out, missing file skipped
+    hits = store.search(HashEmbedder().embed(["marriage partner violence"])[0], "", 5, include_unapproved=True)
+    assert hits[0].chunk.article == "Art. 564"
+    assert store.search(hits[0].chunk.embedding, "", 5, include_unapproved=False) == []  # not approved yet
+
+
+def test_embedding_cache_skips_unchanged_chunks(tmp_path):
+    from safeher_rag.store import write_chunk_file
+
+    files = (tmp_path / "laws",)
+    write_chunk_file(files[0] / "cc.json", [_law("Art. 564", "one"), _law("Art. 565", "two")])
+    cache = tmp_path / ".cache" / "emb.npz"
+    first = CountingEmbedder()
+    MemoryStore.from_files(first, files, cache)
+    assert first.calls == 2 and cache.exists()
+
+    write_chunk_file(files[0] / "cc.json", [_law("Art. 564", "one"), _law("Art. 565", "two, amended")])
+    second = CountingEmbedder()
+    store = MemoryStore.from_files(second, files, cache)
+    assert second.calls == 1  # only the changed article is embedded again
+    assert len(store.chunks) == 2
+
+
+def test_ingest_keeps_approval_of_unchanged_articles_and_approves_by_article(tmp_path):
+    import ingest
+    from safeher_rag.store import load_chunk_file
+
+    out = tmp_path / "cc.json"
+    ingest.write_local([_law("Art. 564", "one"), _law("Art. 565", "two")], out)
+    ingest.approve(out, "art. 564, Art. 565", everything=False)
+    assert all(c.approved for c in load_chunk_file(out))
+
+    ingest.write_local([_law("Art. 564", "one"), _law("Art. 565", "two, amended")], out)
+    assert {c.article: c.approved for c in load_chunk_file(out)} == {"Art. 564": True, "Art. 565": False}
+
+    with pytest.raises(SystemExit):
+        ingest.approve(out, None, everything=False)  # must say what a lawyer checked
+
+
+def test_stats_counts_without_text(settings, answerer):
+    client = TestClient(create_app(answerer=answerer, settings=settings))
+    body = client.get("/stats").json()
+    assert body["chunks"] == len(answerer.store.chunks)
+    assert "content" not in str(body)

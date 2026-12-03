@@ -292,7 +292,7 @@ Read docs/SPEC.md first. In web/, add a public page /t/[token] that loads one ac
 ### E1. Law knowledge
 - [ ] Get the official texts: Criminal Code 414/2004, Revised Family Code 213/2000, Constitution Art. 35 (English and Amharic). *(Not done: put the PDFs in `rag/laws/`. Until then `rag/data/seed_articles.json` has 15 short starter summaries, not lawyer-approved.)*
 - [x] Turn PDFs into clean text (OCR for scanned Amharic) and split by article. *(`rag/ingest.py` + `safeher_rag/articles.py`; English, Amharic and Ethiopic numerals tested; not yet run on the real PDFs.)*
-- [x] Neon table `law_chunks` (source, law_name, article, title, language, content, version, approved, embedding vector(1024), search text) with HNSW and text indexes. *(`rag/schema.sql`; not yet created in Neon.)*
+- [x] Neon table `law_chunks` (source, law_name, article, title, language, content, version, approved, embedding vector(1024), search text) with HNSW and text indexes. *(`rag/schema.sql`; optional now. For the demo the law runs from local files: `ingest.py --pdf` writes `rag/data/laws/*.json`, searched in memory with saved embeddings, no Neon.)*
 - [x] Ingestion script: embed every article and load it; lawyer notes go in the same table with `source = lawyer_note`.
 
 **Done when:** "my husband beats me" returns the right Criminal Code article near the top.
