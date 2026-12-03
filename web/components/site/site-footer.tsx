@@ -16,17 +16,17 @@ export async function SiteFooter() {
             {t.footer.emergency}
           </p>
           <p className="flex gap-4 pt-1 text-sm text-ink-muted">
-            <Link href="/privacy" className="hover:text-ink hover:underline">
+            <Link href="/privacy" className="inline-flex min-h-11 items-center hover:text-ink hover:underline">
               {t.footer.privacy}
             </Link>
-            <Link href="/terms" className="hover:text-ink hover:underline">
+            <Link href="/terms" className="inline-flex min-h-11 items-center hover:text-ink hover:underline">
               {t.footer.terms}
             </Link>
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <LanguageSwitcher locale={locale} label={t.nav.language} />
-          <ThemeToggle />
+          <ThemeToggle t={t.footer.theme} />
         </div>
       </div>
     </footer>

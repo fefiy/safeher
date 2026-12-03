@@ -64,6 +64,8 @@ export type NotificationType =
   | 'need_suggested'
   | 'access_requested'
   | 'access_decided'
+  | 'legal_question_asked'
+  | 'legal_question_answered'
   | 'referral_escalated';
 
 export interface Profile {

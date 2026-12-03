@@ -54,7 +54,7 @@ export default async function PortalInbox() {
           <div className="flex flex-wrap items-center gap-2">
             <span className="font-mono font-semibold tracking-wider text-ink">{i.code}</span>
             <span className={cn('rounded-full px-2 py-0.5 text-xs font-semibold', PRIORITY_BADGE[i.priority])}>{t.myCases.priority[i.priority]}</span>
-            {i.overdue && <span className="rounded-full bg-sos px-2 py-0.5 text-xs font-semibold text-white">{p.inbox.overdue}</span>}
+            {i.overdue && <span className="rounded-full bg-sos px-2 py-0.5 text-xs font-semibold text-brand-fg">{p.inbox.overdue}</span>}
             {i.escalated && <span className="rounded-full bg-peach-soft px-2 py-0.5 text-xs font-semibold text-peach">{p.inbox.escalated}</span>}
             {i.assignedToMe && <span className="rounded-full bg-brand-soft px-2 py-0.5 text-xs font-semibold text-brand">{p.inbox.assignedToMe}</span>}
             {seesWholeCases(role) && i.unassigned && <span className="rounded-full bg-lavender-soft px-2 py-0.5 text-xs font-medium text-ink">{p.inbox.unassigned}</span>}

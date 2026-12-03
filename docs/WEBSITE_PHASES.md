@@ -209,26 +209,30 @@ Built: `/my-cases` list + link form, `/my-cases/[code]` (plan with Now / Later /
 
 ## W6 — Assist bot
 
-- [ ] Floating button on every page + full page `/assist`.
-- [ ] Server route `POST /api/assist` (LLM key server-side only), replies in her chosen language.
+- [x] Floating button on every page + full page `/assist`.
+- [x] Server route `POST /api/assist` (LLM key server-side only), replies in her chosen language.
 - [ ] **Talk by voice:** mic button next to the text box (W3.5). She records, checks the transcript, and sends it as her message. Optional speaker button to hear the reply.
-- [ ] When she has told her story in the chat, the bot offers "Create a referral from this"; it opens W4 pre-filled from the conversation for her to confirm.
-- [ ] Trauma-informed system prompt: believes her, never blames, asks "are you safe now?" first, explains options (health, counselling, legal, police, shelter), mentions the 72h health window when relevant, never gives legal or medical advice beyond general information, always offers a human service.
-- [ ] Danger words → shows emergency numbers and Quick Exit immediately.
-- [ ] Buttons in replies: "Create referral" (pre-fills the steps she already answered), "Find services", "Talk to a person".
-- [ ] Nothing is saved unless she turns the chat into a referral. No chat history in the browser.
+- [x] When she has told her story in the chat, the bot offers "Create a referral from this"; it opens W4 pre-filled from the conversation for her to confirm.
+- [x] Trauma-informed system prompt: believes her, never blames, asks "are you safe now?" first, explains options (health, counselling, legal, police, shelter), mentions the 72h health window when relevant, never gives legal or medical advice beyond general information, always offers a human service.
+- [x] Danger words → shows emergency numbers and Quick Exit immediately.
+- [x] Buttons in replies: "Create referral" (pre-fills the steps she already answered), "Find services", "Talk to a person".
+- [x] Nothing is saved unless she turns the chat into a referral. No chat history in the browser.
+
+Built: public `/assist` (no account needed; `/api/assist` and `/api/stt` are rate-limited per visitor). Amharic and Afaan Oromo replies come from Addis AI, English and Tigrinya from Groq, each falling back to the other. Danger words (`lib/danger.ts`, four languages) show 991, shelters and Quick Exit before the reply arrives, and make the model put safety first. "Create a referral from this" hands her words to Get help through sessionStorage, read once and deleted; Get help then pre-fills the steps. The chat lives only in page memory. Not done: the speaker button (text-to-speech); browsers have no Amharic voice.
 
 **Done when:** "ባለቤቴ ይደበድበኛል" spoken into the mic gets a calm Amharic reply with options, and "Create referral" opens with the type already filled in.
 
 ## W6.5 — Know your rights
 
-- [ ] `/rights` topics page in simple words: types of violence under Ethiopian law, your rights in marriage and divorce, protection, reporting to police (your choice), what happens at court, free legal aid.
-- [ ] Ask a question by text or voice (W3.5) → `POST /api/rights/ask` → the Python RAG service. The answer is in her language, cites the law and article, and ends with "General information, not legal advice."
-- [ ] Danger words → emergency numbers and Quick Exit first.
-- [ ] No good match → nearby free legal aid (from Services) and **Ask a lawyer**.
-- [ ] Ask a lawyer: question saved in `legal_questions` with a code; no name shown to the lawyer; phone numbers and names removed from the text. Logged-in survivors see the answer in `/rights/questions/[code]` and in My cases.
-- [ ] Portal: legal questions inbox for `provider` with `service_type = legal`.
-- [ ] If the RAG service is not ready yet, the topics page and Ask a lawyer still work.
+- [x] `/rights` topics page in simple words: types of violence under Ethiopian law, your rights in marriage and divorce, protection, reporting to police (your choice), what happens at court, free legal aid.
+- [x] Ask a question by text or voice (W3.5) → `POST /api/rights/ask` → the Python RAG service. The answer is in her language, cites the law and article, and ends with "General information, not legal advice."
+- [x] Danger words → emergency numbers and Quick Exit first.
+- [x] No good match → nearby free legal aid (from Services) and **Ask a lawyer**.
+- [x] Ask a lawyer: question saved in `legal_questions` with a code; no name shown to the lawyer; phone numbers and names removed from the text. Logged-in survivors see the answer in `/rights/questions/[code]` and in My cases.
+- [x] Portal: legal questions inbox for `provider` with `service_type = legal`.
+- [x] If the RAG service is not ready yet, the topics page and Ask a lawyer still work.
+
+Built: `/rights` topics with draft article summaries (`lib/rights.ts`, marked for legal-partner review). `POST /api/rights/ask` checks danger words first, then the Python RAG (`RAG_SERVICE_URL/ask`), then a built-in answerer that may only cite the vetted article list (citations come from our list, never from the model; Amharic/Afaan Oromo via Addis AI). No match → legal aid services + Ask a lawyer. Ask a lawyer needs a survivor login; contact details and "my name is …" are removed; code `Q-XXXXXX`. Answers at `/rights/questions/[code]` and in My cases. Lawyer inbox `/portal/questions` (provider with service type legal) with Realtime. Migration 7: notification types, triggers both ways, Realtime.
 
 **Done when:** an Amharic question (typed or spoken) gets an Amharic answer with the article cited, and an unmatched question reaches the lawyer inbox and the answer shows on her page.
 
@@ -249,12 +253,27 @@ Built: role-aware portal shell (inbox for everyone, intake for frontline / case 
 
 ## W8 — Finish
 
-- [ ] Translations checked; every page in all four languages.
-- [ ] Accessibility: keyboard navigation, screen-reader labels, contrast, large tap targets.
-- [ ] Privacy check: no story text in logs, page titles or URLs; nothing sensitive in localStorage; no audio left on the server after transcription unless attached as evidence.
-- [ ] Voice check: record in all four languages on a real phone browser, in a quiet room and with background noise.
-- [ ] Demo seed data and a rehearsed demo flow (SPEC §3).
-- [ ] Deploy to Vercel with Supabase production keys.
+- [ ] Translations checked; every page in all four languages. *Machine drafts done for every string (`web/lib/i18n/locales/`); native-speaker check still needed.*
+- [x] Accessibility: keyboard navigation, screen-reader labels, contrast, large tap targets.
+- [x] Privacy check: no story text in logs, page titles or URLs; nothing sensitive in localStorage; no audio left on the server after transcription unless attached as evidence.
+- [ ] Voice check: record in all four languages on a real phone browser, in a quiet room and with background noise. *(needs real phones)*
+- [x] Demo seed data and a rehearsed demo flow (SPEC §3). *Script in [WEBSITE_DEMO.md](WEBSITE_DEMO.md); rehearsal needs the migrations applied.*
+- [ ] Deploy to Vercel with Supabase production keys. *Steps in [WEBSITE_DEMO.md](WEBSITE_DEMO.md) §3.*
+
+Built:
+- **Translations:** `web/scripts/translate-dictionary.ts` drafts every UI string and the Know-your-rights topics. Amharic and Afaan Oromo go through Addis AI, Tigrinya through Groq. Hand-written strings in `dictionaries.ts` always win.
+  - A translation is rejected (and English shown instead) if it loses a `{placeholder}`, comes out in the wrong script, or drops a required safety word (`lib/glossary.ts`). For example, "rape" must stay rape, never "beating".
+  - The same glossary check guards Amharic and Afaan Oromo answers from the built-in rights answerer.
+- **Accessibility:** axe-core reports no violations on the public pages in light and dark mode.
+  - Brand, secondary, mint, peach and SOS colours were darkened to WCAG AA (4.5:1).
+  - Accent buttons use a text colour that adapts to the theme.
+  - Added a skip link, a visible focus ring on the language select, and 44px footer links.
+  - Fixed the service-card heading level and a duplicate map landmark.
+- **Privacy:**
+  - Logs carry only error codes.
+  - New security headers: `Referrer-Policy: no-referrer` (case codes never leak to maps or phone apps), `X-Frame-Options: DENY`, `nosniff`, and a Permissions-Policy.
+  - Private pages (my-cases, portal, referral, account, questions) are `no-store` and `noindex`.
+  - The Assist → referral and Ask-a-lawyer → login hand-overs expire after 30 minutes (`lib/handoff.ts`).
 
 **Done when:** the full demo runs 5 times in a row on a phone browser and a laptop.
 

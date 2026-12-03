@@ -10,7 +10,7 @@ const buttonVariants = cva(
         primary: 'bg-brand text-brand-fg hover:opacity-90',
         soft: 'bg-brand-soft text-ink hover:opacity-90',
         outline: 'border border-line bg-surface text-ink hover:bg-surface-muted',
-        sos: 'bg-sos text-white hover:opacity-90',
+        sos: 'bg-sos text-brand-fg hover:opacity-90',
       },
       size: {
         sm: 'h-9 px-3.5 text-xs',

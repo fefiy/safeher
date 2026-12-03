@@ -95,3 +95,6 @@ export const extractionSchema = z.object({
   inDanger: z.boolean().nullable().default(null),
 });
 export type Extraction = z.infer<typeof extractionSchema>;
+
+/** sessionStorage key the Assist bot uses to hand her story to Create referral (read once, then removed). */
+export const STORY_HANDOFF_KEY = 'safeher:story';

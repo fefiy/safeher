@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { getSession } from '@/lib/auth';
+import { clientKey, rateLimit } from '@/lib/rate-limit';
 
 // Speech-to-text through Addis AI Scribe (am, om, ti, en).
 // The audio is only held in memory for this request and forwarded; it is never written
@@ -13,8 +14,12 @@ const LANGS = new Set(['am', 'om', 'ti', 'en']);
 const MAX_BYTES = 10 * 1024 * 1024; // ~3 minutes of opus is far below this
 
 export async function POST(request: Request) {
+  // Open to visitors without an account (Assist bot), with a tighter limit for them.
   const session = await getSession();
-  if (!session) return NextResponse.json({ error: 'unauthorized' }, { status: 401 });
+  const limitKey = session ? `stt:user:${session.userId}` : `stt:ip:${clientKey(request)}`;
+  if (!rateLimit(limitKey, session ? 40 : 15, 10 * 60_000)) {
+    return NextResponse.json({ error: 'rate_limited' }, { status: 429 });
+  }
 
   const key = process.env.ADDIS_AI_API_KEY;
   if (!key) return NextResponse.json({ error: 'not_configured' }, { status: 503 });

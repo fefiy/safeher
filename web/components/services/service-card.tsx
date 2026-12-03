@@ -46,11 +46,11 @@ export function ServiceCard({
           </span>
         )}
       </div>
-      <h3 className="mt-2 text-base font-semibold text-ink">
+      <h2 className="mt-2 text-base font-semibold text-ink">
         <Link href={`/services/${slug ?? 'all'}/${s.slug ?? s.id}`} className="hover:text-brand hover:underline">
           {s.name}
         </Link>
-      </h3>
+      </h2>
       <dl className="mt-2 space-y-1 text-sm text-ink-muted">
         {s.address && (
           <div className="flex gap-2">

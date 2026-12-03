@@ -84,13 +84,13 @@ export function StaffCaseView({
 
       <div className="mt-4 flex flex-wrap gap-2">
         {c.inDanger && (
-          <span className="inline-flex items-center gap-1.5 rounded-2xl bg-sos px-3 py-1.5 text-sm font-semibold text-white">
+          <span className="inline-flex items-center gap-1.5 rounded-2xl bg-sos px-3 py-1.5 text-sm font-semibold text-brand-fg">
             <ShieldAlert className="h-4 w-4" aria-hidden="true" />
             {p.inDanger}
           </span>
         )}
         {c.isMinor && (
-          <span className="inline-flex items-center gap-1.5 rounded-2xl bg-peach px-3 py-1.5 text-sm font-semibold text-white">
+          <span className="inline-flex items-center gap-1.5 rounded-2xl bg-peach px-3 py-1.5 text-sm font-semibold text-brand-fg">
             <Baby className="h-4 w-4" aria-hidden="true" />
             {p.minor}
           </span>

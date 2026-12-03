@@ -48,7 +48,7 @@ export function QuickExitButton({
       title={hint}
       aria-label={`${label}. ${hint}`}
       className={cn(
-        'inline-flex h-10 shrink-0 items-center gap-1.5 rounded-2xl bg-sos px-3.5 text-sm font-semibold text-white shadow-sm transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sos',
+        'inline-flex h-10 shrink-0 items-center gap-1.5 rounded-2xl bg-sos px-3.5 text-sm font-semibold text-brand-fg shadow-sm transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sos',
         className,
       )}
     >

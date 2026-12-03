@@ -34,6 +34,10 @@ interface Props {
   className?: string;
   /** Large button for the "tell your story" entry point. */
   big?: boolean;
+  /** Language to start with (she can change it). */
+  initialLang?: Language;
+  /** Replaces t.explainBody, e.g. where nothing is saved. */
+  explainBody?: string;
 }
 
 function pickMimeType(): string | undefined {
@@ -49,12 +53,12 @@ function pickMimeType(): string | undefined {
  * sent anywhere until she stops recording, and nothing reaches the form until she
  * confirms the text. Quick Exit stops the mic and drops the audio.
  */
-export function VoiceRecorder({ t, locale, onText, label, className, big }: Props) {
+export function VoiceRecorder({ t, locale, onText, label, className, big, initialLang, explainBody }: Props) {
   const [phase, setPhase] = useState<Phase>('idle');
   const [seconds, setSeconds] = useState(0);
   const [text, setText] = useState('');
   const [error, setError] = useState<string | null>(null);
-  const [lang, setLang] = useState<Language>(locale === 'en' ? 'am' : locale);
+  const [lang, setLang] = useState<Language>(initialLang ?? (locale === 'en' ? 'am' : locale));
   const [explained, setExplained] = useState(false);
 
   const recorderRef = useRef<MediaRecorder | null>(null);
@@ -211,7 +215,7 @@ export function VoiceRecorder({ t, locale, onText, label, className, big }: Prop
       {phase === 'explain' && (
         <div>
           <h3 className="font-semibold text-ink">{t.explainTitle}</h3>
-          <p className="mt-1 text-sm text-ink-muted">{t.explainBody}</p>
+          <p className="mt-1 text-sm text-ink-muted">{explainBody ?? t.explainBody}</p>
           <label className="mt-3 block text-sm font-medium text-ink">
             {t.language}
             <select

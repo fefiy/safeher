@@ -78,7 +78,7 @@ export default async function HomePage() {
           </div>
           <Link
             href="/services/one-stop"
-            className="inline-flex h-11 shrink-0 items-center justify-center rounded-2xl bg-peach px-5 text-sm font-semibold text-white hover:opacity-90"
+            className="inline-flex h-11 shrink-0 items-center justify-center rounded-2xl bg-peach px-5 text-sm font-semibold text-brand-fg hover:opacity-90"
           >
             {h.urgentCta}
           </Link>

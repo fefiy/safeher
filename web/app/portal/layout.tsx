@@ -2,14 +2,16 @@ import Link from 'next/link';
 import { Lock } from 'lucide-react';
 import { requireStaff } from '@/lib/guards';
 import { getT } from '@/lib/i18n/server';
+import { isLawyer } from '@/lib/legal-questions';
 import type { UserRole } from '@/lib/types';
 import { DemoSwitcher } from './portal-client';
 
-const NAV: Array<{ href: string; key: 'inbox' | 'intake' | 'org' | 'stats'; roles: UserRole[] | null }> = [
+const NAV: Array<{ href: string; key: 'inbox' | 'intake' | 'org' | 'stats' | 'questions'; roles: UserRole[] | null; lawyer?: true }> = [
   { href: '/portal', key: 'inbox', roles: null },
   { href: '/portal/intake', key: 'intake', roles: ['frontline', 'case_manager', 'sysadmin'] },
   { href: '/portal/org', key: 'org', roles: ['org_admin', 'sysadmin'] },
   { href: '/portal/stats', key: 'stats', roles: ['coordinator', 'sysadmin'] },
+  { href: '/portal/questions', key: 'questions', roles: null, lawyer: true },
 ];
 
 export default async function PortalLayout({ children }: { children: React.ReactNode }) {
@@ -29,7 +31,7 @@ export default async function PortalLayout({ children }: { children: React.React
           </span>
         </div>
         <nav aria-label={p.title} className="flex flex-wrap gap-1">
-          {NAV.filter((n) => !n.roles || n.roles.includes(role)).map((n) => (
+          {NAV.filter((n) => (n.lawyer ? isLawyer(session.profile) : !n.roles || n.roles.includes(role))).map((n) => (
             <Link key={n.href} href={n.href} className="rounded-xl px-3 py-1.5 text-sm font-medium text-ink hover:bg-surface-muted">
               {p.nav[n.key]}
             </Link>

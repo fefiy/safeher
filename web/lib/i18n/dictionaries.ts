@@ -1,10 +1,14 @@
 import type { Language } from '@/lib/types';
+import amDraft from './locales/am.json';
+import omDraft from './locales/om.json';
+import tiDraft from './locales/ti.json';
 
-// English is the source text. Amharic is a first draft that must be checked by a
-// native speaker. Afaan Oromo and Tigrinya fall back to English until translated.
+// English is the source text. The other languages are drafts that must be checked by a
+// native speaker (safety text first). Any string not yet translated falls back to English.
 
 const en = {
   nav: {
+    skip: 'Skip to content',
     home: 'Home',
     about: 'About',
     services: 'Services',
@@ -60,6 +64,9 @@ const en = {
     access_requested: 'A service asked to see a case',
     access_decided: 'Your access request was answered',
     referral_escalated: 'Escalated referral — please act now',
+    legal_question_asked: 'New question for a lawyer',
+    legal_question_answered: 'A lawyer answered the question',
+    survivorAnswer: 'You have a reply',
   },
   home: {
     eyebrow: 'Confidential support for women in Ethiopia',
@@ -89,6 +96,7 @@ const en = {
     ],
   },
   footer: {
+    theme: { label: 'Colour theme', light: 'Light', dark: 'Dark', auto: 'Auto' },
     tagline: 'SafeHer — confidential support, for all women and girls.',
     privacy: 'Privacy',
     terms: 'Terms',
@@ -253,6 +261,8 @@ const en = {
     failed: 'We could not turn your voice into text. Please try again or type instead.',
     empty: 'We did not hear anything. Please try again or type instead.',
     language: 'Language you will speak',
+    explainChat:
+      'Your browser will ask to use the microphone. Your voice is turned into text by a speech-to-text service and is not stored. You will see the text before it is sent.',
   },
   referral: {
     title: 'Get help',
@@ -505,7 +515,7 @@ const en = {
   },
   portal: {
     title: 'Staff portal',
-    nav: { inbox: 'Inbox', intake: 'Walk-in intake', org: 'My organisation', stats: 'Coordination' },
+    nav: { inbox: 'Inbox', intake: 'Walk-in intake', org: 'My organisation', stats: 'Coordination', questions: 'Legal questions' },
     roleLabel: {
       frontline: 'Front desk',
       case_manager: 'Case manager',
@@ -634,6 +644,99 @@ const en = {
       never: 'Never',
     },
   },
+  lawyerInbox: {
+    title: 'Legal questions',
+    lead: 'Questions from women and girls. No names are shown; contact details are removed. Answer in plain words, in the language she asked in.',
+    empty: 'No questions waiting.',
+    open: 'Waiting',
+    answered: 'Answered',
+    asked: 'Asked {date}',
+    language: 'Language',
+    aiDraft: 'Automatic answer she saw (check it)',
+    yourAnswer: 'Your answer',
+    placeholder: 'Explain her rights and options in simple words. Do not ask for her name or phone number.',
+    send: 'Send answer',
+    refer: 'Refer to legal aid in person',
+    sent: 'Answer sent',
+    error: 'Could not save. Please try again.',
+    notLawyer: 'Only legal service providers can answer questions.',
+  },
+  assist: {
+    title: 'Talk to the assistant',
+    lead: 'Private and free. Write or speak in your language. Nothing is saved, and the chat disappears when you leave this page.',
+    language: 'Reply language',
+    welcome:
+      'Hello. I am here to listen and help you find support. You can tell me what happened in your own words. First — are you safe right now?',
+    placeholder: 'Write your message…',
+    send: 'Send',
+    thinking: 'Writing…',
+    error: 'Sorry, I could not answer just now. Please try again, or use the buttons below to reach a service.',
+    rateLimited: 'Too many messages in a short time. Please wait a few minutes.',
+    aiNote: 'Automatic replies. General information only — not medical or legal advice.',
+    dangerTitle: 'If you are in danger now',
+    dangerBody: 'Go to a safe place if you can and call the police. You can leave this page at any time with Quick Exit.',
+    selfHarmBody: 'You matter. Please talk to someone now — go to the nearest health centre or call the police on 991.',
+    callPolice: 'Call police 991',
+    shelters: 'Safe shelters',
+    actions: {
+      referral: 'Create a referral from this',
+      referralHint: 'Opens Get help with what you told me filled in, for you to check. Needs an account.',
+      services: 'Find services',
+      person: 'Talk to a person',
+      newChat: 'New chat',
+    },
+    voiceLogin: 'Speak instead',
+  },
+  rights: {
+    title: 'Know your rights',
+    lead: 'Your rights under Ethiopian law, in simple words. Ask a question in your language, or ask a lawyer without showing your name.',
+    draftNote: 'Draft — to be reviewed by our legal partner. General information, not legal advice.',
+    topicsTitle: 'Topics',
+    lawTitle: 'What the law says',
+    ask: {
+      title: 'Ask a question',
+      lead: 'Write or speak your question. Do not write your name or phone number.',
+      placeholder: 'For example: Can I get a divorce if my husband beats me?',
+      submit: 'Ask',
+      thinking: 'Looking in the law…',
+      answerTitle: 'Answer',
+      sources: 'Sources',
+      notAdvice: 'General information, not legal advice.',
+      fallbackTitle: 'We could not find a clear answer in the law texts',
+      fallbackBody: 'A lawyer can answer your question. You can also contact free legal aid directly.',
+      unavailable: 'Automatic answers are not available right now. Read the topics below, or ask a lawyer.',
+      error: 'Something went wrong. Please try again.',
+      rateLimited: 'Too many questions in a short time. Please wait a few minutes.',
+      tooShort: 'Please write a little more.',
+    },
+    lawyer: {
+      title: 'Ask a lawyer',
+      lead: 'A volunteer lawyer answers in writing. Your name is never shown to the lawyer; phone numbers and e-mail addresses are removed from your text.',
+      useQuestion: 'Send this question to a lawyer',
+      label: 'Your question',
+      submit: 'Send to a lawyer',
+      loginNeeded: 'Log in or create an account so only you can read the answer.',
+      login: 'Log in',
+      sent: 'Sent. Your question code is {code}. We will notify you here when a lawyer answers.',
+      view: 'View my question',
+      error: 'Your question could not be sent. Please try again.',
+    },
+    legalAid: 'Free legal aid near you',
+    allLegalAid: 'All legal aid services',
+    myQuestions: 'My questions to a lawyer',
+    question: {
+      title: 'Question {code}',
+      asked: 'Asked {date}',
+      yours: 'Your question',
+      waiting: 'Waiting for a lawyer. We will notify you when there is an answer.',
+      answer: 'Lawyer’s answer',
+      answeredOn: 'Answered {date}',
+      referred: 'The lawyer suggests you talk to a legal aid service in person.',
+      status: { open: 'Waiting', answered: 'Answered', referred: 'Referred to legal aid' },
+      back: 'Back to Know your rights',
+      notFound: 'Question not found.',
+    },
+  },
   comingSoon: {
     title: 'Coming soon',
     body: 'This page is being built.',
@@ -703,7 +806,16 @@ const am: DeepPartial<Dictionary> = {
   },
 };
 
-const dictionaries: Partial<Record<Language, DeepPartial<Dictionary>>> = { am };
+/** Strings written by hand (the translation script keeps these and never overwrites them). */
+export const HANDWRITTEN: Partial<Record<Language, DeepPartial<Dictionary>>> = { am };
+
+// Machine drafts from scripts/translate-dictionary.ts (to be checked by native speakers);
+// the hand-written strings above win over the drafts.
+const dictionaries: Partial<Record<Language, DeepPartial<Dictionary>>> = {
+  am: merge(amDraft as DeepPartial<Dictionary>, am),
+  om: omDraft as DeepPartial<Dictionary>,
+  ti: tiDraft as DeepPartial<Dictionary>,
+};
 
 function merge<T>(base: T, override: DeepPartial<T> | undefined): T {
   if (!override) return base;

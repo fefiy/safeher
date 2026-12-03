@@ -118,5 +118,6 @@ export function ServiceMap({ services, selectedId, onSelect, me, className, zoom
     });
   }, [me]);
 
-  return <div ref={containerRef} className={className} role="region" aria-label="Map" />;
+  // MapLibre gives its canvas its own labelled region; a second "Map" landmark would be a duplicate.
+  return <div ref={containerRef} className={className} />;
 }

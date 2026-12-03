@@ -1,0 +1,93 @@
+{
+  "topics": {
+    "violence": {
+      "title": "Irra-daddarmiin mirgaa yakka dha.",
+      "points": [
+        "Reebichi, miidhuun, gudeediin fi miidhaan saalaa biroo Itoophiyaa keessatti yakka dha — yeroo namichi abbaa mana keessan ykn michuu keessan ta'us dabalatee.",
+        "Dhaqna qabaan dubartootaa (FGM) fi daldalli namaa yakka dha.",
+        "Dogoggora keessan miti. Tajaajila fayyaa, eegumsa fi haqaa argachuuf mirga qabdu."
+      ]
+    },
+    "marriage": {
+      "title": "Fuudhaafi heeruma, umrii fi waliigaltee",
+      "points": [
+        "Dubartootni fi dhiirotni fuudhaafi heeruma keessatti mirga walqixaa qabu.",
+        "Namni kamiyyuu waggaa 18 dura fuudhuu ykn heerumuu hin danda'u. Fuudhaafi heerumni waliigaltee bilisaa fi guutuu namoota lamaanii gaafata.",
+        "Dirqamanii kan heerumtan yoo ta'e, manni murtii heeruma sana diiguu danda'a."
+      ]
+    },
+    "divorce": {
+      "title": "Hiikaa, qabeenya fi ijoollee",
+      "points": [
+        "Seera Maatii Fooyya'ee jalatti abbaan manaa ykn haati manaa kamiyyuu manii murtii hiikaa gaafachuu danda'u. Eeyyama abbaa mana keessanii argachuu hin qabdu.",
+        "Qabeenyi yeroo fuudhaafi heerumaa argame iddoodhaan qoodama. Manni murtii waa'ee ijoollee ilaalchisee kan murteessu isaaniif isa caalaa gaarii ta'e irratti hundaa'uudhaani.",
+        "Abukaaton bilisaa murtoo hin kennin dura dhimma keessaniif mirga keessan isiniif ibsuu dandeessa."
+      ]
+    },
+    "police": {
+      "title": "Poolisii dhaqanii gabaasuu — filannoo keessan",
+      "points": [
+        "Yeroo kamiyyuu poolisii dhaqanii gabaasuu dandeessu; dameewwan Dubartootaa fi Ijoollee kanaaf leenjifamaniiru.",
+        "Tajaajila fayyaa, gorsa ykn gorsa seeraa argachuuf poolisii gabaasuu hin qabdu.",
+        "Miidhaa saalaa booda, sa'aatii 72 keessatti tajaajila fayyaa argachuutu dursi kennamaaf — akkasumas yeroo booda gabaasuuf yoo murteessitan galmeen yaalaa isinii gargaara."
+      ]
+    },
+    "court": {
+      "title": "Manni murtii maal hojjeta",
+      "points": [
+        "Yoo gabaasitan, poolisiin qorannoo geggeessa akkasumas abbaan seeraa dhimmichi gara mana murtii akka deemu ni murteessa.",
+        "Ragaa akka kennitan gaafatamuu dandeessu. Dura fi yeroo manii murtii deggersa gaafachuu dandeessu, fakkeenyaaf waldaa abukaatoota dubartootaa irraa.",
+        "Dhimmoonni ijoollee ilaallatan daa'imicha eeguuf adeemsa addaa qabu."
+      ]
+    },
+    "legal-aid": {
+      "title": "Deeggarsa seeraa bilisaa",
+      "points": [
+        "Waldaaleen abukaatoota dubartootaa fi giddugaleessonni deeggarsa seeraa yuunivarsiitii gorsa bilisaa kennu akkasumas manii murtii irratti isin gargaaruu dandeessu.",
+        "Deeggarsa seeraa bilisaa Tajaajila → Deeggarsa seeraa jalatti argachuu dandeessu, ykn maqaa keessan osoo hin argisiisin asitti abukaatoo gaafachuu dandeessu."
+      ]
+    }
+  },
+  "articles": {
+    "const-35": {
+      "title": "Mirgoota dubartootaa",
+      "summary": "Dubartootni dhiirota wajjin mirga walqixaa qabu, fuudhaafi heeruma keessattis dabalatee. Mootummaan aadaa fi amaleewwan miidhaa qaamaa ykn sammuu geessisan irraa dubartootaa eeguuf dirqama qaba."
+    },
+    "cc-620": {
+      "title": "Gudeeddii",
+      "summary": "Dubartii dirqiisiisuun walquunnamtii saalaa raawwachuu — humnaan,doorsisaan, ykn yeroo isheen of irraa ittisuu ykn diduu hin dandeenyetti — yakka gudeeddii ti. Adabni isaa yeroo miidhamtuun intala xiqqaa taatu, yeroo namoonni hedduun raawwatan, ykn miidhaan cimaan geessifamu kan caalaatti ulfaatu dha. Heera kana keessatti gaawiinni akka ittisaatti hin caqafamne, garuu seerri gaa’ela keessatti gudeeddii raawwachuu irratti jiru ifaa miti: haala keessan ilaalchisee abbaa seeraa gaafadhaa."
+    },
+    "cc-564": {
+      "title": "Miidhaan abbaa mana ykn haadha mana ykn nama waliin jiraatu irratti raawwatamu",
+      "summary": "Miidhaan abbaa mana, haadha mana ykn michuu waliin jiraatuun raawwatamu yakka dha. Labsiiwwan waliigalaa miidhaa qaamaa irratti hundaa'uun adabama. Itoophiyaan seera miidhaa maatii keessaa addaa hin qabu; seera kanaatu hojiirra oola."
+    },
+    "cc-555-556": {
+      "title": "Miidhaa qaamaa (ulfaataa fi idilee)",
+      "summary": "Nama biraa irratti miidhaa fe’uudhaan geessisuun yakka dha. Miidhaan ulfaataan miidhaa idilee irra caalaatti jabaatee adabama."
+    },
+    "cc-565-566": {
+      "title": "Dhaqna qabaa dubartootaa fi walqabsiisuu (FGM)",
+      "summary": "Dubartii ykn intala dhaqna qabuun, ykn walqabsiisuun, yakka dha. Walqabsiisuun caalaatti jabaatee adabama."
+    },
+    "cc-648": {
+      "title": "Gaa’ela umrii hin geenye",
+      "summary": "Nama umrii gaa'elaa seeraan eyyamame (18) hin geenye fuudhuun yakka dha, haalli seerri eeyyamu yoo jiraate malee."
+    },
+    "cc-626-627": {
+      "title": "Miidhaa saalaa daa’imman irratti raawwatamu",
+      "summary": "Walquunnamtiin saalaa daa’ima waliin raawwatamu daa’imichi kan waliif gale fakkaatus yakka dha. Art. 626 (umurii 13 hanga 18) fi 627 (umurii 13 gadi) adaba ulfaataa qabu."
+    },
+    "cc-597": {
+      "title": "Daldala dubartootaa fi daa’immanii",
+      "summary": "Dubartoota ykn daa’imman humnaan, gowwoomsaan ykn karaa biroodhaan walitti qabuun, sossoosuun ykn gurguruun, isaan fayyadamuuf, yakka dha."
+    },
+    "fc-6": {
+      "title": "Waliigaltee gaa’elaa",
+      "summary": "Gaa’illi kan ragga'u yeroo abbaan manaa fi haati manaa lachuun bilisaan guutummaatti yeroo waliigalan qofa dha. Gaa’illi dirqisiisaan haqamuu danda’a."
+    },
+    "fc-7": {
+      "title": "Umrii gaa’elaa",
+      "summary": "Namni dhiiras ta'e dubartiin umrii waggaa 18 gadii fuuchuu ykn heerumuu hin danda'u."
+    }
+  }
+}

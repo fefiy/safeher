@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { AlertTriangle, ArrowLeft, Check, ListChecks, Loader2, Mic, Phone, ShieldCheck, Sparkles, Trash2 } from 'lucide-react';
 import { VoiceRecorder, type VoiceClip } from '@/components/voice/voice-recorder';
+import { takeHandoff } from '@/lib/handoff';
 import type { Dictionary } from '@/lib/i18n/dictionaries';
 import {
   ABUSE_TYPES,
@@ -14,6 +15,7 @@ import {
   NEED_OPTIONS,
   WHEN_OPTIONS,
   emptyDraft,
+  STORY_HANDOFF_KEY,
   needsUrgentHealthCare,
   type Extraction,
   type NeedOption,
@@ -110,8 +112,8 @@ export function ReferralWizard({ t, tv, locale, service, defaultSafeContact }: P
     if (stepIndex > 0) goTo(STEPS[stepIndex - 1]);
   }
 
-  async function fromStory(text: string, clip: VoiceClip | null) {
-    update({ description: text, viaVoice: true });
+  async function fromStory(text: string, clip: VoiceClip | null, viaVoice = true) {
+    update({ description: text, viaVoice });
     if (clip) setClips((c) => [...c, clip]);
     setPrefill('reading');
     try {
@@ -145,6 +147,18 @@ export function ReferralWizard({ t, tv, locale, service, defaultSafeContact }: P
     }
     goTo('safety');
   }
+
+  // Handed over from the Assist bot: her words, kept only until this page reads them.
+  const handoffRead = useRef(false);
+  useEffect(() => {
+    if (handoffRead.current) return;
+    handoffRead.current = true;
+    const story = takeHandoff(STORY_HANDOFF_KEY);
+    if (!story) return;
+    // Not cancelled on unmount: the stored copy is already gone, so this is its only use.
+    setTimeout(() => void fromStory(story.slice(0, 5000), null, false), 0);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   function send() {
     setSubmitError(null);
@@ -317,7 +331,7 @@ export function ReferralWizard({ t, tv, locale, service, defaultSafeContact }: P
               </h2>
               <p className="mt-1 text-sm text-ink">{t.safety.dangerBody}</p>
               <div className="mt-4 flex flex-wrap gap-2">
-                <a href="tel:991" className="inline-flex h-11 items-center gap-2 rounded-2xl bg-sos px-4 font-semibold text-white">
+                <a href="tel:991" className="inline-flex h-11 items-center gap-2 rounded-2xl bg-sos px-4 font-semibold text-brand-fg">
                   <Phone className="h-4 w-4" aria-hidden="true" />
                   {t.safety.callPolice}
                 </a>

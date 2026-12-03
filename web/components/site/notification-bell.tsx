@@ -13,12 +13,19 @@ type Strings = Dictionary['notifications'];
 
 function messageFor(n: AppNotification, isStaff: boolean, t: Strings): string {
   // Survivors only ever see neutral text: someone else may be looking at the screen.
-  if (!isStaff) return n.type === 'access_requested' ? t.survivorAccess : t.survivorUpdate;
+  if (!isStaff) {
+    if (n.type === 'legal_question_answered') return t.survivorAnswer;
+    return n.type === 'access_requested' ? t.survivorAccess : t.survivorUpdate;
+  }
   if (n.type === 'case_created' && n.urgent) return t.case_created_urgent;
   return t[n.type];
 }
 
 function linkFor(n: AppNotification, isStaff: boolean): string {
+  // Ask a lawyer: case_code holds the question code (Q-…), there is no case.
+  if (n.type === 'legal_question_asked' || n.type === 'legal_question_answered') {
+    return isStaff ? '/portal/questions' : n.case_code ? `/rights/questions/${n.case_code}` : '/rights';
+  }
   if (!n.case_code) return isStaff ? '/portal' : '/my-cases';
   return isStaff ? `/portal/cases/${n.case_code}` : `/my-cases/${n.case_code}`;
 }
@@ -126,7 +133,7 @@ export function NotificationBell({
         {unread > 0 && (
           <span
             className={cn(
-              'absolute -right-1 -top-1 min-w-5 rounded-full px-1 text-center text-[11px] font-semibold leading-5 text-white',
+              'absolute -right-1 -top-1 min-w-5 rounded-full px-1 text-center text-[11px] font-semibold leading-5 text-brand-fg',
               hasUrgent ? 'bg-sos' : 'bg-brand',
             )}
           >

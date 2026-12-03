@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { ChevronRight, Plus } from 'lucide-react';
 import { getSession } from '@/lib/auth';
 import { getT } from '@/lib/i18n/server';
+import { listMyQuestions } from '@/lib/legal-questions';
 import { listMyCases } from '@/lib/my-cases';
 import { cn } from '@/lib/utils';
 import { PRIORITY_BADGE } from '@/components/cases/badges';
@@ -13,7 +14,9 @@ export const dynamic = 'force-dynamic';
 export default async function MyCasesPage() {
   const [{ t, locale }, session] = await Promise.all([getT(), getSession()]);
   const m = t.myCases;
-  const cases = session ? await listMyCases(session.userId) : [];
+  const [cases, questions] = session
+    ? await Promise.all([listMyCases(session.userId), listMyQuestions(session.userId)])
+    : [[], []];
   const date = (iso: string) => new Date(iso).toLocaleDateString(locale === 'en' ? 'en-GB' : locale, { day: 'numeric', month: 'short', year: 'numeric' });
 
   return (
@@ -71,6 +74,32 @@ export default async function MyCasesPage() {
             );
           })}
         </ul>
+      )}
+
+      {questions.length > 0 && (
+        <section aria-labelledby="my-questions" className="mt-10">
+          <h2 id="my-questions" className="text-xl font-semibold text-ink">
+            {t.rights.myQuestions}
+          </h2>
+          <ul className="mt-3 space-y-2">
+            {questions.map((q) => (
+              <li key={q.id}>
+                <Link
+                  href={`/rights/questions/${q.code}`}
+                  className="flex items-center justify-between gap-3 rounded-2xl border border-line bg-surface p-4 hover:bg-surface-muted"
+                >
+                  <span className="min-w-0">
+                    <span className="font-mono text-sm font-semibold text-ink">{q.code}</span>
+                    <span className="mt-0.5 block text-sm text-ink-muted">
+                      {date(q.createdAt)} · {t.rights.question.status[q.status]}
+                    </span>
+                  </span>
+                  <ChevronRight className="h-4 w-4 shrink-0 text-ink-muted" aria-hidden="true" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
       )}
 
       <LinkCaseForm t={m.link} />

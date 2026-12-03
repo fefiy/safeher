@@ -47,7 +47,7 @@ export function DemoSwitcher({ t, current }: { t: Dictionary['portal']['demo']; 
           </option>
         ))}
       </select>
-      <button type="submit" disabled={pending} className="h-9 rounded-xl bg-peach px-3 font-semibold text-white disabled:opacity-60">
+      <button type="submit" disabled={pending} className="h-9 rounded-xl bg-peach px-3 font-semibold text-brand-fg disabled:opacity-60">
         {t.switch}
       </button>
       <span className="text-xs text-ink-muted">{t.note}</span>
