@@ -1,10 +1,12 @@
 'use client';
 
 import { useRouter } from 'next/navigation';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Loader2, Lock, ShieldAlert } from 'lucide-react';
+import { MfaForm } from '@/components/auth/mfa-form';
 import { homeFor } from '@/components/dashboard/Shell';
 import { Button } from '@/components/ui/button';
+import { sb } from '@/lib/dashboard/live';
 import { source } from '@/lib/dashboard/source';
 
 const ERRORS: Record<string, string> = {
@@ -18,7 +20,16 @@ export default function LoginPage() {
   const [password, setPassword] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [needMfa, setNeedMfa] = useState(false);
   const demo = source.mode === 'demo';
+
+  // Already signed in with a password but not yet with the authenticator code.
+  useEffect(() => {
+    if (demo) return;
+    source.me().catch((err: Error) => err.message === 'mfa' && setNeedMfa(true));
+  }, [demo]);
+
+  const finish = async () => router.replace(homeFor(await source.me()));
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -26,8 +37,13 @@ export default function LoginPage() {
     setError(null);
     try {
       await source.signIn(email.trim(), password);
-      router.replace(homeFor(await source.me()));
+      await finish();
     } catch (err) {
+      if ((err as Error).message === 'mfa') {
+        setNeedMfa(true);
+        setBusy(false);
+        return;
+      }
       setError(ERRORS[(err as Error).message] ?? 'Could not sign in. Check your connection and try again.');
       setBusy(false);
     }
@@ -44,6 +60,11 @@ export default function LoginPage() {
           <p className="mt-1.5 text-sm text-ink-muted">You will see only the cases sent to your service.</p>
         </div>
 
+        {needMfa ? (
+          <div className="rounded-3xl border border-line bg-surface p-6">
+            <MfaForm client={sb()} onDone={() => void finish()} />
+          </div>
+        ) : (
         <form onSubmit={submit} className="space-y-4 rounded-3xl border border-line bg-surface p-6" noValidate>
           {demo ? (
             <p className="rounded-2xl bg-lavender-soft px-3 py-2 text-xs text-ink">
@@ -82,6 +103,7 @@ export default function LoginPage() {
             Sign in
           </Button>
         </form>
+        )}
 
         <p className="mt-6 flex items-center justify-center gap-1.5 text-center text-xs text-ink-muted">
           <Lock className="size-3.5" aria-hidden /> Survivor information is confidential. Never share it outside this dashboard.

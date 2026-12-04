@@ -20,6 +20,11 @@ const nextConfig: NextConfig = {
     NEXT_PUBLIC_SUPABASE_URL: process.env.SUPABASE_URL ?? '',
     NEXT_PUBLIC_SUPABASE_ANON_KEY: process.env.SUPABASE_ANON_KEY ?? '',
     NEXT_PUBLIC_DASHBOARD_DEMO: process.env.DASHBOARD_DEMO ?? '',
+    // Same rule as staffMfaRequired() in lib/mfa.ts.
+    NEXT_PUBLIC_STAFF_MFA:
+      process.env.STAFF_MFA !== 'off' && process.env.DEMO_MODE !== 'true' && process.env.DASHBOARD_DEMO !== 'true'
+        ? 'required'
+        : 'off',
   },
   async headers() {
     return [
@@ -30,6 +35,7 @@ const nextConfig: NextConfig = {
         '/rights/questions/:path*',
         '/referral/:path*',
         '/account/:path*',
+        '/mfa',
         '/dashboard/:path*',
         '/t/:path*',
       ].map((source) => ({ source, headers: PRIVATE })),

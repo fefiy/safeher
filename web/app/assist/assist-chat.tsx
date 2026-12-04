@@ -3,8 +3,9 @@
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { FileHeart, Loader2, MapPin, Phone, RotateCcw, Send, ShieldAlert, UserRound } from 'lucide-react';
+import { Bot, FileHeart, Loader2, MapPin, Phone, RotateCcw, Send, ShieldAlert, UserRound } from 'lucide-react';
 import { quickExit } from '@/components/site/quick-exit';
+import { HelplineCall } from '@/components/site/helpline-call';
 import { VoiceRecorder } from '@/components/voice/voice-recorder';
 import { detectDanger } from '@/lib/danger';
 import { writeHandoff } from '@/lib/handoff';
@@ -110,6 +111,10 @@ export function AssistChat({
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{t.title}</h1>
+          <p className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-lavender-soft px-2.5 py-0.5 text-xs font-medium text-ink">
+            <Bot className="h-3.5 w-3.5" aria-hidden="true" />
+            {t.aiBadge}
+          </p>
           <p className="mt-1 max-w-xl text-sm text-ink-muted">{t.lead}</p>
         </div>
         <label className="text-sm text-ink">
@@ -141,6 +146,7 @@ export function AssistChat({
               <Phone className="h-4 w-4" aria-hidden="true" />
               {t.callPolice}
             </a>
+            <HelplineCall label={t.callHelpline} />
             <Link href="/services/shelter" target="_blank" className="inline-flex h-11 items-center rounded-2xl border border-line bg-surface px-4 font-semibold text-ink">
               {t.shelters}
             </Link>

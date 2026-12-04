@@ -2,6 +2,7 @@
 
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import type { AnswerLegalQuestionResponse, CaseStatus, ListLegalQuestionsResponse } from '@/lib/contract';
+import { staffMfaRequiredClient } from '@/lib/mfa';
 import type { AlertSummary, DashboardSource, EvidenceItem, InboxItem } from './types';
 
 /**
@@ -10,7 +11,7 @@ import type { AlertSummary, DashboardSource, EvidenceItem, InboxItem } from './t
  * also see alerts). Writes and signed file links go through the Next.js API.
  */
 let client: SupabaseClient | null = null;
-function sb(): SupabaseClient {
+export function sb(): SupabaseClient {
   if (!client) {
     client = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!, {
       auth: { persistSession: true, storageKey: 'safeher-staff' },
@@ -74,6 +75,10 @@ export const liveSource: DashboardSource = {
       .eq('id', user.id)
       .maybeSingle();
     if (!staff) return null;
+    if (staffMfaRequiredClient) {
+      const { data: level } = await sb().auth.mfa.getAuthenticatorAssuranceLevel();
+      if (level?.currentLevel !== 'aal2') throw new Error('mfa');
+    }
     const svc = (Array.isArray(staff.services) ? staff.services[0] : staff.services) as Row | null;
     return { email: String(staff.email), role: staff.role, serviceName: (svc?.name as string) ?? null };
   },

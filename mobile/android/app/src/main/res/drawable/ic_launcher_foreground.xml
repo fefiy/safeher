@@ -1,16 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- SafeHer launcher foreground: a shield with a heart. 108dp canvas, art inside the 66dp safe zone. -->
+<!-- Camouflage launcher icon: a plain notepad, so the home screen shows nothing about GBV.
+     108dp canvas, art inside the 66dp safe zone. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- Shield -->
+    <!-- Page with a folded corner -->
     <path
         android:fillColor="#FFFFFF"
-        android:pathData="M54,26 L76,34 L76,52 C76,66 66.5,77 54,82 C41.5,77 32,66 32,52 L32,34 Z" />
-    <!-- Heart -->
+        android:pathData="M36,28 L64,28 L74,38 L74,80 L36,80 Z" />
     <path
-        android:fillColor="#C26D8E"
-        android:pathData="M54,66 C54,66 42,58.5 42,50.5 C42,46.4 45.2,43.5 48.8,43.5 C51,43.5 53,44.7 54,46.6 C55,44.7 57,43.5 59.2,43.5 C62.8,43.5 66,46.4 66,50.5 C66,58.5 54,66 54,66 Z" />
+        android:fillColor="#E3D7B5"
+        android:pathData="M64,28 L64,38 L74,38 Z" />
+    <!-- Lines -->
+    <path
+        android:fillColor="#9C8F6E"
+        android:pathData="M42,46 L68,46 L68,49 L42,49 Z M42,55 L68,55 L68,58 L42,58 Z M42,64 L60,64 L60,67 L42,67 Z" />
 </vector>

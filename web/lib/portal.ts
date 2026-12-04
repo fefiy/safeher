@@ -3,6 +3,7 @@
 // list views use the service key but apply the same rules as the RLS policies and only
 // return reference fields (code, priority, deadlines, need, status) — never story text.
 import { getSession, type SessionInfo } from '@/lib/auth';
+import { staffMfaRequired } from '@/lib/mfa';
 import type { ConsentField, NeedOption } from '@/lib/referral';
 import { getServices } from '@/lib/services';
 import { createAdminClient, createClient } from '@/lib/supabase/server';
@@ -21,6 +22,8 @@ export async function getStaff(): Promise<Staff | null> {
   const session: SessionInfo | null = await getSession();
   const p = session?.profile;
   if (!session || !p || p.role === 'survivor') return null;
+  // Server actions check this too, not only the page guard: no authenticator code, no access.
+  if (staffMfaRequired() && session.aal !== 'aal2') return null;
   return { userId: session.userId, profile: p };
 }
 

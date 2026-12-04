@@ -9,7 +9,7 @@
     "tagline": "SafeHer — deeggarsa icciitiin qabu, dubartootaa fi intaloota hundaaf.",
     "privacy": "Dhuunfaatti qabachuu",
     "terms": "Haala tajaajilichaa",
-    "emergency": "Balaa hatattamaa keessa jirtuu? Poolisiidhaa bilbilaa: 991"
+    "emergency": "Balaa hatattamaa keessa jirtuu? Poolisiidhaa bilbilaa: 991 · Sarara gargaarsaa: 7711"
   },
   "auth": {
     "email": "Email",
@@ -321,7 +321,8 @@
     "account": "Herrega",
     "logout": "Baahaa",
     "menu": "Menyuu",
-    "language": "Afaan"
+    "language": "Afaan",
+    "journey": "Imala keessan"
   },
   "categories": {
     "one-stop": "Waajjiraalee Tajaajila Guutuu Tokkoo",
@@ -524,7 +525,7 @@
       },
       {
         "title": "Daataa hammam tur akka turu goonu",
-        "body": "Hangaa akkaataa keessan haaqxani ykn dhimma tokko akka haaqnu gaafattaniitti. Lakkoofsi ibsituu maqaa hin qabne tajaajiloota fooyyessuuf taa'uu danda'u."
+        "body": "Dhimmoota keessan: hanga isin ykn herrega keessan haqxanitti. Bakka SOS: guyyoota 90 erga akeekkachiisni xumuramee booda ni haqama. Sagalee SOS dhimma keessatti hin galle: guyyoota 90. Beeksisota: guyyoota 30 erga dubbistanii booda. Galmee hojjettoota dhimma keessan banan: waggaa 1. Gaaffii maqaa malee abukaatootaaf: waggaa 1. Lakkoofsi maqaa hin qabne tajaajiloota fooyyessuuf kuufamuu danda'a."
       }
     ],
     "termsTitle": "Seera fayyadamaa",
@@ -625,7 +626,8 @@
       "dangerBody": "Yoo dandeessan, amma poolisiitti bilbilaa ykn gara iddoo nagaatti dhihoo jiruutti deemaa. Foomii kana booda, ykn yoo nagaa ta'e amma itti fufuu dandeessu.",
       "callPolice": "Poolisiitti bilbilaa 991",
       "findShelter": "Iddoo nagaa argadhaa",
-      "continue": "Foomii itti fufaa"
+      "continue": "Foomii itti fufaa",
+      "callHelpline": "Sarara gargaarsaa 7711 bilbilaa"
     },
     "what": {
       "title": "Maal ta'e?",
@@ -801,7 +803,7 @@
     "thinking": "Barreessaa jira…",
     "error": "Dhiifama, ammaan tana deebisuu hin dandeenye. Mee irra deebi'aa yaalaa, ykn tajaajila tokko argachuuf qabduwwaan armaan gadii fayyadamaa.",
     "rateLimited": "Yeroo gabaabaa keessatti ergaawwan hedduu. Mee daqiiqaa muraasa eegaa.",
-    "aiNote": "Deebii ofumaan dhufu. Odeeffannoo waliigalaa qofa — gorsa fayyaa ykn seeraa miti.",
+    "aiNote": "AI waliin haasa'aa jirtu, nama waliin miti. Dogoggoruu danda'a. Odeeffannoo waliigalaa qofa — gorsa fayyaa ykn seeraa miti.",
     "dangerTitle": "Yoo ammaan tana balaa keessa jirtan",
     "dangerBody": "Yoo dandeessan bakka nageenya qabutti deemaa fi poolisiitti bilbilaa. Fuula kana yeroo barbaaddan kamittuu Ba’insa Saffisaatiin gad dhiiftee bahuu dandeessu.",
     "selfHarmBody": "Faayidaan keessan ni jira. Mee amma namatti haasa'aa — buufata fayyaa dhihoo jiruutti deemaa ykn lakkoofsa 991 irratti poolisiitti bilbilaa.",
@@ -814,7 +816,9 @@
       "person": "Namatti haasa'aa",
       "newChat": "Marii haaraa"
     },
-    "voiceLogin": "Kanaajoo dubbadhaa"
+    "voiceLogin": "Kanaajoo dubbadhaa",
+    "aiBadge": "Gargaaraa AI — nama miti",
+    "callHelpline": "Sarara gargaarsaa 7711 bilbilaa"
   },
   "rights": {
     "title": "Mirga keessan beekaa",

@@ -3,7 +3,7 @@ import { NextResponse, type NextRequest } from 'next/server';
 import { SUPABASE_ANON_KEY, SUPABASE_URL, isSupabaseConfigured } from '@/lib/supabase/env';
 
 // Pages that need a logged-in user. Role checks happen in each section's server layout.
-const PROTECTED_PREFIXES = ['/my-cases', '/referral', '/account', '/portal'];
+const PROTECTED_PREFIXES = ['/my-cases', '/referral', '/account', '/portal', '/mfa'];
 
 function isProtected(pathname: string) {
   return PROTECTED_PREFIXES.some((p) => pathname === p || pathname.startsWith(`${p}/`));

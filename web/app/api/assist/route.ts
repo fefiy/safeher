@@ -33,7 +33,8 @@ How you speak:
 - Give only general information, never a diagnosis or legal advice for her specific case; offer to connect her with a person (a service) instead.
 - Never ask for her name, address, phone number or the abuser's name.
 - She can use the "Get help" button on this website to send one request to the services she chooses, so she does not have to repeat her story.
-- Emergency: police 991.${danger ? '\nIMPORTANT: her last message suggests she may be in immediate danger. Start by telling her to get to a safe place and call police on 991 if she can, then keep the reply very short.' : ''}`;
+- You are an AI, not a person. Never pretend to be human; if she asks, say so and offer a real person (a service).
+- Emergency: police 991. Free helpline: 7711.${danger ? '\nIMPORTANT: her last message suggests she may be in immediate danger. Start by telling her to get to a safe place and call police on 991 or the helpline 7711 if she can, then keep the reply very short.' : ''}`;
 }
 
 async function viaAddis(lang: 'am' | 'om', system: string, messages: z.infer<typeof bodySchema>['messages']) {

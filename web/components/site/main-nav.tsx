@@ -156,6 +156,7 @@ export function MainNav(props: Props) {
       {/* Desktop */}
       <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
         <NavLink href="/about">{t.nav.about}</NavLink>
+        <NavLink href="/journey">{t.nav.journey}</NavLink>
         <ServicesMenu t={t} />
         <NavLink href="/rights">{t.nav.rights}</NavLink>
         <NavLink href="/assist">{t.nav.assist}</NavLink>
@@ -180,6 +181,7 @@ export function MainNav(props: Props) {
         >
           {getHelp}
           <NavLink href="/about" onClick={close}>{t.nav.about}</NavLink>
+          <NavLink href="/journey" onClick={close}>{t.nav.journey}</NavLink>
           <ServicesMenu t={t} onNavigate={close} />
           <NavLink href="/rights" onClick={close}>{t.nav.rights}</NavLink>
           <NavLink href="/assist" onClick={close}>{t.nav.assist}</NavLink>

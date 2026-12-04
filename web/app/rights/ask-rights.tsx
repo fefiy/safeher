@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, useTransition } from 'react';
 import Link from 'next/link';
 import { BookOpen, Loader2, Phone, Scale, Send, ShieldAlert } from 'lucide-react';
 import { quickExit } from '@/components/site/quick-exit';
+import { HelplineCall } from '@/components/site/helpline-call';
 import { VoiceRecorder } from '@/components/voice/voice-recorder';
 import { detectDanger } from '@/lib/danger';
 import { takeHandoff, writeHandoff } from '@/lib/handoff';
@@ -188,6 +189,7 @@ export function AskRights({
                 <Phone className="h-4 w-4" aria-hidden="true" />
                 {ta.callPolice}
               </a>
+              <HelplineCall label={ta.callHelpline} />
               <Link href="/services/shelter" className="inline-flex h-11 items-center rounded-2xl border border-line bg-surface px-4 font-semibold text-ink">
                 {ta.shelters}
               </Link>

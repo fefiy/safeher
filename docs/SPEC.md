@@ -47,6 +47,11 @@ SafeHer (Silent Shield) is an Android app, a public website and a role-based pro
 - No traces: no history, gallery files or notifications. Local secrets are encrypted (`react-native-encrypted-storage`). She can delete everything.
 - The public website looks neutral at first glance and works without install or login.
 - Auto-lock after 1 minute of inactivity.
+- Camouflage: on the phone the app shows as **Notes** with a notepad icon (inside it still says SafeHer).
+- Danger panels show **police 991 and the free helpline 7711** together. The Assist bot is labelled "AI assistant — not a person".
+- Staff two-step sign-in (TOTP authenticator, Supabase MFA) for `/portal` and `/dashboard`, checked in page guards, server actions and staff API routes. Off with `STAFF_MFA=off` and in the demo modes.
+- Retention limits (`apply_retention()` + `GET /api/cron/retention`, daily): SOS locations and unused SOS audio 90 days after the alert, read notifications 30 days, access log and anonymous lawyer questions 1 year. Cases stay until she deletes them.
+- `/journey`: the six stages of the survivor's journey (recognition, safety, healing, justice, work and money, advocacy), each linked to services.
 
 ### M1. Case creation from any door
 - One case shape and one case code, whichever door it comes through:
@@ -203,6 +208,8 @@ Provider portal (Next.js, role-based) ◄── Supabase Realtime
 /my-cases            her cases, plan, consent, access log                 (survivor, logged in)
 /t/[token]           live tracking                                        (trusted_contact)
 /ussd                USSD simulator                                       (demo)
+/journey             survivor's journey: six stages and where to get help   (public)
+/mfa                 staff authenticator code                             (staff)
 /portal/login        staff login
 /portal/intake       create a case for someone, find a service            (frontline)
 /portal/cases        inbox by priority + due time                         (case_manager, provider)

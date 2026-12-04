@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, useTransition } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { AlertTriangle, ArrowLeft, Check, ListChecks, Loader2, Mic, Phone, ShieldCheck, Sparkles, Trash2 } from 'lucide-react';
+import { HelplineCall } from '@/components/site/helpline-call';
 import { VoiceRecorder, type VoiceClip } from '@/components/voice/voice-recorder';
 import { takeHandoff } from '@/lib/handoff';
 import type { Dictionary } from '@/lib/i18n/dictionaries';
@@ -335,6 +336,7 @@ export function ReferralWizard({ t, tv, locale, service, defaultSafeContact }: P
                   <Phone className="h-4 w-4" aria-hidden="true" />
                   {t.safety.callPolice}
                 </a>
+                <HelplineCall label={t.safety.callHelpline} />
                 <Link
                   href="/services/shelter"
                   target="_blank"
