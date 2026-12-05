@@ -3,7 +3,7 @@
 The website is built on its own, separate from the mobile app. Read [SPEC.md](SPEC.md) first; this file is the website checklist.
 
 **Decisions**
-- Survivors **have an account**: full name, email, password (Supabase Auth). They track their cases by logging in.
+- Survivors **have an account**: full name, username, password (Supabase Auth). No email, for safety. They track their cases by logging in.
 - Staff (social workers, providers, lawyers, admins) use the same login; their role comes from `profiles.role`.
 - **No AfroMessage on the website.** Status updates show inside the site. The only emails are Supabase's neutral auth emails (confirm email, reset password). We never email anything about violence.
 - The mobile SOS is not touched by this plan.
@@ -56,7 +56,7 @@ The website follows the standard GBV case management steps, so it matches how On
 | `/rights` | everyone | Know your rights: topics, ask a question (text or voice), Ask a lawyer |
 | `/rights/questions/[code]` | survivor | Her question to a lawyer and the answer |
 | `/assist` | everyone | Assist bot full page (also a floating button on every page) |
-| `/signup`, `/login`, `/forgot-password` | everyone | Supabase email + password. Signup asks full name, email, password, language, "I am 18 or older" |
+| `/signup`, `/login`, `/forgot-password` | everyone | Survivors: username + password (staff: email). Signup asks full name, username, password, language, "I am 18 or older" |
 | `/referral/new` | survivor | Create referral: guided steps |
 | `/referral/[code]/result` | survivor | Triage result: countdown, nearest open facility, her plan |
 | `/my-cases`, `/my-cases/[code]` | survivor | Her cases, plan, statuses, consent, access requests, access log, close/reopen |
@@ -142,7 +142,7 @@ When something happens on a case, the right people are told immediately inside t
 
 ## W3 — Accounts
 
-- [ ] Sign up: full name, email, password, language, "I am 18 or older" (if not: show the under-18 guidance page instead).
+- [ ] Sign up: full name, username, password, language, "I am 18 or older" (if not: show the under-18 guidance page instead).
 - [ ] A short note at sign-up: "You can use any email, including a new one only you know."
 - [ ] Log in, log out, forgot password (Supabase emails only).
 - [ ] `/account`: edit name and language, safe-contact preference, delete account (deletes her cases after a confirmation).

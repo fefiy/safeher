@@ -5,7 +5,9 @@ import path from 'node:path';
 import { revalidatePath } from 'next/cache';
 import { DUE_HOURS, HOUR, chooseService, needPriority } from '@/lib/case-plan';
 import { hashLinkCode, newLinkCode } from '@/lib/link-code';
-import { findReport, getStaff, hasFullAccess, orgReferralIds, type Staff } from '@/lib/portal';
+import { getDictionary } from '@/lib/i18n/dictionaries';
+import { sendMessage } from '@/lib/messages';
+import { findReport, getStaff, hasFullAccess, orgReferralIds, referralOptions, seesWholeCases, type Staff } from '@/lib/portal';
 import {
   ABUSE_TYPES,
   CONSENT_FIELDS,
@@ -20,10 +22,12 @@ import {
 } from '@/lib/referral';
 import { getServices } from '@/lib/services';
 import { createAdminClient, createClient } from '@/lib/supabase/server';
-import type { Priority } from '@/lib/types';
+import type { Language, Priority } from '@/lib/types';
 import { z } from 'zod';
 
-export type PortalResult<T = object> = ({ ok: true } & T) | { ok: false; error: 'auth' | 'forbidden' | 'not_found' | 'invalid' | 'failed' };
+export type PortalResult<T = object> =
+  | ({ ok: true } & T)
+  | { ok: false; error: 'auth' | 'forbidden' | 'not_found' | 'invalid' | 'failed' | 'taken' | 'no_consent' };
 
 type Db = ReturnType<typeof createAdminClient>;
 
@@ -162,8 +166,10 @@ export async function takeCase(code: string): Promise<PortalResult> {
   const staff = await getStaff();
   if (!staff || staff.profile.role !== 'case_manager') return { ok: false, error: 'forbidden' };
   const report = await findReport(code);
-  if (!report || !hasFullAccess(staff, report)) return { ok: false, error: 'forbidden' };
+  if (!report || report.consent !== 'want_help') return { ok: false, error: 'not_found' };
+  if (report.case_manager_id) return { ok: false, error: report.case_manager_id === staff.userId ? 'invalid' : 'taken' };
   const db = createAdminClient();
+  // Only if still nobody's: two case admins pressing Take at once can't both win.
   const { data, error } = await db
     .from('reports')
     .update({ case_manager_id: staff.userId })
@@ -171,8 +177,8 @@ export async function takeCase(code: string): Promise<PortalResult> {
     .is('case_manager_id', null)
     .select('id');
   if (error) return { ok: false, error: 'failed' };
-  if (!data?.length) return { ok: false, error: 'invalid' };
-  await event(db, report.id, staff.userId, 'case_manager_assigned');
+  if (!data?.length) return { ok: false, error: 'taken' };
+  await event(db, report.id, staff.userId, 'case_taken');
   refresh(report.case_code);
   return { ok: true };
 }
@@ -242,7 +248,7 @@ export type IntakeInput = z.infer<typeof intakeSchema>;
 
 export async function createIntake(input: IntakeInput): Promise<PortalResult<{ code: string; linkCode: string }>> {
   const staff = await getStaff();
-  if (!staff || !['frontline', 'case_manager', 'sysadmin'].includes(staff.profile.role)) return { ok: false, error: 'forbidden' };
+  if (!staff || staff.profile.role !== 'case_manager') return { ok: false, error: 'forbidden' };
   const parsed = intakeSchema.safeParse(input);
   if (!parsed.success) return { ok: false, error: 'invalid' };
   const d = parsed.data;
@@ -335,19 +341,6 @@ export async function updateService(serviceId: string, input: z.infer<typeof ser
 }
 
 // ---------------------------------------------------------------------------
-// Coordinator: mark a service as checked
-// ---------------------------------------------------------------------------
-export async function markVerified(serviceId: string): Promise<PortalResult> {
-  const staff = await getStaff();
-  if (!staff || !['coordinator', 'sysadmin'].includes(staff.profile.role)) return { ok: false, error: 'forbidden' };
-  const { error } = await createAdminClient().from('services').update({ last_verified_at: new Date().toISOString() }).eq('id', serviceId);
-  if (error) return { ok: false, error: 'failed' };
-  revalidatePath('/portal/stats');
-  revalidatePath('/services', 'layout');
-  return { ok: true };
-}
-
-// ---------------------------------------------------------------------------
 // Demo role switcher (DEMO_MODE=true only): signs in as a seeded @safeher.test account.
 // ---------------------------------------------------------------------------
 export async function demoSwitch(email: string): Promise<PortalResult> {
@@ -365,5 +358,135 @@ export async function demoSwitch(email: string): Promise<PortalResult> {
   await supabase.auth.signOut();
   const { error } = await supabase.auth.signInWithPassword({ email, password });
   if (error) return { ok: false, error: 'failed' };
+  return { ok: true };
+}
+
+// ---------------------------------------------------------------------------
+// Case admin: send a need to a verified organisation (only with her consent)
+// ---------------------------------------------------------------------------
+const RESENDABLE = ['suggested', 'sent', 'declined', 'not_reached'];
+
+/** The case admin working on this case (whole-case access), or null. */
+async function caseAdminFor(code: string) {
+  const staff = await getStaff();
+  if (!staff || !seesWholeCases(staff.profile.role)) return null;
+  const report = await findReport(code);
+  if (!report || !hasFullAccess(staff, report)) return null;
+  return { staff, report, db: createAdminClient() };
+}
+
+/** A live consent row for this need that shares at least one field. Withdrawn = no fields. */
+async function hasConsent(db: Db, reportId: string, need: string) {
+  const { data } = await db.from('consents').select('fields').eq('report_id', reportId).eq('need', need).is('revoked_at', null);
+  return (data ?? []).some((c) => Array.isArray(c.fields) && c.fields.length > 0);
+}
+
+export async function sendReferral(
+  code: string,
+  need: NeedOption,
+  serviceId: string,
+  referralId: string | null,
+): Promise<PortalResult> {
+  if (!(NEED_OPTIONS as readonly string[]).includes(need)) return { ok: false, error: 'invalid' };
+  const ctx = await caseAdminFor(code);
+  if (!ctx) return { ok: false, error: 'forbidden' };
+  const { db, report, staff } = ctx;
+  if (report.status === 'closed') return { ok: false, error: 'invalid' };
+  if (!(await hasConsent(db, report.id, need))) return { ok: false, error: 'no_consent' };
+
+  const { data: rep } = await db.from('reports').select('priority').eq('id', report.id).maybeSingle<{ priority: Priority }>();
+  const casePriority = rep?.priority ?? 'normal';
+  const options = (await referralOptions(casePriority === 'critical'))[need] ?? [];
+  if (!options.some((o) => o.id === serviceId)) return { ok: false, error: 'invalid' };
+
+  let priority: Priority = casePriority === 'critical' && need !== 'health' ? 'high' : casePriority;
+  if (referralId) {
+    const { data: ref } = await db
+      .from('referrals')
+      .select('id, status, need, priority')
+      .eq('id', referralId)
+      .eq('report_id', report.id)
+      .maybeSingle<{ id: string; status: string; need: string | null; priority: Priority }>();
+    if (!ref || ref.need !== need || !RESENDABLE.includes(ref.status)) return { ok: false, error: 'invalid' };
+    priority = ref.priority ?? priority;
+    const { error } = await db
+      .from('referrals')
+      .update({ service_id: serviceId, status: 'sent', due_at: new Date(Date.now() + DUE_HOURS[priority] * HOUR).toISOString() })
+      .eq('id', ref.id);
+    if (error) return { ok: false, error: 'failed' };
+  } else {
+    // The database triggers notify the organisation's staff (referral_received).
+    const { error } = await db.from('referrals').insert({
+      report_id: report.id,
+      service_id: serviceId,
+      need,
+      status: 'sent',
+      priority,
+      due_at: new Date(Date.now() + DUE_HOURS[priority] * HOUR).toISOString(),
+      added_by: 'staff',
+      created_by: staff.userId,
+    });
+    if (error) return { ok: false, error: 'failed' };
+  }
+  await event(db, report.id, staff.userId, 'referral_sent', { need });
+  refresh(report.case_code);
+  return { ok: true };
+}
+
+/** Posts a fixed request in her thread: she grants consent on her case page. */
+export async function askConsent(code: string, need: NeedOption): Promise<PortalResult> {
+  if (!(NEED_OPTIONS as readonly string[]).includes(need)) return { ok: false, error: 'invalid' };
+  const ctx = await caseAdminFor(code);
+  if (!ctx) return { ok: false, error: 'forbidden' };
+  const { db, report, staff } = ctx;
+  if (!report.survivor_id) return { ok: false, error: 'invalid' };
+
+  // In her own language.
+  const { data: her } = await db.from('profiles').select('language').eq('id', report.survivor_id).maybeSingle<{ language: Language }>();
+  const t = getDictionary(her?.language ?? 'en');
+  const text = t.caseAdmin.plan.askConsentText.replace('{need}', t.referral.needs.options[need].label.toLowerCase());
+  const res = await sendMessage(report.id, null, text);
+  if (!res.ok) return { ok: false, error: 'failed' };
+  await event(db, report.id, staff.userId, 'consent_requested', { need });
+  refresh(report.case_code);
+  return { ok: true };
+}
+
+/** An organisation's normal onward request (status suggested): the case admin says no. */
+export async function declineOnward(code: string, referralId: string): Promise<PortalResult> {
+  const ctx = await caseAdminFor(code);
+  if (!ctx) return { ok: false, error: 'forbidden' };
+  const { db, report, staff } = ctx;
+  const { data, error } = await db
+    .from('referrals')
+    .update({ status: 'declined' })
+    .eq('id', referralId)
+    .eq('report_id', report.id)
+    .eq('added_by', 'provider')
+    .eq('status', 'suggested')
+    .select('need');
+  if (error) return { ok: false, error: 'failed' };
+  if (!data?.length) return { ok: false, error: 'invalid' };
+  await event(db, report.id, staff.userId, 'onward_declined', { need: data[0].need });
+  refresh(report.case_code);
+  return { ok: true };
+}
+
+/** An urgent onward referral was already sent by the organisation: the case admin saw it. */
+export async function acknowledgeOnward(code: string, referralId: string): Promise<PortalResult> {
+  const ctx = await caseAdminFor(code);
+  if (!ctx) return { ok: false, error: 'forbidden' };
+  const { db, report, staff } = ctx;
+  const { data: ref } = await db
+    .from('referrals')
+    .select('id, need')
+    .eq('id', referralId)
+    .eq('report_id', report.id)
+    .eq('added_by', 'provider')
+    .eq('urgent', true)
+    .maybeSingle<{ id: string; need: string | null }>();
+  if (!ref) return { ok: false, error: 'invalid' };
+  await event(db, report.id, staff.userId, 'onward_acknowledged', { need: ref.need, referral: ref.id });
+  refresh(report.case_code);
   return { ok: true };
 }

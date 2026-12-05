@@ -26,6 +26,7 @@ function linkFor(n: AppNotification, isStaff: boolean): string {
   if (n.type === 'legal_question_asked' || n.type === 'legal_question_answered') {
     return isStaff ? '/portal/questions' : n.case_code ? `/rights/questions/${n.case_code}` : '/rights';
   }
+  if (n.type === 'service_reviewed') return '/org/services';
   if (!n.case_code) return isStaff ? '/portal' : '/my-cases';
   return isStaff ? `/portal/cases/${n.case_code}` : `/my-cases/${n.case_code}`;
 }

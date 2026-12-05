@@ -1,5 +1,6 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { Toaster } from 'sonner';
+import { RegisterSW } from '@/components/pwa/register-sw';
 import { AssistFab } from '@/components/site/assist-fab';
 import { SiteFooter } from '@/components/site/site-footer';
 import { SiteHeader } from '@/components/site/site-header';
@@ -10,6 +11,16 @@ export const metadata: Metadata = {
   title: 'SafeHer',
   description: 'Confidential support and referrals for women in Ethiopia.',
   referrer: 'no-referrer',
+  // Installed-app icon for iOS. The file comes from Team C (public/icons).
+  icons: { apple: '/icons/apple-touch-icon.png' },
+};
+
+// Matches the page background, so the installed app's bar looks plain.
+export const viewport: Viewport = {
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#fff9fb' },
+    { media: '(prefers-color-scheme: dark)', color: '#1a141d' },
+  ],
 };
 
 const COLOR_SCHEME_INIT = `try{var s=localStorage.getItem("color-scheme");if(s==="light"||s==="dark"){document.querySelector('meta[name="color-scheme"]').content=s;}}catch(e){}`;
@@ -35,6 +46,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
         </main>
         <SiteFooter />
         <AssistFab label={t.assistFab} />
+        <RegisterSW />
         <Toaster position="top-center" richColors closeButton />
       </body>
     </html>

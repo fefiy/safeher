@@ -5,7 +5,7 @@ import { IntakeForm } from './intake-form';
 export const metadata = { title: 'Walk-in intake' };
 
 export default async function IntakePage() {
-  await requireStaff(['frontline', 'case_manager'], '/portal/intake');
+  await requireStaff(['case_manager'], '/portal/intake');
   const { t } = await getT();
   return <IntakeForm t={t.portal.intake} r={t.referral} />;
 }

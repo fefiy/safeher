@@ -1,6 +1,6 @@
 import { redirect } from 'next/navigation';
 import { getT } from '@/lib/i18n/server';
-import { getStaff, getStaffCase } from '@/lib/portal';
+import { getStaff, getStaffCase, referralOptions } from '@/lib/portal';
 import { NEED_OPTIONS } from '@/lib/referral';
 import { getServices } from '@/lib/services';
 import { OpenByCode } from '../../portal-client';
@@ -13,6 +13,8 @@ export default async function StaffCasePage({ params }: { params: Promise<{ code
   const { code } = await params;
   const staff = await getStaff();
   if (!staff) redirect('/login?next=/portal');
+  // Organisation staff open their own referral for this case in /org (notification links land here).
+  if (staff.profile.role === 'provider') redirect(`/org?case=${encodeURIComponent(decodeURIComponent(code))}`);
   const [{ t, locale }, c, services] = await Promise.all([getT(), getStaffCase(staff, decodeURIComponent(code)), getServices()]);
 
   if (!c) {
@@ -24,5 +26,17 @@ export default async function StaffCasePage({ params }: { params: Promise<{ code
       </div>
     );
   }
-  return <StaffCaseView c={c} t={t} locale={locale} role={staff.profile.role} services={services} hasOrg={!!staff.profile.org_id} />;
+  // Case admins pick a verified organisation for each need.
+  const options = c.fullAccess ? await referralOptions(c.priority === 'critical') : null;
+  return (
+    <StaffCaseView
+      c={c}
+      t={t}
+      locale={locale}
+      role={staff.profile.role}
+      services={services}
+      hasOrg={!!staff.profile.org_id}
+      options={options}
+    />
+  );
 }

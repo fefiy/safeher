@@ -3,7 +3,7 @@
 import { useTransition } from 'react';
 import { useRouter } from 'next/navigation';
 import { toast } from 'sonner';
-import { markVerified } from '../actions';
+import { markServiceVerified } from '../actions';
 
 export function MarkVerified({ serviceId, label }: { serviceId: string; label: string }) {
   const router = useRouter();
@@ -14,7 +14,7 @@ export function MarkVerified({ serviceId, label }: { serviceId: string; label: s
       disabled={pending}
       onClick={() =>
         start(async () => {
-          const res = await markVerified(serviceId);
+          const res = await markServiceVerified(serviceId);
           if (!res.ok) toast.error(res.error);
           router.refresh();
         })

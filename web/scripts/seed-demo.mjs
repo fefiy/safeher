@@ -1,12 +1,15 @@
-// Seeds organisations, demo services and one test account per staff role.
+// Seeds one test account per role, plus verified demo organisations and services.
 // Usage (from web/):  node --env-file=.env scripts/seed-demo.mjs
-// Generated passwords are written to supabase/.seed-accounts.local.json (git-ignored).
 //
-// The mobile team's 4 existing services are linked to organisations so staff can be
-// attached to them. Extra services are clearly marked DEMO. Nothing existing is deleted.
+// Every test account uses the password Test@123 (override with SEED_PASSWORD) and has its
+// email confirmed. They are @safeher.test addresses: never use these on production.
+// The list is also written to supabase/.seed-accounts.local.json (git-ignored) for the
+// portal's demo role switcher.
+//
+// Part 1 (logins) works on any database. Part 2 (roles, organisations, services) needs the
+// website migrations: supabase/apply step-1 … step-4. Safe to re-run; nothing is deleted.
 
 import { createClient } from '@supabase/supabase-js';
-import { randomBytes } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -16,112 +19,156 @@ if (!url || !key) {
   console.error('SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY must be set');
   process.exit(1);
 }
+const PASSWORD = process.env.SEED_PASSWORD || 'Test@123';
 const db = createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } });
-
-const OUT = path.join(process.cwd(), 'supabase', '.seed-accounts.local.json');
-const existing = fs.existsSync(OUT) ? JSON.parse(fs.readFileSync(OUT, 'utf8')) : {};
 
 function check(error, what) {
   if (error) {
-    console.error(`Failed: ${what}`, error);
+    console.error(`Failed: ${what}`, error.message ?? error);
     process.exit(1);
   }
 }
 
-async function upsertOrg(name, type) {
-  const { data, error } = await db.from('organizations').select('id').eq('name', name).maybeSingle();
-  check(error, `find org ${name}`);
-  if (data) return data.id;
-  const { data: created, error: e2 } = await db.from('organizations').insert({ name, type }).select('id').single();
-  check(e2, `create org ${name}`);
-  return created.id;
+// One account per persona (docs/hackathon/00-shared-contract.md).
+// org: key into ORGS below, or null.
+const ACCOUNTS = [
+  { email: 'admin@safeher.test', name: 'Demo System Admin', role: 'sysadmin', org: null, type: null },
+  { email: 'partner@safeher.test', name: 'Demo Partner Admin', role: 'coordinator', org: null, type: null },
+  { email: 'caseadmin@safeher.test', name: 'Demo Case Admin', role: 'case_manager', org: null, type: null },
+  { email: 'health@safeher.test', name: 'Demo Nurse', role: 'provider', org: 'gandhi', type: 'health' },
+  { email: 'police@safeher.test', name: 'Demo Police Officer', role: 'provider', org: 'police', type: 'police' },
+  { email: 'lawyer@safeher.test', name: 'Demo Lawyer', role: 'provider', org: 'ewla', type: 'legal' },
+  { email: 'counsellor@safeher.test', name: 'Demo Counsellor', role: 'provider', org: 'awsad', type: 'psychosocial' },
+  { email: 'survivor@safeher.test', name: 'Demo Survivor', role: 'survivor', org: null, type: null },
+];
+
+const ORGS = {
+  gandhi: { name: 'Gandhi Memorial One-Stop Center', type: 'one_stop', needs: ['health', 'psychosocial'], service: 'gandhi-one-stop-center' },
+  ewla: { name: 'Ethiopian Women Lawyers Association (EWLA)', type: 'legal', needs: ['legal'], service: 'ewla' },
+  awsad: { name: 'AWSAD', type: 'shelter', needs: ['shelter', 'psychosocial'], service: 'awsad-safe-house' },
+  police: { name: 'Addis Ababa Police — Women & Children Unit', type: 'police', needs: ['police', 'protection'], service: 'aa-police-women-children' },
+  bureau: { name: 'DEMO Women Affairs Bureau', type: 'government', needs: ['livelihood'], service: null },
+};
+
+const DEMO_SERVICES = [
+  { org: 'gandhi', slug: 'demo-health-24h', name: 'DEMO Health Centre (24h)', category: 'health', open_24h: true, lat: 9.0152, lng: 38.7469 },
+  { org: 'awsad', slug: 'demo-counselling', name: 'DEMO Counselling Centre', category: 'psychosocial', open_24h: false, lat: 9.0055, lng: 38.7801 },
+  { org: 'bureau', slug: 'demo-womens-association', name: "DEMO Women's Association", category: 'association', open_24h: false, lat: 9.0302, lng: 38.7578 },
+];
+
+// ---------------------------------------------------------------------------
+// Part 1: logins (Supabase Auth). Password Test@123, email confirmed.
+// ---------------------------------------------------------------------------
+const users = new Map();
+for (let page = 1; ; page++) {
+  const { data, error } = await db.auth.admin.listUsers({ page, perPage: 1000 });
+  check(error, 'list users');
+  for (const u of data.users) users.set(u.email, u);
+  if (data.users.length < 1000) break;
 }
 
-/** Attach an existing service (by slug) to an organisation. Returns false if missing. */
-async function linkService(slug, org_id, extra = {}) {
-  const { data, error } = await db.from('services').update({ org_id, ...extra }).eq('slug', slug).select('id');
-  check(error, `link service ${slug}`);
-  return (data ?? []).length > 0;
+for (const a of ACCOUNTS) {
+  let user = users.get(a.email);
+  if (!user) {
+    const { data, error } = await db.auth.admin.createUser({
+      email: a.email,
+      password: PASSWORD,
+      email_confirm: true,
+      user_metadata: { full_name: a.name },
+    });
+    check(error, `create ${a.email}`);
+    user = data.user;
+  } else {
+    // Existing test login: reset to the shared test password and confirm the email.
+    const { error } = await db.auth.admin.updateUserById(user.id, {
+      password: PASSWORD,
+      email_confirm: true,
+      user_metadata: { full_name: a.name },
+    });
+    check(error, `update ${a.email}`);
+  }
+  a.id = user.id;
 }
 
-async function upsertDemoService(org_id, s) {
+const OUT = path.join(process.cwd(), 'supabase', '.seed-accounts.local.json');
+const saved = fs.existsSync(OUT) ? JSON.parse(fs.readFileSync(OUT, 'utf8')) : {};
+for (const a of ACCOUNTS) saved[a.email] = { role: a.role, password: PASSWORD };
+fs.writeFileSync(OUT, JSON.stringify(saved, null, 2));
+console.log(`Part 1 done: ${ACCOUNTS.length} test logins (password ${PASSWORD}, email confirmed).`);
+
+// ---------------------------------------------------------------------------
+// Part 2: organisations, services and roles (needs the website migrations).
+// ---------------------------------------------------------------------------
+const probe = await db.from('organizations').select('id, status').limit(1);
+const probe2 = await db.from('profiles').select('id').limit(1);
+if (probe.error || probe2.error) {
+  console.error(
+    '\nPart 2 skipped: the website tables are missing\n' +
+      `  (${(probe.error ?? probe2.error).message}).\n` +
+      'Run supabase/apply step-1 … step-4 in the Supabase SQL Editor, then run this script again.\n' +
+      'Until then every test account logs in as a survivor.',
+  );
+  process.exit(2);
+}
+
+const now = new Date().toISOString();
+const orgIds = {};
+for (const [k, o] of Object.entries(ORGS)) {
+  const fields = { type: o.type, needs: o.needs, status: 'verified', verified_at: now };
+  const { data, error } = await db.from('organizations').select('id').eq('name', o.name).maybeSingle();
+  check(error, `find org ${o.name}`);
+  if (data) {
+    check((await db.from('organizations').update(fields).eq('id', data.id)).error, `verify org ${o.name}`);
+    orgIds[k] = data.id;
+  } else {
+    const { data: created, error: e2 } = await db.from('organizations').insert({ name: o.name, ...fields }).select('id').single();
+    check(e2, `create org ${o.name}`);
+    orgIds[k] = created.id;
+  }
+  // Link the mobile team's existing service, if it is there.
+  if (o.service) {
+    const { error: e3 } = await db
+      .from('services')
+      .update({ org_id: orgIds[k], review_status: 'approved', last_verified_at: now, ...(k === 'gandhi' ? { open_24h: true } : {}) })
+      .eq('slug', o.service);
+    check(e3, `link service ${o.service}`);
+  }
+}
+
+for (const s of DEMO_SERVICES) {
   const { data, error } = await db.from('services').select('id').eq('slug', s.slug).maybeSingle();
   check(error, `find service ${s.slug}`);
-  if (data) return data.id;
-  const { data: created, error: e2 } = await db
-    .from('services')
-    .insert({
-      slug: s.slug,
-      org_id,
-      name: s.name,
-      category: s.category,
-      description: 'DEMO service for testing — not a real place.',
-      address: 'Addis Ababa (demo)',
-      phone: '+251 000 000 000',
-      hours: s.open_24h ? '24 hours' : 'Mon–Fri 8:30–17:30',
-      open_24h: s.open_24h,
-      languages: ['am', 'en'],
-      lat: s.lat,
-      lng: s.lng,
-      location: `SRID=4326;POINT(${s.lng} ${s.lat})`,
-      active: true,
-    })
-    .select('id')
-    .single();
+  if (data) continue;
+  const { error: e2 } = await db.from('services').insert({
+    slug: s.slug,
+    org_id: orgIds[s.org],
+    name: s.name,
+    category: s.category,
+    description: 'DEMO service for testing — not a real place.',
+    address: 'Addis Ababa (demo)',
+    phone: '+251 000 000 000',
+    hours: s.open_24h ? '24 hours' : 'Mon–Fri 8:30–17:30',
+    open_24h: s.open_24h,
+    languages: ['am', 'en'],
+    lat: s.lat,
+    lng: s.lng,
+    active: true,
+    review_status: 'approved',
+    last_verified_at: now,
+  });
   check(e2, `create service ${s.slug}`);
-  return created.id;
 }
 
-async function upsertStaff(email, full_name, role, org_id, service_type) {
-  let password = existing[email]?.password;
-  const { data: list, error } = await db.auth.admin.listUsers({ perPage: 1000 });
-  check(error, 'list users');
-  let user = list.users.find((u) => u.email === email);
-  if (!user) {
-    password = randomBytes(9).toString('base64url');
-    const { data, error: e2 } = await db.auth.admin.createUser({
-      email,
-      password,
-      email_confirm: true,
-      user_metadata: { full_name },
-    });
-    check(e2, `create user ${email}`);
-    user = data.user;
-  }
-  const { error: e3 } = await db
-    .from('profiles')
-    .upsert({ id: user.id, full_name, role, org_id, service_type });
-  check(e3, `set profile ${email}`);
-  existing[email] = { role, password: password ?? '(unchanged — see earlier run)' };
+for (const a of ACCOUNTS) {
+  const { error } = await db.from('profiles').upsert({
+    id: a.id,
+    full_name: a.name,
+    role: a.role,
+    org_id: a.org ? orgIds[a.org] : null,
+    service_type: a.type,
+  });
+  check(error, `profile ${a.email}`);
 }
 
-// Organisations for the mobile team's existing services
-const gandhi = await upsertOrg('Gandhi Memorial One-Stop Center', 'one_stop');
-const ewla = await upsertOrg('Ethiopian Women Lawyers Association (EWLA)', 'legal');
-const awsad = await upsertOrg('AWSAD', 'shelter');
-const police = await upsertOrg('Addis Ababa Police — Women & Children Unit', 'police');
-const bureau = await upsertOrg('DEMO Women Affairs Bureau', 'government');
-
-await linkService('gandhi-one-stop-center', gandhi, { open_24h: true });
-await linkService('ewla', ewla);
-await linkService('awsad-safe-house', awsad);
-await linkService('aa-police-women-children', police);
-
-// Extra demo services for categories the mobile data does not cover yet
-await upsertDemoService(gandhi, { slug: 'demo-health-24h', name: 'DEMO Health Centre (24h)', category: 'health', open_24h: true, lat: 9.0152, lng: 38.7469 });
-await upsertDemoService(awsad, { slug: 'demo-counselling', name: 'DEMO Counselling Centre', category: 'psychosocial', open_24h: false, lat: 9.0055, lng: 38.7801 });
-await upsertDemoService(bureau, { slug: 'demo-womens-association', name: "DEMO Women's Association", category: 'association', open_24h: false, lat: 9.0302, lng: 38.7578 });
-
-// One test account per staff role
-await upsertStaff('casemanager@safeher.test', 'Demo Case Manager', 'case_manager', gandhi, 'one_stop');
-await upsertStaff('health@safeher.test', 'Demo Nurse', 'provider', gandhi, 'health');
-await upsertStaff('lawyer@safeher.test', 'Demo Lawyer', 'provider', ewla, 'legal');
-await upsertStaff('counsellor@safeher.test', 'Demo Counsellor', 'provider', awsad, 'psychosocial');
-await upsertStaff('police@safeher.test', 'Demo Police Officer', 'provider', police, 'police');
-await upsertStaff('frontline@safeher.test', 'Demo Frontline Worker', 'frontline', null, null);
-await upsertStaff('orgadmin@safeher.test', 'Demo Org Admin', 'org_admin', gandhi, null);
-await upsertStaff('coordinator@safeher.test', 'Demo Coordinator', 'coordinator', bureau, null);
-await upsertStaff('admin@safeher.test', 'Demo Sysadmin', 'sysadmin', null, null);
-
-fs.writeFileSync(OUT, JSON.stringify(existing, null, 2));
-console.log(`Seeded. Test logins saved to ${path.relative(process.cwd(), OUT)}`);
+console.log('Part 2 done: roles, verified organisations and demo services.\n');
+console.table(ACCOUNTS.map((a) => ({ email: a.email, role: a.role, organisation: a.org ? ORGS[a.org].name : '' })));

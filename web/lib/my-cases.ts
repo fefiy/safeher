@@ -15,6 +15,8 @@ export interface CaseSummary {
   priority: Priority;
   closed: boolean;
   needs: Array<{ need: NeedOption | null; status: ReferralStatus }>;
+  /** Messages from her case worker she has not read yet. */
+  unread: number;
 }
 
 export interface PlanItem {
@@ -58,7 +60,20 @@ export async function listMyCases(userId: string): Promise<CaseSummary[]> {
     if (!missing(error)) console.error('[my-cases] list failed', error?.code);
     return [];
   }
-  return (data as Row[]).map((r) => ({
+  const rows = data as Row[];
+  // Only her own thread (referral_id null), only messages from the other side.
+  const unread = new Map<string, number>();
+  if (rows.length) {
+    const { data: msgs, error: msgError } = await db
+      .from('case_messages')
+      .select('report_id')
+      .in('report_id', rows.map((r) => String(r.id)))
+      .is('referral_id', null)
+      .is('read_at', null)
+      .neq('sender_id', userId);
+    if (!msgError) for (const m of (msgs ?? []) as Row[]) unread.set(String(m.report_id), (unread.get(String(m.report_id)) ?? 0) + 1);
+  }
+  return rows.map((r) => ({
     id: String(r.id),
     code: String(r.case_code),
     createdAt: String(r.created_at),
@@ -68,6 +83,7 @@ export async function listMyCases(userId: string): Promise<CaseSummary[]> {
       need: (x.need ?? null) as NeedOption | null,
       status: x.status as ReferralStatus,
     })),
+    unread: unread.get(String(r.id)) ?? 0,
   }));
 }
 

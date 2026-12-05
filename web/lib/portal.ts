@@ -4,7 +4,7 @@
 // return reference fields (code, priority, deadlines, need, status) — never story text.
 import { getSession, type SessionInfo } from '@/lib/auth';
 import { staffMfaRequired } from '@/lib/mfa';
-import type { ConsentField, NeedOption } from '@/lib/referral';
+import { NEED_SERVICE_TYPES, type ConsentField, type NeedOption } from '@/lib/referral';
 import { getServices } from '@/lib/services';
 import { createAdminClient, createClient } from '@/lib/supabase/server';
 import type { Language, Priority, Profile, PublicService, ReferralStatus, UserRole } from '@/lib/types';
@@ -27,9 +27,9 @@ export async function getStaff(): Promise<Staff | null> {
   return { userId: session.userId, profile: p };
 }
 
-/** Roles that see whole cases (not only their own organisation's referrals). */
+/** Roles that see whole cases (not only their own organisation's referrals): case admins. */
 export function seesWholeCases(role: UserRole) {
-  return role === 'case_manager' || role === 'frontline' || role === 'sysadmin';
+  return role === 'case_manager' || role === 'sysadmin';
 }
 
 async function orgServiceIds(orgId: string | null): Promise<string[]> {
@@ -99,6 +99,24 @@ export interface InboxItem {
   assignedToMe: boolean;
   unassigned: boolean;
   closed: boolean;
+  /** Survivor-thread messages to case admins that nobody has read yet. */
+  unread: number;
+}
+
+/** Unread survivor messages per case (case admins only; read with the service key). */
+async function unreadByReport(reportIds: string[], userId: string): Promise<Map<string, number>> {
+  const out = new Map<string, number>();
+  if (reportIds.length === 0) return out;
+  const { data, error } = await createAdminClient()
+    .from('case_messages')
+    .select('report_id')
+    .in('report_id', reportIds)
+    .is('referral_id', null)
+    .is('read_at', null)
+    .neq('sender_id', userId);
+  if (error) return out;
+  for (const r of (data ?? []) as Row[]) out.set(String(r.report_id), (out.get(String(r.report_id)) ?? 0) + 1);
+  return out;
 }
 
 export async function getInbox(staff: Staff): Promise<InboxItem[]> {
@@ -114,7 +132,6 @@ export async function getInbox(staff: Staff): Promise<InboxItem[]> {
       .order('created_at', { ascending: false })
       .limit(200);
     if (role === 'case_manager') q = q.eq('consent', 'want_help').or(`case_manager_id.is.null,case_manager_id.eq.${staff.userId}`);
-    if (role === 'frontline') q = q.eq('created_by', staff.userId);
     if (role === 'sysadmin') q = q.eq('consent', 'want_help');
     const { data } = await q;
     for (const r of (data ?? []) as Row[]) {
@@ -140,8 +157,11 @@ export async function getInbox(staff: Staff): Promise<InboxItem[]> {
         assignedToMe: r.case_manager_id === staff.userId,
         unassigned: !r.case_manager_id,
         closed: r.status === 'closed',
+        unread: 0,
       });
     }
+    const unread = await unreadByReport(items.map((i) => i.key), staff.userId);
+    for (const i of items) i.unread = unread.get(i.key) ?? 0;
   } else if (role === 'provider' || role === 'org_admin') {
     const ids = await orgServiceIds(staff.profile.org_id);
     if (ids.length === 0) return [];
@@ -170,6 +190,7 @@ export async function getInbox(staff: Staff): Promise<InboxItem[]> {
         assignedToMe: false,
         unassigned: false,
         closed: r.status === 'closed',
+        unread: 0,
       });
     }
   }
@@ -219,7 +240,17 @@ export interface StaffCase {
     addedBy: string;
     service: PublicService | null;
     mine: boolean;
+    urgent: boolean;
+    /** Organisation of the staff member who asked for this (onward referrals). */
+    requestedBy: string | null;
+    /** Organisation that runs the chosen service. */
+    orgName: string | null;
+    acknowledged: boolean;
+    /** The organisation's reason for an onward referral (whole-case staff only). */
+    note: string | null;
   }>;
+  /** Case admins: live consent per need (fields she agreed to share). */
+  consents: Partial<Record<NeedOption, ConsentField[]>>;
   notes: Array<{ id: string; body: string; at: string; author: string | null }>;
   events: Array<{ id: number; type: string; actor: string; at: string; data: Row }>;
   voiceNotes: Array<{ id: string; language: Language; transcript: string; transcriptEn: string | null; engine: string; createdAt: string; url: string | null }>;
@@ -249,7 +280,28 @@ export async function getStaffCase(staff: Staff, code: string): Promise<StaffCas
   const byId = new Map(services.map((s) => [s.id, s]));
   const full = v.full_access === true;
   const mine = new Set(mineIds);
-  const plan = ((refsRes.data ?? []) as Row[])
+  const refRows = (refsRes.data ?? []) as Row[];
+
+  // Organisation names: of each chosen service, and of whoever asked for an onward referral.
+  const orgIds = new Set<string>();
+  for (const s of services) if (s.orgId) orgIds.add(s.orgId);
+  const creatorIds = [...new Set(refRows.filter((r) => r.added_by === 'provider').map((r) => String(r.created_by ?? '')).filter(Boolean))];
+  const [orgsRes, creatorsRes, consentRes] = await Promise.all([
+    db.from('organizations').select('id, name'),
+    creatorIds.length ? db.from('profiles').select('id, organizations(name)').in('id', creatorIds) : Promise.resolve({ data: [] as Row[] }),
+    full ? db.from('consents').select('need, fields').eq('report_id', reportId).is('revoked_at', null) : Promise.resolve({ data: [] as Row[] }),
+  ]);
+  const orgName = new Map(((orgsRes.data ?? []) as Row[]).map((o) => [String(o.id), String(o.name)]));
+  const creatorOrg = new Map(
+    ((creatorsRes.data ?? []) as Row[]).map((p) => [String(p.id), ((p.organizations as Row | null)?.name as string | undefined) ?? null]),
+  );
+  const acknowledged = new Set(
+    ((eventsRes.data ?? []) as Row[]).filter((e) => e.type === 'onward_acknowledged').map((e) => String((e.data as Row | null)?.referral ?? '')),
+  );
+  const consents: StaffCase['consents'] = {};
+  for (const c of (consentRes.data ?? []) as Row[]) consents[c.need as NeedOption] = (c.fields as ConsentField[]) ?? [];
+
+  const plan = refRows
     // Organisation staff see only their own referrals; whole-case roles see the plan.
     .filter((r) => full || mine.has(String(r.id)))
     .map((r) => ({
@@ -262,6 +314,14 @@ export async function getStaffCase(staff: Staff, code: string): Promise<StaffCas
       addedBy: String(r.added_by ?? 'survivor'),
       service: r.service_id ? byId.get(String(r.service_id)) ?? null : null,
       mine: mine.has(String(r.id)),
+      urgent: r.urgent === true,
+      requestedBy: r.added_by === 'provider' ? (creatorOrg.get(String(r.created_by ?? '')) ?? null) : null,
+      orgName: (() => {
+        const svc = r.service_id ? byId.get(String(r.service_id)) : undefined;
+        return svc?.orgId ? (orgName.get(svc.orgId) ?? null) : null;
+      })(),
+      acknowledged: acknowledged.has(String(r.id)),
+      note: full && r.added_by === 'provider' ? ((r.note as string | null | undefined) ?? null) : null,
     }));
 
   let voiceNotes: StaffCase['voiceNotes'] = [];
@@ -303,6 +363,7 @@ export async function getStaffCase(staff: Staff, code: string): Promise<StaffCas
     injured: (v.injured as string | null | undefined) ?? null,
     description: (v.description as string | null | undefined) ?? null,
     fullName: (v.full_name as string | null | undefined) ?? null,
+    consents,
     linked: !!report.survivor_id,
     assignedToMe: report.case_manager_id === staff.userId,
     unassigned: !report.case_manager_id,
@@ -322,4 +383,45 @@ export async function getStaffCase(staff: Staff, code: string): Promise<StaffCas
     })),
     voiceNotes,
   };
+}
+
+// ---------------------------------------------------------------------------
+// Where a case admin may send each need
+// ---------------------------------------------------------------------------
+export interface ReferralOption {
+  id: string;
+  name: string;
+  orgName: string | null;
+  open24h: boolean;
+}
+
+/**
+ * Services a case admin may pick for each need: approved and active (getServices already
+ * hides unapproved services and unverified organisations), of an organisation whose needs
+ * include this need. Old mobile rows with no organisation count by their category.
+ * 24-hour services come first when the case is critical.
+ */
+export async function referralOptions(critical: boolean): Promise<Record<NeedOption, ReferralOption[]>> {
+  const [services, orgs] = await Promise.all([
+    getServices(),
+    createAdminClient().from('organizations').select('id, name, needs, status'),
+  ]);
+  const byOrg = new Map(((orgs.data ?? []) as Row[]).map((o) => [String(o.id), o]));
+  const out = {} as Record<NeedOption, ReferralOption[]>;
+  for (const need of Object.keys(NEED_SERVICE_TYPES) as NeedOption[]) {
+    out[need] = services
+      .filter((s) => {
+        const org = s.orgId ? byOrg.get(s.orgId) : undefined;
+        if (org) return org.status === 'verified' && Array.isArray(org.needs) && (org.needs as string[]).includes(need);
+        return NEED_SERVICE_TYPES[need].includes(s.category);
+      })
+      .sort((a, b) => (critical && a.open24h !== b.open24h ? (a.open24h ? -1 : 1) : a.name.localeCompare(b.name)))
+      .map((s) => ({
+        id: s.id,
+        name: s.name,
+        orgName: s.orgId ? (((byOrg.get(s.orgId)?.name as string | undefined) ?? null)) : null,
+        open24h: s.open24h,
+      }));
+  }
+  return out;
 }

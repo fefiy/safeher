@@ -57,9 +57,6 @@ export default async function JourneyPage() {
             <p className="text-sm text-ink-muted">{j.basicPhoneBody}</p>
           </div>
         </div>
-        <Link href="/ussd" className="inline-flex min-h-11 items-center rounded-2xl bg-brand px-4 font-semibold text-brand-fg">
-          {j.basicPhoneLink}
-        </Link>
       </section>
     </div>
   );

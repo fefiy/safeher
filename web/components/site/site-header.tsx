@@ -22,7 +22,7 @@ export async function SiteHeader() {
           <span className="hidden text-lg font-semibold tracking-tight text-ink sm:inline">SafeHer</span>
         </Link>
 
-        <MainNav t={t} loggedIn={!!session} isStaff={isStaff} />
+        <MainNav t={t} loggedIn={!!session} isStaff={isStaff} role={session?.profile?.role ?? null} />
 
         {session && <NotificationBell userId={session.userId} isStaff={isStaff} t={t.notifications} />}
         <span className="hidden sm:inline-flex">

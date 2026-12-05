@@ -2,6 +2,9 @@ import type { Language } from '@/lib/types';
 import amDraft from './locales/am.json';
 import omDraft from './locales/om.json';
 import tiDraft from './locales/ti.json';
+import { admin } from './sections/admin';
+import { caseAdmin } from './sections/caseAdmin';
+import { org } from './sections/org';
 
 // English is the source text. The other languages are drafts that must be checked by a
 // native speaker (safety text first). Any string not yet translated falls back to English.
@@ -21,6 +24,12 @@ const en = {
     signup: 'Sign up',
     myCases: 'My cases',
     portal: 'Portal',
+    cases: 'Cases',
+    organisation: 'Organisation',
+    organisations: 'Organisations',
+    servicesToReview: 'Services to review',
+    admin: 'Admin',
+    stats: 'Stats',
     account: 'Account',
     logout: 'Log out',
     menu: 'Menu',
@@ -67,6 +76,10 @@ const en = {
     referral_escalated: 'Escalated referral — please act now',
     legal_question_asked: 'New question for a lawyer',
     legal_question_answered: 'A lawyer answered the question',
+    message_received: 'New message on a case',
+    onward_requested: 'An organisation asked for an onward referral',
+    org_verified: 'Your organisation was verified',
+    service_reviewed: 'Your proposed service was reviewed',
     survivorAnswer: 'You have a reply',
   },
   home: {
@@ -185,8 +198,14 @@ const en = {
     fullNameHint: 'Only services you choose will see your name.',
     email: 'Email',
     emailHint: 'You can use any email, including a new one only you know.',
+    username: 'Username',
+    usernameHint:
+      'No email or phone needed. Pick a name that does not show who you are: 3 to 30 letters, numbers, dots, dashes or underscores.',
+    usernameOrEmail: 'Username',
+    usernameOrEmailHint: 'Staff: use your work email.',
     password: 'Password',
     passwordHint: 'At least 8 characters.',
+    passwordNoReset: 'Remember it or keep it somewhere safe: without an email we cannot send you a reset link.',
     newPassword: 'New password',
     language: 'Preferred language',
     adult: 'I am 18 years or older',
@@ -211,7 +230,11 @@ const en = {
     checkEmailBody: 'We sent a link to confirm your email. Open it to finish creating your account.',
     loading: 'Please wait…',
     errorGeneric: 'Something went wrong. Please try again.',
-    errorInvalid: 'Email or password is not correct.',
+    errorInvalid: 'Username or password is not correct.',
+    errorUsername: 'Usernames are 3 to 30 characters: letters, numbers, dots, dashes or underscores.',
+    errorUsernameTaken: 'This username is already taken. Please choose another one.',
+    forgotUsernameNote:
+      'Signed up with a username? Those accounts have no email, so we cannot reset the password. You can create a new account and link your cases again with your case code.',
     errorNotConfirmed: 'Please confirm your email first, using the link we sent you.',
     errorShortPassword: 'Your password must be at least 8 characters.',
     errorName: 'Please enter your name.',
@@ -514,7 +537,13 @@ const en = {
         referral_forwarded: '{need} was moved to another service',
         need_suggested: 'A service suggested {need}',
         case_manager_assigned: 'A case manager is following your case',
+        case_taken: 'A case worker is following your case',
+        consent_requested: 'Your case worker asked what you want to share',
+        onward_acknowledged: 'Your case worker saw an urgent referral',
+        referral_sent: 'Your referral for {need} was sent',
         referral_escalated: '{need} was sent to another open service',
+        onward_requested: 'A service suggested {need}',
+        urgent_onward: 'An urgent referral for {need} was sent',
         other: 'Update from a service',
       },
     },
@@ -605,7 +634,14 @@ const en = {
         referral_forwarded: '{need} forwarded to another service',
         need_suggested: 'Suggested {need}',
         case_manager_assigned: 'Case manager assigned',
+        case_taken: 'Case taken',
+        consent_requested: 'Consent asked for {need}',
+        referral_sent: 'Referral sent for {need}',
+        onward_declined: 'Onward request declined ({need})',
+        onward_acknowledged: 'Urgent onward referral acknowledged ({need})',
         referral_escalated: '{need} escalated to the next open service',
+        onward_requested: 'An organisation asked for an onward referral ({need})',
+        urgent_onward: 'Urgent onward referral sent by an organisation ({need})',
       },
     },
     intake: {
@@ -829,6 +865,10 @@ const en = {
     basicPhoneBody: 'The basic-phone menu works on any phone, with no app and no internet.',
     basicPhoneLink: 'Try the basic-phone menu',
   },
+  // Team sections live in their own files so each team edits only its own file.
+  admin,
+  caseAdmin,
+  org,
   comingSoon: {
     title: 'Coming soon',
     body: 'This page is being built.',

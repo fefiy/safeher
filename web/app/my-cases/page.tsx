@@ -55,6 +55,11 @@ export default async function MyCasesPage() {
                       <span className={cn('rounded-full px-2.5 py-0.5 text-xs font-medium', c.closed ? 'bg-surface-muted text-ink-muted' : 'bg-lavender-soft text-ink')}>
                         {c.closed ? m.closed : m.open}
                       </span>
+                      {c.unread > 0 && (
+                        <span className="rounded-full bg-brand px-2.5 py-0.5 text-xs font-semibold text-brand-fg">
+                          {t.caseAdmin.survivor.unread.replace('{n}', String(c.unread))}
+                        </span>
+                      )}
                     </div>
                     <p className="mt-1 text-sm text-ink-muted">
                       {m.opened.replace('{date}', date(c.createdAt))} · {m.needsCount.replace('{n}', String(active.length))}

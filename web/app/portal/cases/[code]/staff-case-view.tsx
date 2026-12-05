@@ -4,13 +4,15 @@ import { AlertTriangle, ArrowLeft, Baby, Mic, Phone, ShieldAlert } from 'lucide-
 import { PRIORITY_BADGE, statusBadge } from '@/components/cases/badges';
 import { Countdown } from '@/components/cases/countdown';
 import { RealtimeRefresh } from '@/components/cases/realtime-refresh';
+import { Thread } from '@/components/cases/thread';
 import type { Dictionary } from '@/lib/i18n/dictionaries';
 import { LANGUAGES } from '@/lib/i18n/dictionaries';
-import type { StaffCase } from '@/lib/portal';
+import type { ReferralOption, StaffCase } from '@/lib/portal';
 import { NEED_OPTIONS, NEED_SERVICE_TYPES, type NeedOption } from '@/lib/referral';
 import { telUrl } from '@/lib/service-links';
 import type { Language, PublicService, UserRole } from '@/lib/types';
 import { cn } from '@/lib/utils';
+import { CaseAdminPlan } from './case-admin-plan';
 import { ForwardReferral, NoteForm, ReferralButtons, SuggestNeed, TakeCase } from './staff-controls';
 
 const FINISHED = ['closed', 'declined', 'completed'];
@@ -26,6 +28,7 @@ export function StaffCaseView({
   role,
   services,
   hasOrg,
+  options,
 }: {
   c: StaffCase;
   t: Dictionary;
@@ -33,6 +36,8 @@ export function StaffCaseView({
   role: UserRole;
   services: PublicService[];
   hasOrg: boolean;
+  /** Case admins only: where each need may be sent. */
+  options: Record<NeedOption, ReferralOption[]> | null;
 }) {
   const p = t.portal.case;
   const needLabel = (n: string | null) => (n ? (t.referral.needs.options as Record<string, { label: string }>)[n]?.label ?? n : '—');
@@ -109,7 +114,7 @@ export function StaffCaseView({
         </div>
       )}
 
-      <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_1.1fr]">
+      <div className={cn('mt-8 grid gap-8', options ? 'lg:grid-cols-2 xl:grid-cols-[1fr_1.15fr_1fr]' : 'lg:grid-cols-[1fr_1.1fr]')}>
         {/* What she shared */}
         <section>
           <h2 className="text-lg font-semibold text-ink">{p.details}</h2>
@@ -154,7 +159,23 @@ export function StaffCaseView({
           )}
         </section>
 
-        {/* Plan */}
+        {options ? (
+          <>
+            <CaseAdminPlan c={c} t={t} options={options} when={when} />
+            {/* Survivor thread */}
+            <section className="lg:col-span-2 xl:col-span-1">
+              <h2 className="text-lg font-semibold text-ink">{t.caseAdmin.survivorThread.title}</h2>
+              {c.linked ? (
+                <>
+                  <p className="mb-3 text-xs text-ink-muted">{t.caseAdmin.survivorThread.hint}</p>
+                  <Thread reportId={c.id} referralId={null} />
+                </>
+              ) : (
+                <p className="mt-2 rounded-2xl bg-surface-muted p-4 text-sm text-ink-muted">{t.caseAdmin.survivorThread.notLinked}</p>
+              )}
+            </section>
+          </>
+        ) : (
         <section>
           <h2 className="text-lg font-semibold text-ink">{p.planTitle}</h2>
           {!c.fullAccess && <p className="text-sm text-ink-muted">{p.planLimited}</p>}
@@ -187,6 +208,15 @@ export function StaffCaseView({
                       {r.service.phone}
                     </a>
                   )}
+                  {/* Organisation staff: their thread with the case admin about this referral. */}
+                  {r.mine && (
+                    <details className="mt-3">
+                      <summary className="cursor-pointer text-sm font-medium text-brand">{t.caseAdmin.orgThread.withCaseWorker}</summary>
+                      <div className="mt-2">
+                        <Thread reportId={c.id} referralId={r.id} />
+                      </div>
+                    </details>
+                  )}
                 </li>
               );
             })}
@@ -200,6 +230,7 @@ export function StaffCaseView({
             </div>
           )}
         </section>
+        )}
       </div>
 
       <div className="mt-10 grid gap-8 lg:grid-cols-2">

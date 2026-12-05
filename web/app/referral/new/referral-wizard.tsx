@@ -35,6 +35,8 @@ interface Props {
   locale: Language;
   service: { id: string; name: string; need: NeedOption | null } | null;
   defaultSafeContact: ReferralDraft['safeContact'];
+  /** False for username accounts, which have no email. */
+  canEmail: boolean;
 }
 
 function fill(template: string, values: Record<string, string | number>) {
@@ -47,7 +49,7 @@ function withConsent(draft: ReferralDraft, needs: NeedOption[]): ReferralDraft {
   return { ...draft, needs, consent };
 }
 
-export function ReferralWizard({ t, tv, locale, service, defaultSafeContact }: Props) {
+export function ReferralWizard({ t, tv, locale, service, defaultSafeContact, canEmail }: Props) {
   const router = useRouter();
   const [draft, setDraft] = useState<ReferralDraft>(() => {
     const d = { ...emptyDraft(service?.id ?? null), safeContact: defaultSafeContact };
@@ -488,7 +490,7 @@ export function ReferralWizard({ t, tv, locale, service, defaultSafeContact }: P
                 ['in_app_only', t.contact.inAppOnly, t.contact.inAppOnlyHint],
                 ['email_ok', t.contact.emailOk, t.contact.emailOkHint],
               ] as const
-            ).map(([v, label, hint]) => (
+            ).filter(([v]) => canEmail || v !== 'email_ok').map(([v, label, hint]) => (
               <button key={v} type="button" role="radio" aria-checked={draft.safeContact === v} onClick={() => update({ safeContact: v })} className={optionClass(draft.safeContact === v)}>
                 <span>
                   <span className="block font-semibold text-ink">{label}</span>

@@ -13,7 +13,18 @@ interface Initial {
   safe_contact: string;
 }
 
-export function AccountForm({ userId, initial, t }: { userId: string; initial: Initial; t: Dictionary }) {
+export function AccountForm({
+  userId,
+  initial,
+  canEmail,
+  t,
+}: {
+  userId: string;
+  initial: Initial;
+  /** False for username accounts: there is no email to contact. */
+  canEmail: boolean;
+  t: Dictionary;
+}) {
   const router = useRouter();
   const [status, setStatus] = useState<'idle' | 'saving' | 'saved' | 'error'>('idle');
 
@@ -39,7 +50,13 @@ export function AccountForm({ userId, initial, t }: { userId: string; initial: I
       {status === 'error' && <FormError>{t.auth.errorGeneric}</FormError>}
       <div>
         <Label htmlFor="full_name">{t.auth.fullName}</Label>
-        <Input id="full_name" name="full_name" defaultValue={initial.full_name} required className="mt-1.5" />
+        <Input
+          id="full_name"
+          name="full_name"
+          defaultValue={initial.full_name}
+          required
+          className="mt-1.5"
+        />
       </div>
       <div>
         <Label htmlFor="language">{t.auth.language}</Label>
@@ -51,24 +68,31 @@ export function AccountForm({ userId, initial, t }: { userId: string; initial: I
           ))}
         </Select>
       </div>
-      <fieldset>
-        <legend className="text-sm font-medium text-ink">{t.account.safeContact}</legend>
-        <div className="mt-2 space-y-2">
-          {(['in_app_only', 'email_ok'] as const).map((v) => (
-            <label key={v} className="flex items-center gap-3 rounded-2xl border border-line px-4 py-3 text-sm text-ink">
-              <input
-                type="radio"
-                name="safe_contact"
-                value={v}
-                defaultChecked={initial.safe_contact === v}
-                className="h-4 w-4 accent-brand"
-              />
-              {v === 'in_app_only' ? t.account.inAppOnly : t.account.emailOk}
-            </label>
-          ))}
-        </div>
-        <Hint>{t.account.safeContactHint}</Hint>
-      </fieldset>
+      {canEmail ? (
+        <fieldset>
+          <legend className="text-sm font-medium text-ink">{t.account.safeContact}</legend>
+          <div className="mt-2 space-y-2">
+            {(['in_app_only', 'email_ok'] as const).map((v) => (
+              <label
+                key={v}
+                className="flex items-center gap-3 rounded-2xl border border-line px-4 py-3 text-sm text-ink"
+              >
+                <input
+                  type="radio"
+                  name="safe_contact"
+                  value={v}
+                  defaultChecked={initial.safe_contact === v}
+                  className="h-4 w-4 accent-brand"
+                />
+                {v === 'in_app_only' ? t.account.inAppOnly : t.account.emailOk}
+              </label>
+            ))}
+          </div>
+          <Hint>{t.account.safeContactHint}</Hint>
+        </fieldset>
+      ) : (
+        <input type="hidden" name="safe_contact" value="in_app_only" />
+      )}
       <Button type="submit" disabled={status === 'saving'}>
         {status === 'saving' ? t.auth.loading : t.account.save}
       </Button>

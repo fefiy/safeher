@@ -66,7 +66,44 @@ export type NotificationType =
   | 'access_decided'
   | 'legal_question_asked'
   | 'legal_question_answered'
-  | 'referral_escalated';
+  | 'referral_escalated'
+  | 'message_received'
+  | 'onward_requested'
+  | 'org_verified'
+  | 'service_reviewed';
+
+export type OrgStatus = 'pending' | 'verified' | 'suspended';
+export type ReviewStatus = 'proposed' | 'approved' | 'rejected';
+
+export const NEEDS: Need[] = ['health', 'psychosocial', 'legal', 'police', 'protection', 'shelter', 'livelihood'];
+
+/** An organisation as the admin pages show it. */
+export interface Organisation {
+  id: string;
+  name: string;
+  type: string | null;
+  region: string;
+  status: OrgStatus;
+  needs: Need[];
+  phone: string | null;
+  email: string | null;
+  verifiedBy: string | null;
+  verifiedAt: string | null;
+  createdAt: string;
+}
+
+/** A message in a case thread. referralId null = the survivor <-> case admin thread. */
+export interface CaseMessage {
+  id: string;
+  reportId: string;
+  referralId: string | null;
+  senderId: string;
+  senderLabel: string;
+  body: string;
+  createdAt: string;
+  readAt: string | null;
+  mine: boolean;
+}
 
 export interface Profile {
   id: string;
@@ -135,4 +172,6 @@ export interface PublicService {
   lat: number | null;
   lng: number | null;
   lastVerifiedAt: string | null;
+  orgId: string | null;
+  reviewStatus: ReviewStatus;
 }

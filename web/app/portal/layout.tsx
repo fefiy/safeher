@@ -6,16 +6,17 @@ import { isLawyer } from '@/lib/legal-questions';
 import type { UserRole } from '@/lib/types';
 import { DemoSwitcher } from './portal-client';
 
-const NAV: Array<{ href: string; key: 'inbox' | 'intake' | 'org' | 'stats' | 'questions'; roles: UserRole[] | null; lawyer?: true }> = [
+const NAV: Array<{ href: string; key: 'inbox' | 'intake' | 'org' | 'questions'; roles: UserRole[] | null; lawyer?: true }> = [
   { href: '/portal', key: 'inbox', roles: null },
-  { href: '/portal/intake', key: 'intake', roles: ['frontline', 'case_manager', 'sysadmin'] },
-  { href: '/portal/org', key: 'org', roles: ['org_admin', 'sysadmin'] },
-  { href: '/portal/stats', key: 'stats', roles: ['coordinator', 'sysadmin'] },
+  { href: '/portal/intake', key: 'intake', roles: ['case_manager'] },
+  { href: '/portal/org', key: 'org', roles: ['org_admin'] },
   { href: '/portal/questions', key: 'questions', roles: null, lawyer: true },
 ];
 
 export default async function PortalLayout({ children }: { children: React.ReactNode }) {
-  const session = await requireStaff();
+  // Case admins. Organisation staff come here only for Legal questions (lawyers); their other
+  // /portal pages redirect to /org. Partner admins work in /admin.
+  const session = await requireStaff(['case_manager', 'provider', 'org_admin', 'frontline'], '/portal');
   const { t } = await getT();
   const p = t.portal;
   const role = session.profile!.role;

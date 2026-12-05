@@ -6,17 +6,16 @@ import { toast } from 'sonner';
 import { createClient } from '@/lib/supabase/client';
 import type { Dictionary } from '@/lib/i18n/dictionaries';
 import type { NeedOption } from '@/lib/referral';
-import { demoSwitch, openByCode } from './actions';
+import { demoSwitch, openByCode, takeCase } from './actions';
 
+// The seeded test accounts (scripts/seed-demo.mjs).
 const DEMO_ACCOUNTS = [
-  'casemanager@safeher.test',
+  'caseadmin@safeher.test',
   'health@safeher.test',
+  'police@safeher.test',
   'lawyer@safeher.test',
   'counsellor@safeher.test',
-  'police@safeher.test',
-  'frontline@safeher.test',
-  'orgadmin@safeher.test',
-  'coordinator@safeher.test',
+  'partner@safeher.test',
   'admin@safeher.test',
 ];
 
@@ -121,5 +120,30 @@ export function OpenByCode({ t, needs }: { t: Dictionary['portal']['open']; need
       </div>
       {message && <p className="mt-3 text-sm text-ink-muted" role="status">{message}</p>}
     </form>
+  );
+}
+
+/** Take a case from the New tab. Fails cleanly when another case admin was faster. */
+export function TakeCaseButton({ code, label, errors }: { code: string; label: string; errors: Dictionary['caseAdmin']['errors'] }) {
+  const router = useRouter();
+  const [pending, start] = useTransition();
+  return (
+    <button
+      type="button"
+      disabled={pending}
+      onClick={() =>
+        start(async () => {
+          const res = await takeCase(code);
+          if (res.ok) router.push(`/portal/cases/${encodeURIComponent(code)}`);
+          else {
+            toast.error(errors[res.error as keyof typeof errors] ?? errors.failed);
+            router.refresh();
+          }
+        })
+      }
+      className="h-10 rounded-2xl bg-brand px-4 text-sm font-semibold text-brand-fg disabled:opacity-50"
+    >
+      {label}
+    </button>
   );
 }

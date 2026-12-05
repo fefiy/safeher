@@ -87,6 +87,9 @@ export const POST = handler(async (req: Request) => {
 
   if (body.action === 'send') {
     limit([{ key: `2fa-send:${user.id}`, limit: 5, windowMs: 10 * MINUTE }]);
+    // Seeded test accounts use the reserved .test domain: no mailbox exists, so sending
+    // would only bounce. They pass with the development code (never in production).
+    if (/\.test$/i.test(user.email)) return json({ ok: true, dev });
     const { error } = await anonClient().auth.signInWithOtp({
       email: user.email,
       options: { shouldCreateUser: false },

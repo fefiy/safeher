@@ -12,7 +12,7 @@ SafeHer (Silent Shield) is an Android app, a public website and a role-based pro
 
 | Role | Who | Access |
 |---|---|---|
-| `survivor` | Woman (Addis Ababa for the prototype; `en`, `am`, `om`, `ti`) | **Account with name, email and password** (Supabase Auth) to create and track her cases. She may use any email, including a new one only she knows. The mobile app keeps phone OTP for SOS |
+| `survivor` | Woman (Addis Ababa for the prototype; `en`, `am`, `om`, `ti`) | **Account with name, username and password** (Supabase Auth) to create and track her cases. No email or phone is asked for: an inbox may be read by the abuser, and auth emails would reveal the account. The username maps to `<username>@users.safeher.invalid` (undeliverable), created server-side by `POST /api/auth/register` with the email pre-confirmed, so no email is ever sent; no password reset by email. The mobile app keeps phone OTP for SOS |
 | `trusted_contact` | Family member or friend she chose | Tracking link `/t/[token]` only |
 | `frontline` | Health extension worker, police desk, teacher | Staff login. Creates a case or referral on her behalf, with her consent |
 | `case_manager` | Social worker at a One-Stop Centre | Staff login. Owns the case plan |
@@ -181,7 +181,7 @@ SafeHer (Silent Shield) is an Android app, a public website and a role-based pro
 ## 4. Tech stack and architecture
 
 - **Mobile app:** React Native CLI (bare, TypeScript, Android only, no Expo) + NativeWind (Tailwind CSS) + Kotlin native modules (`SosService`, `SmsManager`, silent call, `FusedLocationProviderClient`, `AudioRecord`, `sherpa-onnx`).
-- **Website:** Supabase Auth email + password for survivors and staff. **No AfroMessage on the website**; status updates are shown inside the site, and emails are only Supabase's neutral auth emails.
+- **Website:** Supabase Auth username + password for survivors, email + password for staff. **No AfroMessage on the website**; status updates are shown inside the site, and emails are only Supabase's neutral auth emails.
 - **Website + portal + API:** Next.js (App Router, TypeScript, Tailwind CSS, shadcn/ui).
 - **Main DB & storage:** Supabase (PostgreSQL + PostGIS, private `evidence` Storage bucket, Realtime, Auth, RLS).
 - **Legal RAG service:** Python + FastAPI + Neon PostgreSQL (`pgvector`) + `BAAI/bge-m3` + Groq LLM.
@@ -203,7 +203,7 @@ Provider portal (Next.js, role-based) ◄── Supabase Realtime
 /about               what SafeHer is, how it works, principles, privacy
 /services            service directory and map                            (public)
 /assist              Assist bot (also a floating button on every page)    (public)
-/signup, /login      survivor account (name, email, password)
+/signup, /login      survivor account (name, username, password)
 /referral/new        Create referral: guided intake                       (survivor, logged in)
 /my-cases            her cases, plan, consent, access log                 (survivor, logged in)
 /t/[token]           live tracking                                        (trusted_contact)

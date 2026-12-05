@@ -19,6 +19,7 @@ import {
   NeedActions,
 } from './case-controls';
 import { RealtimeRefresh } from '@/components/cases/realtime-refresh';
+import { Thread } from '@/components/cases/thread';
 
 const FINISHED = ['closed', 'declined', 'completed'];
 
@@ -37,7 +38,8 @@ export function CaseView({ c, t, locale }: { c: CaseDetail; t: Dictionary; local
 
   const activeNeeds = new Set(c.plan.filter((p) => !FINISHED.includes(p.status)).map((p) => p.need));
   const addOptions = NEED_OPTIONS.filter((n) => !activeNeeds.has(n)).map((n) => ({ need: n, label: needLabel(n) }));
-  const consentNeeds = Array.from(new Set(c.plan.filter((p) => p.need && p.status !== 'suggested' && !FINISHED.includes(p.status)).map((p) => p.need as NeedOption)));
+  // Every open need, suggested ones too: her consent is what lets the case worker send it.
+  const consentNeeds = Array.from(new Set(c.plan.filter((p) => p.need && !FINISHED.includes(p.status)).map((p) => p.need as NeedOption)));
   const pending = c.accessRequests.filter((r) => r.status === 'pending');
   const decided = c.accessRequests.filter((r) => r.status !== 'pending');
   const deadline = c.closed ? null : stillOpen(c.healthDeadline);
@@ -143,6 +145,13 @@ export function CaseView({ c, t, locale }: { c: CaseDetail; t: Dictionary; local
           </ul>
         </section>
       )}
+
+      {/* Messages with her case worker (never the organisation threads) */}
+      <section id="messages" className="mt-10">
+        <h2 className="text-xl font-semibold text-ink">{t.caseAdmin.survivor.messagesTitle}</h2>
+        <p className="mb-3 mt-1 text-sm text-ink-muted">{t.caseAdmin.survivor.messagesLead}</p>
+        <Thread reportId={c.id} referralId={null} />
+      </section>
 
       {/* Consent */}
       {consentNeeds.length > 0 && (

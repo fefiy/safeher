@@ -26,9 +26,19 @@ export function ForgotForm({ t }: { t: Dictionary['auth'] }) {
 
   return (
     <form onSubmit={onSubmit} className="space-y-5">
+      <p className="rounded-2xl bg-surface-muted p-4 text-sm text-ink-muted">
+        {t.forgotUsernameNote}
+      </p>
       <div>
         <Label htmlFor="email">{t.email}</Label>
-        <Input id="email" name="email" type="email" autoComplete="email" required className="mt-1.5" />
+        <Input
+          id="email"
+          name="email"
+          type="email"
+          autoComplete="email"
+          required
+          className="mt-1.5"
+        />
       </div>
       <Button type="submit" size="lg" className="w-full" disabled={loading}>
         {loading ? t.loading : t.forgotButton}

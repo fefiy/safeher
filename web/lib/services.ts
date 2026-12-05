@@ -1,6 +1,6 @@
 import { cache } from 'react';
 import { createAdminClient } from '@/lib/supabase/server';
-import type { Language, PublicService, ServiceType } from '@/lib/types';
+import type { Language, PublicService, ReviewStatus, ServiceType } from '@/lib/types';
 
 type Row = Record<string, unknown>;
 
@@ -27,22 +27,36 @@ function toService(row: Row): PublicService {
     lat: num('lat'),
     lng: num('lng'),
     lastVerifiedAt: str('last_verified_at'),
+    orgId: str('org_id'),
+    // Before the redesign migration there is no review_status: every row counts as approved.
+    reviewStatus: (str('review_status') as ReviewStatus | null) ?? 'approved',
   };
 }
 
+/** Ids of organisations that are not verified (pending or suspended). */
+async function unverifiedOrgIds(db: ReturnType<typeof createAdminClient>): Promise<Set<string>> {
+  const { data, error } = await db.from('organizations').select('id, status').neq('status', 'verified');
+  // Before the website or redesign migrations there is no table or status column: hide nothing.
+  if (error || !data) return new Set();
+  return new Set(data.map((o) => String(o.id)));
+}
+
 /**
- * The public service directory. Read on the server only: active services and public
- * columns. Uses select('*') so it works before and after the website migrations.
+ * The public service directory. Read on the server only: active, approved services of a
+ * verified organisation (or of none, for the mobile app's older rows). Uses select('*') so
+ * it works before and after the website migrations.
  */
 export const getServices = cache(async (): Promise<PublicService[]> => {
   try {
-    const { data, error } = await createAdminClient()
-      .from('services')
-      .select('*')
-      .eq('active', true)
-      .order('name');
+    const db = createAdminClient();
+    const [{ data, error }, hidden] = await Promise.all([
+      db.from('services').select('*').eq('active', true).order('name'),
+      unverifiedOrgIds(db),
+    ]);
     if (error || !data) return [];
-    return data.map(toService);
+    return data
+      .map(toService)
+      .filter((s) => s.reviewStatus === 'approved' && !(s.orgId && hidden.has(s.orgId)));
   } catch {
     return [];
   }

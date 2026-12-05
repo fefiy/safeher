@@ -3,7 +3,7 @@ import { getT } from '@/lib/i18n/server';
 import { createAdminClient } from '@/lib/supabase/server';
 import { MarkVerified } from './mark-verified';
 
-export const metadata = { title: 'Coordination' };
+export const metadata = { title: 'Stats' };
 export const dynamic = 'force-dynamic';
 
 type Row = Record<string, unknown>;
@@ -65,7 +65,7 @@ async function loadStats() {
 }
 
 export default async function StatsPage() {
-  await requireStaff(['coordinator'], '/portal/stats');
+  await requireStaff(['sysadmin'], '/admin/stats');
   const [{ t, locale }, s] = await Promise.all([getT(), loadStats()]);
   const st = t.portal.stats;
   const date = (iso: string) => new Date(iso).toLocaleDateString(locale === 'en' ? 'en-GB' : locale);
