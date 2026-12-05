@@ -1,3 +1,7 @@
 <resources>
-    <string name="app_name">SafeHer</string>
+    <!-- Camouflage (Safe by Design): the home screen, recent apps and app settings show a
+         neutral "Notes" app. Inside, the app still says SafeHer. -->
+    <string name="app_name">Notes</string>
+    <!-- Deliberately plain: shown only in the hidden, minimum-priority service notification. -->
+    <string name="sos_service_title">Running in background</string>
 </resources>

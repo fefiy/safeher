@@ -1,0 +1,224 @@
+{
+  "auth": {
+    "email": "ኢሜል",
+    "emailHint": "ንሽ ዝኾነ ኢሜል ክትጠቐም ትኽእል ኢኺ፣ ሓድሽ ኢሜል ዝተሓለፈ ብቻ ኢኺ።",
+    "password": "ፓስዎርድ",
+    "passwordHint": "ቢዝሓተ 8 ባይተር ክልተ ኢዩ።",
+    "newPassword": "ሓድሽ ፓስዎርድ",
+    "language": "ዝተምርሐ ቋንቋ",
+    "adult": "ኣነ ኣርባዕተ ዓመት ወይ ከምዚ ዝተረኽበ"
+  },
+  "referral": {
+    "what": {
+      "lead": "ንምርጽ ኩሉ ዝርከብ ይምረፅ። ዝተወሰነ ዝተረኽበ ኣይትፈልጥን።",
+      "options": {
+        "physical": {
+          "label": "ኣካልያዊ",
+          "hint": "ምቕዳሕ፣ ምግደፍ፣ ኣካልካ ምቕርባብ"
+        },
+        "sexual": {
+          "label": "ሕማምያዊ",
+          "hint": "ምንም ሕማምያዊ ተግባር ዝሓለፈ ምልክትካ ዘይብልን"
+        },
+        "emotional": {
+          "label": "ሓርነታዊ",
+          "hint": "ሓቂባት፣ ሓሰባት፣ ምቕባል፣ ፍርሃት"
+        },
+        "economic": {
+          "label": "ገንዘብ ወይ ዕብድ",
+          "hint": "ገንዘብካ ምውርድ፣ ኣብ ስራሕካ ምቕጽል"
+        },
+        "online": {
+          "label": "ኣብ ኢንተርኔት ወይ ተለፎን",
+          "hint": "ምቕርባብ፣ ስእሊ ምስተላለፊ፣ ተከታተል"
+        }
+      }
+    },
+    "when": {
+      "title": "እቲ ጊዜ ከምዚ ተደሊኻ?",
+      "lead": "እቲ ብዙሕ ኣብ ሓደ ጊዜ ተደሊኻ እንተሎ፣ ዝቐርብ ጊዜ ምረፅ።",
+      "options": {
+        "today": "ሎሚ",
+        "yesterday": "ትማሊ ወይ ዝተሓለፈ ለሊት",
+        "days_2_3": "2–3 መዓልቲ ቅድሚ ኣሎ",
+        "longer": "ኣብ ዝተሓለፈ ጊዜ ዝተረኽበ",
+        "unknown": "ኣይከምርን"
+      }
+    },
+    "injured": {
+      "title": "ተጎድለክዎ? ሓኪም ይደልይ ድ"
+    },
+    "result": {
+      "nearest": "ክፈት 24 ሰዓታት",
+      "planTitle": "እቲ እተወለድካ",
+      "planLead": "ኣብ ነዚ ኣገልግሎታት ንኣንዲት ይሰርሕ። ሓደሽቲ ሓበሬታ ኣብዚ እንተርአይ እና ኣብ ናይ ኣነ ጉዳያት ትርአይ።",
+      "status": {
+        "sent": "ተልኢኡ",
+        "suggested": "ተጠቐምቲ",
+        "accepted": "ተቐባልኩም",
+        "contacted": "ተወሰነ",
+        "completed": "ተገባ",
+        "declined": "ተቐልጦም",
+        "paused": "ተወዲኡ",
+        "not_reached": "ኣይተደርስካን ኣለኹ",
+        "received": "ተቐብሎም",
+        "supported": "ተደገፈ",
+        "closed": "ተዕጽፈ"
+      },
+      "waitingService": "ኣባል ናይ ጉዳይ ሓላፍነት ኣገልግሎት ይምረፅ።",
+      "voiceFailed": "ጥዕናኻ ተልኢኡ፣ ግን ድምጺ ቅዱም ኣይተሓወሰን። ቃልኻ ዝተጽሕፈ ተሓወሰ።",
+      "myCases": "ናብ ናይ ኣነ ጉዳያት ሂዱ",
+      "home": "ናብ ቤት ተመለስ"
+    },
+    "safety": {
+      "callHelpline": "ናብ መስመር ሓገዝ 7711 ደውሉ"
+    }
+  },
+  "myCases": {
+    "title": "ናይ ኣነ ጉዳያት",
+    "lead": "ጥዕናትካ ተኸተል፣ ቀጺል እንተምልከት ዝኾነ ይምረፅን ማን እንተርአይ ይሕብርን።",
+    "empty": "ኣሎኻ ገና ጉዳይ የለን።",
+    "newCase": "ሓገዝ ልብስ",
+    "opened": "ተከፈተ {date}",
+    "open": "ተከፈተ",
+    "closed": "ተዕጽፈ",
+    "priority": {
+      "critical": "ኣስተዋውቲ",
+      "high": "ገይር",
+      "normal": "ተለምዲ"
+    },
+    "needsCount": "{n} ጥያቄታት",
+    "view": "ጉዳይ ርአ",
+    "link": {
+      "title": "ኣገልግሎት ለኻ ጉዳይ ክፈትካ ደሊኻ?",
+      "lead": "እቲ ሰራሕተኛ ኣብ One-Stop Centre ወይ ባሕርይ ሕጂ ቦታ ንኻ ቁጽሪ ጉዳይን ኮድ ሊንክን ሰጥዎም፣ እዚ ጉዳይ ኣብ ኣካውንትካ ኣእቱ።",
+      "caseCode": "ቁጽሪ ጉዳይ",
+      "linkCode": "ኮድ ሊንክ",
+      "submit": "ናብ ጉዳይታይ ኣእቱ",
+      "notFound": "ብዚ ቁጽሪ ጉዳይን ኮድ ሊንክን ጉዳይ ኣይርከብን። ብዙሕ ክትረኽብ እቲ ሁለትን ተመርምርካ ከምዚ ደጊም ሞክር።",
+      "invalid": "ቁጽሪ ጉዳይን ኮድ ሊንክን ኣእቱ።"
+    },
+    "detail": {
+      "back": "ጉዳይታይ",
+      "live": "ሓደሽቲ ኣብዚ ክትርከብ እዩ እንተሃለወ።",
+      "planTitle": "እቲ እተሓለፍካ",
+      "planLead": "ኣገልግሎታት ብዙሕ ግዜ ይሰርሕዎም። ንኻ ኣብዚ ሎሚ፣ ቀጽሊ ወይ ኣይተሓለፍን ንምርግጋም ኣለኻ።",
+      "lastUpdate": "ዝተመሓየሸሉ ሓደሽቲ {date}",
+      "suggestedBy": {
+        "triage": "ንደሓን ደህንነትካ ዝተምርሐ",
+        "staff": "ንጉዳይ ማናገሪካ ዝተምርሐ"
+      },
+      "noService": "ንጉዳይ ማናገሪ ኣገልግሎት ይምረጥ",
+      "actions": {
+        "later": "ቀጽሊ",
+        "now": "ሎሚ",
+        "off": "ኣቁም",
+        "accept": "እወ፣ ዚ ከምዚ ይደሊ",
+        "decline": "ኣይፈልጥን፣ የቐንየለይ",
+        "confirmOff": "እዚ ጥዕና ኣብልዎ? ኣገልግሎት ንምልክት ንምሕባርካ ኣይገደልካን ክብል እዩ።"
+      },
+      "statusForHer": {
+        "closed": "ተቓጽልዎ",
+        "paused": "ቅድሚ"
+      },
+      "addTitle": "ሓገዝ ወስኽ",
+      "addButton": "ወስኽ",
+      "addNone": "ኩሉ ዓይነት ሓገዝ ኣብ እቲ ፕላንካ ተወሰነ ኣሎ።",
+      "consentTitle": "ማን ከምዚ ይርአይ?",
+      "consentLead": "ኣገልግሎት ንምርኣይ ዝተፈቐደሉ ነገር ቀይር። ኩሉ ነገር ንምውህብ ምልክትካ ንኽትረኽብ ኣለዎ።",
+      "consentSave": "ኣቐምጥ",
+      "consentSaved": "ተኣቐምጠ",
+      "consentWithdrawn": "እዚ ኣገልግሎት ንምርኣይ ዝተፈቐደሉ ሓገዝ ብቻ እዩ።",
+      "accessTitle": "ንምርኣይ ጉዳይካ ጥዕናታት",
+      "accessLead": "ኣንደይ ኣገልግሎት ጉዳይካ ንምርኣይ ጠወቐ። እዚ ዝተፈቐደሉ ሓገዝ ብቻ ይርአይ።",
+      "accessFrom": "{org} ጉዳይካ ንምርኣይ ይጠወቐ፡ {need}",
+      "approve": "ኣፍቅር",
+      "deny": "ኣይትፈቐደን",
+      "accessDecided": {
+        "approved": "ተፈቐደ",
+        "denied": "ኣይተፈቐደን",
+        "pending": "ንኻብካ ይጠብቐ"
+      },
+      "logTitle": "ማን ጉዳይካ ክፈትዎ?",
+      "logEmpty": "ምንም ኣገልግሎት ጉዳይካ ኣልቦም ኣሎ።",
+      "logRow": "{org} ({role})",
+      "unknownOrg": "ኣገልግሎት",
+      "roles": {
+        "frontline": "ቅድሚ ቤት",
+        "case_manager": "ጉዳይ ኣስተዳደሪ"
+      },
+      "events": {
+        "suggestion_accepted": "ን{need} ተቐባልካ",
+        "suggestion_declined": "ን{need} ኣልቦኻ",
+        "consent_changed": "ን{need} ዝኾነ ዝርከብ ተቐይርካ",
+        "consent_withdrawn": "ን{need} ምስልኣይ ተሰርዚካ",
+        "access_approved": "ኣገልግሎት ንኽትርእይ ፍቓድካ ሃብካ",
+        "access_denied": "ኣገልግሎት ንኽትርእይ ፍቓድካ ኣይሃብካን",
+        "case_closed": "ክስተትካ ዕጽፍካ",
+        "case_reopened": "ክስተትካ ከም ገለ ኣልቦኻ",
+        "referral_status": "{need}: {status}",
+        "referral_forwarded": "{need} ናብ ሓደ ካልእ ኣገልግሎት ተሰሊሙ",
+        "need_suggested": "ኣገልግሎት {need} ኣረጋገጸ",
+        "case_manager_assigned": "ኣባል ክስተት ንኽትተኸተል ኣሎኻ",
+        "referral_escalated": "{need} ናብ ሓደ ካልእ ክፍት ኣገልግሎት ተልኢኡ",
+        "other": "ካብ ኣገልግሎት ሓድሽ ሓበሬታ"
+      }
+    }
+  },
+  "portal": {
+    "title": "ሰራሕተኛታት ፖርታል",
+    "nav": {
+      "inbox": "ውልቀ መልእኽቲ",
+      "intake": "ተገቢ ምቕባል",
+      "org": "ኣነ ዝተወሰነ ድሕረተርከብ",
+      "stats": "ምሕባር",
+      "questions": "ሕጊ ጥያቄታት"
+    },
+    "roleLabel": {
+      "frontline": "ቅድሚ ገበር",
+      "case_manager": "ኣባል ክስተት",
+      "provider": "ኣገልግሎት ተቐባሊ",
+      "org_admin": "ድሕረተርከብ ኣስተዳደሪ",
+      "coordinator": "ምሕባር ተባባሪ",
+      "sysadmin": "ሲስተም ኣስተዳደር",
+      "survivor": "ተወልደማይ"
+    },
+    "demo": {
+      "label": "ምሳሌ፡ ሓላፍነት ቀይር",
+      "switch": "ቀይር",
+      "note": "ምሳሌ ሞደ ብቻ። በምርምር ኣይተገብርን።"
+    },
+    "confidential": "ምስጢር። ንሕና ዝተከፈተ ኣብ ኣብዚ ተመዝጊብ እዩ እና ንሕና ዝተኸፈተ ድሕረ ወገን ክረኣይ እዩ።",
+    "inbox": {
+      "title": "ውልቂት",
+      "leadCases": "ንሕና ሓገዝ ዝሓተተት ጉዳያት፣ ብዝተሓለፈ ዝርዝር ኣብ መቐለ",
+      "leadOrg": "ናብ ድሕረ ወገናኻ ዝተላእኽሉ ምልክታት፣ ብዝተሓለፈ ዝርዝር",
+      "empty": "ኣሎን ኣይተረኽበን። ሓድሽ ጉዳያት ብቐጥታ ይቕጽል።",
+      "coordinatorHint": "ኣባልቲ ቁጽሪታት ይርእዩ፣ ጉዳያት ኣይደልዩን።",
+      "openStats": "ክፍት ምምሕዳር",
+      "due": "ዝተወሰነ {time}",
+      "overdue": "ዝተወሰነ ዝወዓለ",
+      "escalated": "ዝተሰርዐ"
+    },
+    "case": {
+      "actions": {
+        "accepted": "ተቀባ ንስኺ",
+        "declined": "ኣ"
+      }
+    },
+    "intake": {
+      "consentConfirm": "ኣነ ንኣንተ ኣገልግሎታት ንምንታይ ክ"
+    }
+  },
+  "assist": {
+    "aiBadge": "ናይ AI ሓጋዚ — ሰብ ኣይኮነን",
+    "aiNote": "ምስ AI ኢኹም ትዛረቡ ዘለኹም፣ ምስ ሰብ ኣይኮነን። ክጋገ ይኽእል እዩ። ሓፈሻዊ ሓበሬታ ጥራይ — ሕክምናዊ ወይ ሕጋዊ ምኽሪ ኣይኮነን።",
+    "callHelpline": "ናብ መስመር ሓገዝ 7711 ደውሉ"
+  },
+  "footer": {
+    "emergency": "ኣብ ሓደጋ ዲኹም ዘለኹም? ፖሊስ ደውሉ: 991 · መስመር ሓገዝ: 7711"
+  },
+  "nav": {
+    "journey": "ጉዕዞኹም"
+  }
+}

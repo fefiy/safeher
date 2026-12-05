@@ -1,0 +1,6133 @@
+{
+  "_note": "Services for SafeHer: Addis Ababa, plus every One-Stop Centre in Ethiopia that a public source names (Track D, D1). The first 26 were researched 2026-12-03 from public sources; the rest are every police station and health facility in the OpenStreetMap export (docs/services.candidates.json), only de-duplicated (each entry's `source`). NOT yet checked by phone: before the demo, call each place, fix `needsCheck`, then set `verified: true`. `locationApprox: true` = GPS is a landmark or sub-city point, not the door. Shelters must never get their real address. National lines (no map point): police 991 (press 2 for Addis Ababa), ambulance 907, free GBV hotline 7711 (EWLA/UNFPA, Amharic, Afaan Oromo, Tigrinya), human rights complaints 7307 (EHRC). OSM data © OpenStreetMap contributors, ODbL.",
+  "services": [
+    {
+      "slug": "gandhi-one-stop-center",
+      "name": "Gandhi Memorial Hospital One-Stop Centre",
+      "category": "one_stop",
+      "address": "Gandhi Memorial Hospital, near Bel Air Hotel, Addis Ababa",
+      "phone": "+251115518185",
+      "hours": "24/7",
+      "lat": 9.015298,
+      "lng": 38.755405,
+      "open24h": true,
+      "description": "One-Stop Centre inside the hospital: medical care, police and legal support, counselling. Go within 72 hours after sexual violence.",
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "phone",
+        "hours"
+      ],
+      "source": "UNHCR Help Ethiopia lists the 5 Addis Ababa one-stop centres (Gandhi, St. Paul's, Menelik II, Tirunesh Beijing, Abebech Gobena); GPS and phone: OpenStreetMap node/1110691820; address: Embassy of India Addis Ababa"
+    },
+    {
+      "slug": "st-paul-one-stop-center",
+      "name": "St. Paul's Hospital One-Stop Centre",
+      "category": "one_stop",
+      "address": "St. Paul's Hospital Millennium Medical College, Gulele Sub-city, Addis Ababa",
+      "phone": "+251112750125",
+      "hours": "24/7",
+      "lat": 9.047832,
+      "lng": 38.728082,
+      "open24h": true,
+      "description": "One-Stop Centre inside the hospital: medical care, police and legal support, counselling. Go within 72 hours after sexual violence.",
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "hours",
+        "direct one-stop number"
+      ],
+      "source": "UNHCR Help Ethiopia lists the 5 Addis Ababa one-stop centres (Gandhi, St. Paul's, Menelik II, Tirunesh Beijing, Abebech Gobena); phone: Ministry of Health college page and OpenStreetMap way/49870467 (main switchboard, ask for the one-stop centre)"
+    },
+    {
+      "slug": "menelik-ii-one-stop-center",
+      "name": "Menelik II Hospital One-Stop Centre",
+      "category": "one_stop",
+      "address": "Menelik II Comprehensive Specialized Hospital, near Jan Meda, Addis Ababa",
+      "phone": "",
+      "hours": "24/7",
+      "lat": 9.038506,
+      "lng": 38.774836,
+      "open24h": true,
+      "description": "One-Stop Centre inside the hospital: medical care, police and legal support, counselling. Go within 72 hours after sexual violence.",
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "phone",
+        "hours"
+      ],
+      "source": "UNHCR Help Ethiopia lists the 5 Addis Ababa one-stop centres (Gandhi, St. Paul's, Menelik II, Tirunesh Beijing, Abebech Gobena); GPS: OpenStreetMap way/43557864"
+    },
+    {
+      "slug": "tirunesh-beijing-one-stop-center",
+      "name": "Tirunesh Beijing Hospital One-Stop Centre",
+      "category": "one_stop",
+      "address": "Tirunesh Beijing General Hospital, Woreda 1, Akaki Kality Sub-city, Addis Ababa",
+      "phone": "",
+      "hours": "24/7",
+      "lat": 8.877973,
+      "lng": 38.789623,
+      "open24h": true,
+      "description": "One-Stop Centre inside the hospital: medical care, police and legal support, counselling. Go within 72 hours after sexual violence.",
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "phone",
+        "hours"
+      ],
+      "source": "UNHCR Help Ethiopia lists the 5 Addis Ababa one-stop centres (Gandhi, St. Paul's, Menelik II, Tirunesh Beijing, Abebech Gobena); GPS: OpenStreetMap way/175427790 (matches Wikipedia 8°52′37″N 38°47′20″E)"
+    },
+    {
+      "slug": "abebech-gobena-one-stop-center",
+      "name": "Abebech Gobena Hospital One-Stop Centre",
+      "category": "one_stop",
+      "address": "Abebech Gobena Maternal and Child Hospital, Yeka Sub-city, Addis Ababa",
+      "phone": "",
+      "hours": "24/7",
+      "lat": 9.021726,
+      "lng": 38.889877,
+      "open24h": true,
+      "description": "One-Stop Centre inside the hospital: medical care, police and legal support, counselling. Go within 72 hours after sexual violence.",
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "phone",
+        "hours",
+        "GPS (OSM point is a node, not the building)"
+      ],
+      "source": "UNHCR Help Ethiopia lists the 5 Addis Ababa one-stop centres (Gandhi, St. Paul's, Menelik II, Tirunesh Beijing, Abebech Gobena); GPS: OpenStreetMap node/8912951117"
+    },
+    {
+      "slug": "ayder-one-stop-center",
+      "name": "Ayder Comprehensive Specialized Hospital One-Stop Centre (Mekelle)",
+      "category": "one_stop",
+      "address": "Ayder Comprehensive Specialized Hospital, Mekelle, Tigray",
+      "phone": "",
+      "hours": "24/7",
+      "lat": 13.5097672,
+      "lng": 39.4690228,
+      "open24h": true,
+      "description": "One-Stop Centre inside the hospital: free medical care, police and legal support, counselling. Go within 72 hours after sexual violence.",
+      "languages": [
+        "ti",
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "still running",
+        "phone",
+        "hours"
+      ],
+      "source": "UNFPA Ethiopia: 7 UNFPA-supported One-Stop Centres in Tigray (Ayder, Mekelle, Axum, Shire, Maychew, Abi Adi, Adigrat); Ethiopian News Agency: new OSCs at Mekelle Hospital, Axum, Shire, Maychew, Adigrat besides Ayder; GPS: OpenStreetMap way/204060523"
+    },
+    {
+      "slug": "mekelle-general-one-stop-center",
+      "name": "Mekelle General Hospital One-Stop Centre (Mekelle)",
+      "category": "one_stop",
+      "address": "Mekelle General Hospital, Mekelle, Tigray",
+      "phone": "",
+      "hours": "24/7",
+      "lat": 13.4997466,
+      "lng": 39.4837768,
+      "open24h": true,
+      "description": "One-Stop Centre inside the hospital: free medical care, police and legal support, counselling. Go within 72 hours after sexual violence.",
+      "languages": [
+        "ti",
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "still running",
+        "phone",
+        "hours"
+      ],
+      "source": "UNFPA Ethiopia: 7 UNFPA-supported One-Stop Centres in Tigray (Ayder, Mekelle, Axum, Shire, Maychew, Abi Adi, Adigrat); Ethiopian News Agency: new OSCs at Mekelle Hospital, Axum, Shire, Maychew, Adigrat besides Ayder; GPS: OpenStreetMap way/321168456"
+    },
+    {
+      "slug": "axum-one-stop-center",
+      "name": "Axum St. Mary Hospital One-Stop Centre (Axum)",
+      "category": "one_stop",
+      "address": "Axum St. Mary Hospital, Axum, Tigray",
+      "phone": "",
+      "hours": "24/7",
+      "lat": 14.1203147,
+      "lng": 38.7285483,
+      "open24h": true,
+      "description": "One-Stop Centre inside the hospital: free medical care, police and legal support, counselling. Go within 72 hours after sexual violence.",
+      "languages": [
+        "ti",
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "still running",
+        "phone",
+        "hours"
+      ],
+      "source": "UNFPA Ethiopia: 7 UNFPA-supported One-Stop Centres in Tigray (Ayder, Mekelle, Axum, Shire, Maychew, Abi Adi, Adigrat); Ethiopian News Agency: new OSCs at Mekelle Hospital, Axum, Shire, Maychew, Adigrat besides Ayder; GPS: OpenStreetMap way/787549768"
+    },
+    {
+      "slug": "shire-one-stop-center",
+      "name": "Suhul Referral Hospital One-Stop Centre (Shire)",
+      "category": "one_stop",
+      "address": "Suhul Referral Hospital, Shire, Tigray",
+      "phone": "",
+      "hours": "24/7",
+      "lat": 14.11423,
+      "lng": 38.3039297,
+      "open24h": true,
+      "description": "One-Stop Centre inside the hospital: free medical care, police and legal support, counselling. Go within 72 hours after sexual violence.",
+      "languages": [
+        "ti",
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "still running",
+        "phone",
+        "hours"
+      ],
+      "source": "UNFPA Ethiopia: 7 UNFPA-supported One-Stop Centres in Tigray (Ayder, Mekelle, Axum, Shire, Maychew, Abi Adi, Adigrat); Ethiopian News Agency: new OSCs at Mekelle Hospital, Axum, Shire, Maychew, Adigrat besides Ayder (hospital in Shire not named; Suhul is the referral hospital); GPS: OpenStreetMap way/519038283"
+    },
+    {
+      "slug": "maychew-one-stop-center",
+      "name": "Lemlem Karl Hospital One-Stop Centre (Maychew)",
+      "category": "one_stop",
+      "address": "Lemlem Karl Hospital, Maychew, Tigray",
+      "phone": "",
+      "hours": "24/7",
+      "lat": 12.7799116,
+      "lng": 39.5414993,
+      "open24h": true,
+      "description": "One-Stop Centre inside the hospital: free medical care, police and legal support, counselling. Go within 72 hours after sexual violence.",
+      "languages": [
+        "ti",
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "still running",
+        "phone",
+        "hours"
+      ],
+      "source": "UNFPA Ethiopia: 7 UNFPA-supported One-Stop Centres in Tigray (Ayder, Mekelle, Axum, Shire, Maychew, Abi Adi, Adigrat); Ethiopian News Agency: new OSCs at Mekelle Hospital, Axum, Shire, Maychew, Adigrat besides Ayder (hospital in Maychew not named; Lemlem Karl is the town hospital); GPS: OpenStreetMap relation/13516895"
+    },
+    {
+      "slug": "adigrat-one-stop-center",
+      "name": "Adigrat Hospital One-Stop Centre (Adigrat)",
+      "category": "one_stop",
+      "address": "Adigrat Hospital, Adigrat, Tigray",
+      "phone": "",
+      "hours": "24/7",
+      "lat": 14.2686965,
+      "lng": 39.4666654,
+      "open24h": true,
+      "description": "One-Stop Centre inside the hospital: free medical care, police and legal support, counselling. Go within 72 hours after sexual violence.",
+      "languages": [
+        "ti",
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "still running",
+        "phone",
+        "hours"
+      ],
+      "source": "UNFPA Ethiopia: \"Adigrat One-Stop Centre\", supported since 2021; GPS: OpenStreetMap way/263726740"
+    },
+    {
+      "slug": "abi-adi-one-stop-center",
+      "name": "Abi Adi Hospital One-Stop Centre (Abi Adi)",
+      "category": "one_stop",
+      "address": "Abi Adi Hospital, Abi Adi, Tigray",
+      "phone": "",
+      "hours": "24/7",
+      "lat": 13.6230241,
+      "lng": 39.0000503,
+      "open24h": true,
+      "description": "One-Stop Centre inside the hospital: free medical care, police and legal support, counselling. Go within 72 hours after sexual violence.",
+      "languages": [
+        "ti",
+        "am"
+      ],
+      "locationApprox": true,
+      "verified": false,
+      "needsCheck": [
+        "still running",
+        "phone",
+        "hours",
+        "hospital GPS"
+      ],
+      "source": "UNFPA Ethiopia (Sept 2023): the Abi Addi centre \"was upgraded and is currently fully operational\"; GPS: OpenStreetMap node/560383279 (town point)"
+    },
+    {
+      "slug": "dessie-one-stop-center",
+      "name": "Dessie Comprehensive Specialized Hospital One-Stop Centre (Dessie)",
+      "category": "one_stop",
+      "address": "Dessie Comprehensive Specialized Hospital, Dessie, Amhara",
+      "phone": "",
+      "hours": "24/7",
+      "lat": 11.1310947,
+      "lng": 39.6360651,
+      "open24h": true,
+      "description": "One-Stop Centre inside the hospital: free medical care, police and legal support, counselling. Go within 72 hours after sexual violence.",
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "still running",
+        "phone",
+        "hours"
+      ],
+      "source": "Fana BC / Ethiopian Monitor (Nov 2022): UNICEF-supported one-stop centre in Dessie; GPS: OpenStreetMap node/13640930716"
+    },
+    {
+      "slug": "woldia-one-stop-center",
+      "name": "Woldia Comprehensive Specialized Hospital One-Stop Centre (Woldia)",
+      "category": "one_stop",
+      "address": "Woldia Comprehensive Specialized Hospital, Woldia, Amhara",
+      "phone": "",
+      "hours": "24/7",
+      "lat": 11.8326717,
+      "lng": 39.5998622,
+      "open24h": true,
+      "description": "One-Stop Centre inside the hospital: free medical care, police and legal support, counselling. Go within 72 hours after sexual violence.",
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "still running",
+        "phone",
+        "hours"
+      ],
+      "source": "BMC Psychiatry 2025 study of one-stop centres in Northeast Ethiopia (Dessie, Woldia, Sekota); GPS: OpenStreetMap way/787549810"
+    },
+    {
+      "slug": "sekota-one-stop-center",
+      "name": "Tefera Hailu Memorial Hospital One-Stop Centre (Sekota)",
+      "category": "one_stop",
+      "address": "Tefera Hailu Memorial Hospital, Sekota, Amhara",
+      "phone": "",
+      "hours": "24/7",
+      "lat": 12.6209713,
+      "lng": 39.0336625,
+      "open24h": true,
+      "description": "One-Stop Centre inside the hospital: free medical care, police and legal support, counselling. Go within 72 hours after sexual violence.",
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "still running",
+        "phone",
+        "hours"
+      ],
+      "source": "BMC Psychiatry 2025 study of one-stop centres in Northeast Ethiopia (Dessie, Woldia, Sekota); hospital in Sekota not named; GPS: OpenStreetMap way/787549830"
+    },
+    {
+      "slug": "felege-hiwot-one-stop-center",
+      "name": "Felege Hiwot Comprehensive Specialized Hospital One-Stop Centre (Bahir Dar)",
+      "category": "one_stop",
+      "address": "Felege Hiwot Comprehensive Specialized Hospital, Bahir Dar, Amhara",
+      "phone": "",
+      "hours": "24/7",
+      "lat": 11.608003,
+      "lng": 37.3699025,
+      "open24h": true,
+      "description": "One-Stop Centre inside the hospital: free medical care, police and legal support, counselling. Go within 72 hours after sexual violence.",
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "still running",
+        "phone",
+        "hours"
+      ],
+      "source": "Services-for-migrants directory: one-stop centre at Felegehiwot Hospital (directory listing only); GPS: OpenStreetMap node/8661357217"
+    },
+    {
+      "slug": "gondar-one-stop-center",
+      "name": "University of Gondar Comprehensive Specialized Hospital One-Stop Centre (Gondar)",
+      "category": "one_stop",
+      "address": "University of Gondar Comprehensive Specialized Hospital, Gondar, Amhara",
+      "phone": "",
+      "hours": "24/7",
+      "lat": 12.6162954,
+      "lng": 37.4546884,
+      "open24h": true,
+      "description": "One-Stop Centre inside the hospital: free medical care, police and legal support, counselling. Go within 72 hours after sexual violence.",
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "still running",
+        "phone",
+        "hours"
+      ],
+      "source": "UN Women 2016 shelters report mentions a centre in Gondar (old source); GPS: OpenStreetMap way/671681159"
+    },
+    {
+      "slug": "adama-one-stop-center",
+      "name": "Adama Hospital Medical College One-Stop Centre (Adama)",
+      "category": "one_stop",
+      "address": "Adama Hospital Medical College, Adama, Oromia",
+      "phone": "",
+      "hours": "24/7",
+      "lat": 8.5492682,
+      "lng": 39.2761135,
+      "open24h": true,
+      "description": "One-Stop Centre inside the hospital: free medical care, police and legal support, counselling. Go within 72 hours after sexual violence.",
+      "languages": [
+        "om",
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "still running",
+        "phone",
+        "hours"
+      ],
+      "source": "UNICEF Ethiopia (2019): \"The Centre is housed within Adama Hospital\", first OSC in Oromia (2013); GPS: OpenStreetMap way/787549798"
+    },
+    {
+      "slug": "shashemene-one-stop-center",
+      "name": "Shashemene Referral Hospital One-Stop Centre (Shashemene)",
+      "category": "one_stop",
+      "address": "Shashemene Referral Hospital, Shashemene, Oromia",
+      "phone": "",
+      "hours": "24/7",
+      "lat": 7.2556537,
+      "lng": 38.6561365,
+      "open24h": true,
+      "description": "One-Stop Centre inside the hospital: free medical care, police and legal support, counselling. Go within 72 hours after sexual violence.",
+      "languages": [
+        "om",
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "still running",
+        "phone",
+        "hours"
+      ],
+      "source": "UNICEF Ethiopia (2019): centres \"established in Shashamane and Jimma towns\"; hospital not named; GPS: OpenStreetMap way/787549784"
+    },
+    {
+      "slug": "jimma-one-stop-center",
+      "name": "Jimma University Medical Center One-Stop Centre (Jimma)",
+      "category": "one_stop",
+      "address": "Jimma University Medical Center, Jimma, Oromia",
+      "phone": "",
+      "hours": "24/7",
+      "lat": 7.6667,
+      "lng": 36.8333,
+      "open24h": true,
+      "description": "One-Stop Centre inside the hospital: free medical care, police and legal support, counselling. Go within 72 hours after sexual violence.",
+      "languages": [
+        "om",
+        "am"
+      ],
+      "locationApprox": true,
+      "verified": false,
+      "needsCheck": [
+        "still running",
+        "phone",
+        "hours",
+        "hospital GPS"
+      ],
+      "source": "UNICEF Ethiopia (2019): centres \"established in Shashamane and Jimma towns\"; UN Women 2016 names Jimma; GPS: OpenStreetMap not found in OSM (town point)"
+    },
+    {
+      "slug": "bule-hora-one-stop-center",
+      "name": "Bule Hora General Hospital One-Stop Centre (Bule Hora)",
+      "category": "one_stop",
+      "address": "Bule Hora General Hospital, Bule Hora, Oromia",
+      "phone": "",
+      "hours": "24/7",
+      "lat": 5.6226754,
+      "lng": 38.2408496,
+      "open24h": true,
+      "description": "One-Stop Centre inside the hospital: free medical care, police and legal support, counselling. Go within 72 hours after sexual violence.",
+      "languages": [
+        "om",
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "still running",
+        "phone",
+        "hours"
+      ],
+      "source": "UNFPA: GBV service at Bule Hora teaching hospital; GPS: OpenStreetMap node/10272256309"
+    },
+    {
+      "slug": "hawassa-one-stop-center",
+      "name": "Hawassa University Comprehensive Specialized Hospital One-Stop Centre (Hawassa)",
+      "category": "one_stop",
+      "address": "Hawassa University Comprehensive Specialized Hospital, Hawassa, Sidama",
+      "phone": "+251462209676",
+      "hours": "24/7",
+      "lat": 7.0274343,
+      "lng": 38.4655635,
+      "open24h": true,
+      "description": "One-Stop Centre inside the hospital: free medical care, police and legal support, counselling. Go within 72 hours after sexual violence.",
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "still running",
+        "phone",
+        "hours"
+      ],
+      "source": "Emory University thesis: sexual assault one-stop centres \"in Hawassa and Adama\"; GPS: OpenStreetMap way/744869619"
+    },
+    {
+      "slug": "dilla-one-stop-center",
+      "name": "Dilla University Referral Hospital One-Stop Centre (Dilla)",
+      "category": "one_stop",
+      "address": "Dilla University Referral Hospital, Dilla, South Ethiopia",
+      "phone": "",
+      "hours": "24/7",
+      "lat": 6.4099614,
+      "lng": 38.3102763,
+      "open24h": true,
+      "description": "One-Stop Centre inside the hospital: free medical care, police and legal support, counselling. Go within 72 hours after sexual violence.",
+      "languages": [
+        "am"
+      ],
+      "locationApprox": true,
+      "verified": false,
+      "needsCheck": [
+        "still running",
+        "phone",
+        "hours",
+        "hospital GPS"
+      ],
+      "source": "UNFPA Ethiopia: One Stop Center at Dilla University Referral Hospital inaugurated; GPS: OpenStreetMap node/298296169 (town point)"
+    },
+    {
+      "slug": "jinka-one-stop-center",
+      "name": "Jinka General Hospital One-Stop Centre (Jinka)",
+      "category": "one_stop",
+      "address": "Jinka General Hospital, Jinka, South Ethiopia",
+      "phone": "",
+      "hours": "24/7",
+      "lat": 5.7817452,
+      "lng": 36.5633213,
+      "open24h": true,
+      "description": "One-Stop Centre inside the hospital: free medical care, police and legal support, counselling. Go within 72 hours after sexual violence.",
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "still running",
+        "phone",
+        "hours"
+      ],
+      "source": "Amref Health Africa: Jinka General Hospital One-Stop Centre (South Omo); GPS: OpenStreetMap node/10734999584"
+    },
+    {
+      "slug": "dubti-one-stop-center",
+      "name": "Dubti General Hospital One-Stop Centre (Dubti)",
+      "category": "one_stop",
+      "address": "Dubti General Hospital, Dubti, Afar",
+      "phone": "",
+      "hours": "24/7",
+      "lat": 11.7368315,
+      "lng": 41.0840355,
+      "open24h": true,
+      "description": "One-Stop Centre inside the hospital: free medical care, police and legal support, counselling. Go within 72 hours after sexual violence.",
+      "languages": [
+        "am"
+      ],
+      "locationApprox": true,
+      "verified": false,
+      "needsCheck": [
+        "still running",
+        "phone",
+        "hours",
+        "hospital GPS"
+      ],
+      "source": "Amref Health Africa: \"The One Stop Centre, built by Amref Health Africa at Dubti General Hospital\"; GPS: OpenStreetMap node/1151004987 (town point)"
+    },
+    {
+      "slug": "chifra-one-stop-center",
+      "name": "Chifra Hospital One-Stop Centre (Chifra)",
+      "category": "one_stop",
+      "address": "Chifra Hospital, Chifra, Afar",
+      "phone": "",
+      "hours": "24/7",
+      "lat": 11.6033251,
+      "lng": 40.0162457,
+      "open24h": true,
+      "description": "One-Stop Centre inside the hospital: free medical care, police and legal support, counselling. Go within 72 hours after sexual violence.",
+      "languages": [
+        "am"
+      ],
+      "locationApprox": true,
+      "verified": false,
+      "needsCheck": [
+        "still running",
+        "phone",
+        "hours",
+        "hospital GPS"
+      ],
+      "source": "UNFPA Ethiopia video (Mar 2026): \"Inside Chifra Hospital's One Stop Center\"; GPS: OpenStreetMap node/1150915176 (town point)"
+    },
+    {
+      "slug": "gambella-one-stop-center",
+      "name": "Gambella General Hospital One-Stop Centre (Gambella)",
+      "category": "one_stop",
+      "address": "Gambella General Hospital, Gambella, Gambella",
+      "phone": "",
+      "hours": "24/7",
+      "lat": 8.2424673,
+      "lng": 34.5811269,
+      "open24h": true,
+      "description": "One-Stop Centre inside the hospital: free medical care, police and legal support, counselling. Go within 72 hours after sexual violence.",
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "still running",
+        "phone",
+        "hours"
+      ],
+      "source": "UNFPA Ethiopia: toll-free call centre at Gambella General Hospital \"linked with the Gambella one-stop center\"; GPS: OpenStreetMap way/788575440"
+    },
+    {
+      "slug": "tikur-anbessa-hospital",
+      "name": "Tikur Anbessa (Black Lion) Specialized Hospital",
+      "category": "health",
+      "address": "Lideta, Addis Ababa",
+      "phone": "+251115511211",
+      "hours": "24/7 emergency",
+      "lat": 9.020325,
+      "lng": 38.749594,
+      "open24h": true,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "phone",
+        "emergency hours"
+      ],
+      "source": "OpenStreetMap relation/7080069"
+    },
+    {
+      "slug": "zewditu-memorial-hospital",
+      "name": "Zewditu Memorial Hospital",
+      "category": "health",
+      "address": "Kirkos Sub-city, Addis Ababa",
+      "phone": "+251115518085",
+      "hours": "24/7 emergency",
+      "lat": 9.018655,
+      "lng": 38.756278,
+      "open24h": true,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "phone",
+        "emergency hours"
+      ],
+      "source": "OpenStreetMap way/50833502"
+    },
+    {
+      "slug": "yekatit-12-hospital",
+      "name": "Yekatit 12 Hospital Medical College",
+      "category": "health",
+      "address": "Arada Sub-city, Addis Ababa",
+      "phone": "",
+      "hours": "24/7 emergency",
+      "lat": 9.042844,
+      "lng": 38.759981,
+      "open24h": true,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "phone",
+        "emergency hours"
+      ],
+      "source": "OpenStreetMap way/50071458"
+    },
+    {
+      "slug": "ras-desta-hospital",
+      "name": "Ras Desta Damtew Memorial Hospital",
+      "category": "health",
+      "address": "Gulele Sub-city, Addis Ababa",
+      "phone": "",
+      "hours": "24/7 emergency",
+      "lat": 9.045221,
+      "lng": 38.744406,
+      "open24h": true,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "phone",
+        "emergency hours"
+      ],
+      "source": "OpenStreetMap way/49911408 (phone in OSM is incomplete: \"+2511155533 99/97\")"
+    },
+    {
+      "slug": "eka-kotebe-hospital",
+      "name": "Eka Kotebe General Hospital",
+      "category": "health",
+      "address": "Yeka Sub-city, Addis Ababa",
+      "phone": "+251118723563",
+      "hours": "24/7 emergency",
+      "lat": 9.043116,
+      "lng": 38.849226,
+      "open24h": true,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "phone",
+        "emergency hours"
+      ],
+      "source": "OpenStreetMap way/788575441"
+    },
+    {
+      "slug": "amanuel-mental-hospital",
+      "name": "Amanuel Mental Specialized Hospital",
+      "category": "psychosocial",
+      "address": "Addis Ketema, Addis Ababa",
+      "phone": "+251112757715",
+      "hours": "Mon–Fri, outpatient (confirm)",
+      "lat": 9.028872,
+      "lng": 38.722708,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "phone",
+        "hours",
+        "whether trauma counselling is offered without referral"
+      ],
+      "source": "OpenStreetMap way/42656243"
+    },
+    {
+      "slug": "ewla",
+      "name": "Ethiopian Women Lawyers Association (EWLA) — Legal Aid",
+      "category": "legal",
+      "address": "Mexico area, Kirkos Sub-city, Addis Ababa",
+      "phone": "+251115508759",
+      "hours": "Mon–Fri (confirm hours)",
+      "lat": 9.0107,
+      "lng": 38.7458,
+      "open24h": false,
+      "description": "Free legal advice and court representation for women, especially survivors of violence.",
+      "languages": [
+        "am",
+        "om",
+        "ti",
+        "en"
+      ],
+      "locationApprox": true,
+      "verified": false,
+      "needsCheck": [
+        "hours",
+        "office GPS"
+      ],
+      "source": "EWLA website (ewla-et.org, Legal & Policy Advocacy page: +251-11-550-8759; About page: +251 11 550 8783, executive office). Runs the free 7711 GBV hotline with UNFPA. GPS: Mexico Square, not the office building"
+    },
+    {
+      "slug": "aau-legal-aid-6-kilo",
+      "name": "Addis Ababa University Legal Aid Centre (6 Kilo)",
+      "category": "legal",
+      "address": "AAU 6 Kilo Campus, Addis Ababa",
+      "phone": "",
+      "hours": "Mon–Thu 8:30–17:00, Fri 8:30–14:00",
+      "lat": 9.0458,
+      "lng": 38.7614,
+      "open24h": false,
+      "description": "Free legal aid run by law students and lecturers.",
+      "languages": [
+        "am"
+      ],
+      "locationApprox": true,
+      "verified": false,
+      "needsCheck": [
+        "phone",
+        "which centre serves women survivors",
+        "hours",
+        "office GPS"
+      ],
+      "source": "AAU School of Law (sol.aau.edu.et): six free legal aid centres. Hours from UNHCR Help Ethiopia (for its refugee centre). GPS: 6 Kilo campus, not the office"
+    },
+    {
+      "slug": "ehrc",
+      "name": "Ethiopian Human Rights Commission",
+      "category": "legal",
+      "address": "Sunshine Tower No. 5, Meskel Square, Bole Road (next to Hyatt Regency), Addis Ababa",
+      "phone": "+251115504031",
+      "hours": "Mon–Fri office hours; toll-free 7307 to report violations",
+      "lat": 9.0107,
+      "lng": 38.7628,
+      "open24h": false,
+      "description": "Takes complaints about human rights violations, including by police or officials.",
+      "languages": [
+        "am"
+      ],
+      "locationApprox": true,
+      "verified": false,
+      "needsCheck": [
+        "office GPS"
+      ],
+      "source": "EHRC contact page (ehrc.org/contact-us): +251-11-550-4031, toll-free 7307. GPS: next to Hyatt Regency, Meskel Square"
+    },
+    {
+      "slug": "aa-police-women-children",
+      "name": "Addis Ababa Police — Women & Children Unit",
+      "category": "protection",
+      "address": "Addis Ababa",
+      "phone": "991",
+      "hours": "24/7",
+      "lat": 9.041895,
+      "lng": 38.750598,
+      "open24h": true,
+      "languages": [
+        "am"
+      ],
+      "active": false,
+      "locationApprox": true,
+      "verified": false,
+      "needsCheck": [
+        "address",
+        "direct phone",
+        "GPS"
+      ],
+      "source": "Kept for the demo seed (staff account). UK government survivor guidance: call 991, press 2 for Addis Ababa police; children's cases usually go to female officers. Unit address not found; GPS is the Police Commission point (OSM way/49991068) — unverified"
+    },
+    {
+      "slug": "legehar-police-station",
+      "name": "Legehar Area Police Station",
+      "category": "police",
+      "address": "Legehar, Kirkos Sub-city, Addis Ababa",
+      "phone": "+251115546267",
+      "hours": "24/7",
+      "lat": 9.014312,
+      "lng": 38.751768,
+      "open24h": true,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "phone"
+      ],
+      "source": "OpenStreetMap node/647883243"
+    },
+    {
+      "slug": "populare-police-station",
+      "name": "Populare Police Station",
+      "category": "police",
+      "address": "Kirkos Sub-city, Addis Ababa",
+      "phone": "+251114651417",
+      "hours": "24/7",
+      "lat": 9.005035,
+      "lng": 38.751833,
+      "open24h": true,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "phone"
+      ],
+      "source": "OpenStreetMap node/677510158"
+    },
+    {
+      "slug": "gendekore-police-station",
+      "name": "Gendekore Police Station",
+      "category": "police",
+      "address": "Nifas Silk-Lafto Sub-city, Addis Ababa",
+      "phone": "+251114709072",
+      "hours": "24/7",
+      "lat": 8.974853,
+      "lng": 38.760508,
+      "open24h": true,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "phone"
+      ],
+      "source": "OpenStreetMap way/1535238652"
+    },
+    {
+      "slug": "akaki-police-station",
+      "name": "Akaki Area Police Station",
+      "category": "police",
+      "address": "Akaki Kality Sub-city, Addis Ababa",
+      "phone": "+251114340001",
+      "hours": "24/7",
+      "lat": 8.867497,
+      "lng": 38.789126,
+      "open24h": true,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "phone"
+      ],
+      "source": "OpenStreetMap node/7107654686"
+    },
+    {
+      "slug": "bole-subcity-police",
+      "name": "Bole Sub-city Police Department",
+      "category": "police",
+      "address": "Bole Sub-city, Addis Ababa",
+      "phone": "",
+      "hours": "24/7",
+      "lat": 8.996529,
+      "lng": 38.785313,
+      "open24h": true,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "phone"
+      ],
+      "source": "OpenStreetMap node/3293032950"
+    },
+    {
+      "slug": "yeka-subcity-police",
+      "name": "Yeka Sub-city Police",
+      "category": "police",
+      "address": "Yeka Sub-city, Addis Ababa",
+      "phone": "",
+      "hours": "24/7",
+      "lat": 9.024546,
+      "lng": 38.795607,
+      "open24h": true,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "phone"
+      ],
+      "source": "OpenStreetMap node/768599408"
+    },
+    {
+      "slug": "gulele-subcity-police",
+      "name": "Gulele Sub-city Police Station",
+      "category": "police",
+      "address": "Gulele Sub-city, Addis Ababa",
+      "phone": "",
+      "hours": "24/7",
+      "lat": 9.056229,
+      "lng": 38.743594,
+      "open24h": true,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "phone"
+      ],
+      "source": "OpenStreetMap node/1435174671"
+    },
+    {
+      "slug": "kirkos-community-police",
+      "name": "Kirkos Sub-city Community Police",
+      "category": "police",
+      "address": "Kirkos Sub-city, Addis Ababa",
+      "phone": "",
+      "hours": "24/7",
+      "lat": 9.018132,
+      "lng": 38.768374,
+      "open24h": true,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "phone",
+        "hours"
+      ],
+      "source": "OpenStreetMap way/374518184"
+    },
+    {
+      "slug": "awsad-safe-house",
+      "name": "AWSAD — Women's Safe House (call first)",
+      "category": "shelter",
+      "address": "Office: Akaki Kality Sub-city, Addis Ababa. The safe house address is never shared.",
+      "phone": "+251116672290",
+      "hours": "Call first",
+      "lat": 8.8961,
+      "lng": 38.7713,
+      "open24h": false,
+      "description": "Safe house, counselling and skills training for women and girls who survived violence. EWLA and the 7711 hotline refer here.",
+      "languages": [
+        "am"
+      ],
+      "locationApprox": true,
+      "verified": false,
+      "needsCheck": [
+        "phone",
+        "24h line",
+        "office GPS"
+      ],
+      "source": "Phone 011 667 2290 in AWiB Ethiopia and a migrant-services directory (office Akaki Kality, Woreda 08). GPS: sub-city level only, on purpose. Older mock phone +251116638901 was not found anywhere and was replaced"
+    },
+    {
+      "slug": "good-samaritan-association",
+      "name": "Good Samaritan Association — Women's Shelter (call first)",
+      "category": "shelter",
+      "address": "Office: Woreda 01, Gulele Sub-city, Addis Ababa. The shelter address is never shared.",
+      "phone": "+251911407419",
+      "hours": "Call first",
+      "lat": 9.0562,
+      "lng": 38.7436,
+      "open24h": false,
+      "description": "Shelter and rehabilitation for women survivors of violence and trafficking.",
+      "languages": [
+        "am"
+      ],
+      "locationApprox": true,
+      "verified": false,
+      "needsCheck": [
+        "phone",
+        "who to ask for",
+        "office GPS"
+      ],
+      "source": "NEWA member listing (newaethiopia.org): contact 0911407419; shelters in Addis Ababa and Gondar (UN Women). GPS: sub-city level only, on purpose"
+    },
+    {
+      "slug": "newa",
+      "name": "Network of Ethiopian Women's Associations (NEWA)",
+      "category": "association",
+      "address": "Bole Sub-city, Woreda 5, in front of Gibson Academy, Addis Ababa",
+      "phone": "+251118217758",
+      "hours": "Mon–Fri office hours",
+      "lat": 8.9965,
+      "lng": 38.7853,
+      "open24h": false,
+      "description": "Network of women's associations; can connect women to member groups for support and livelihood.",
+      "languages": [
+        "am"
+      ],
+      "locationApprox": true,
+      "verified": false,
+      "needsCheck": [
+        "office GPS",
+        "hours"
+      ],
+      "source": "NEWA 2025 documents (newaethiopia.org): +251 118 217758, P.O. Box 19375. GPS: Bole sub-city level, not the office"
+    },
+    {
+      "slug": "ethiopian-women-charity-assocation-2047651251",
+      "name": "Ethiopian Women Charity Assocation",
+      "category": "association",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 9.018388,
+      "lng": 38.777161,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/2047651251"
+    },
+    {
+      "slug": "1st-chiropractic-clinic-4550845131",
+      "name": "1st Chiropractic Clinic",
+      "category": "health",
+      "address": "Ring Road, Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 8.990861,
+      "lng": 38.794072,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/4550845131"
+    },
+    {
+      "slug": "22-mazoria-specialized-clinic-tena-tabiya-5260308524",
+      "name": "22 Mazoria Specialized Clinic (Tena tabiya)",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 9.011415,
+      "lng": 38.787767,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/5260308524"
+    },
+    {
+      "slug": "abc-13713795939",
+      "name": "Abc",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 9.065768,
+      "lng": 38.745456,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/13713795939"
+    },
+    {
+      "slug": "abichu-memorial-specialized-psychiatric-clinic-7973668405",
+      "name": "Abichu Memorial Specialized Psychiatric Clinic",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 9.009171,
+      "lng": 38.849684,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/7973668405"
+    },
+    {
+      "slug": "abinet-clinic-5980748086",
+      "name": "Abinet Clinic",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 9.020625,
+      "lng": 38.733936,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/5980748086"
+    },
+    {
+      "slug": "addis-ababa-regional-laboratory-207728813",
+      "name": "Addis Ababa Regional Laboratory",
+      "category": "health",
+      "address": "አምባሳደር, Addis Ababa",
+      "phone": "",
+      "hours": "24/7",
+      "lat": 9.018942,
+      "lng": 38.755712,
+      "open24h": true,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap way/207728813"
+    },
+    {
+      "slug": "addis-ababa-silk-road-general-hospital-788575481",
+      "name": "Addis Ababa Silk Road General Hospital",
+      "category": "health",
+      "address": "Egypt Street, Addis Ababa",
+      "phone": "",
+      "hours": "24/7",
+      "lat": 8.983938,
+      "lng": 38.737963,
+      "open24h": true,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap way/788575481"
+    },
+    {
+      "slug": "addis-cardiac-hospital-65699519",
+      "name": "Addis Cardiac Hospital",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "0116180709",
+      "hours": "",
+      "lat": 8.984392,
+      "lng": 38.78306,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap way/65699519"
+    },
+    {
+      "slug": "addis-general-hospital-788575451",
+      "name": "Addis General Hospital",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 9.040401,
+      "lng": 38.743668,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap way/788575451"
+    },
+    {
+      "slug": "addis-hiwot-hospital-787549827",
+      "name": "Addis Hiwot Hospital",
+      "category": "health",
+      "address": "BL_03_534 St., Addis Ababa",
+      "phone": "0116623915,0116180449,0116517251",
+      "hours": "24/7",
+      "lat": 9.012807,
+      "lng": 38.783344,
+      "open24h": true,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap way/787549827"
+    },
+    {
+      "slug": "addis-ketema-health-center-8073085417",
+      "name": "Addis Ketema Health Center",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 9.033557,
+      "lng": 38.725451,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/8073085417"
+    },
+    {
+      "slug": "addis-ketema-sub-city-health-center-49870461",
+      "name": "Addis ketema sub city health center",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 9.036395,
+      "lng": 38.722848,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap way/49870461"
+    },
+    {
+      "slug": "addis-maternity-specialized-medical-center-8493717518",
+      "name": "Addis Maternity specialized medical center",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 9.037149,
+      "lng": 38.767203,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/8493717518"
+    },
+    {
+      "slug": "addis-sub-city-felege-meles-health-center-7008212086",
+      "name": "Addis sub city Felege meles health center",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 9.044856,
+      "lng": 38.73344,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/7008212086"
+    },
+    {
+      "slug": "adera-internal-medical-speciality-center-7528067988",
+      "name": "Adera Internal Medical Speciality Center",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 9.00798,
+      "lng": 38.7642,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/7528067988"
+    },
+    {
+      "slug": "afei-diagnostic-center-7852742486",
+      "name": "Afei Diagnostic Center",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 8.99537,
+      "lng": 38.759323,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/7852742486"
+    },
+    {
+      "slug": "afincho-ber-health-center-7457788685",
+      "name": "Afincho Ber Health Center",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 9.045081,
+      "lng": 38.751037,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/7457788685"
+    },
+    {
+      "slug": "afran-primary-hospital-787549826",
+      "name": "Afran primary hospital",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "+251113693354",
+      "hours": "",
+      "lat": 8.981923,
+      "lng": 38.695765,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap way/787549826"
+    },
+    {
+      "slug": "ajora-clinic-6698676490",
+      "name": "Ajora Clinic",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 9.014033,
+      "lng": 38.851928,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/6698676490"
+    },
+    {
+      "slug": "akaki-health-center-548378606",
+      "name": "Akaki Health Center",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 8.871051,
+      "lng": 38.789263,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap way/548378606"
+    },
+    {
+      "slug": "al-borg-internal-medicine-speciality-7849633785",
+      "name": "Al-Borg Internal Medicine Speciality",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 8.986144,
+      "lng": 38.784803,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/7849633785"
+    },
+    {
+      "slug": "alemetena-clinic-6814279370",
+      "name": "Alemetena clinic",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 9.046101,
+      "lng": 38.72931,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/6814279370"
+    },
+    {
+      "slug": "alert-ahri-health-village-204776351",
+      "name": "ALERT & AHRI Health Village",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 8.986453,
+      "lng": 38.712242,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap way/204776351"
+    },
+    {
+      "slug": "amanuel-hospital-11250763637",
+      "name": "Amanuel Hospital",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 9.043611,
+      "lng": 38.849334,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/11250763637"
+    },
+    {
+      "slug": "amin-general-hospital-788575475",
+      "name": "Amin General Hospital",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 9.015783,
+      "lng": 38.729191,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap way/788575475"
+    },
+    {
+      "slug": "armed-forces-comprehensive-specialized-hospital-195860519",
+      "name": "Armed Forces Comprehensive Specialized Hospital",
+      "category": "health",
+      "address": "Chad Street, Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 9.013219,
+      "lng": 38.72404,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap way/195860519"
+    },
+    {
+      "slug": "arsho-laboratories-4369176589",
+      "name": "Arsho laboratories",
+      "category": "health",
+      "address": "Haile Gebresellasie Avenue, Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 9.015683,
+      "lng": 38.784499,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/4369176589"
+    },
+    {
+      "slug": "arsho-medical-laboratories-8862981917",
+      "name": "Arsho Medical Laboratories",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 8.998384,
+      "lng": 38.767355,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/8862981917"
+    },
+    {
+      "slug": "ayer-tena-medium-clinic-5140786227",
+      "name": "Ayer Tena Medium Clinic",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 8.981948,
+      "lng": 38.691168,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/5140786227"
+    },
+    {
+      "slug": "beham-specialized-children-s-clinic-4554091892",
+      "name": "Beham Specialized Children's Clinic",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "+251114160411",
+      "hours": "",
+      "lat": 8.998313,
+      "lng": 38.762068,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/4554091892"
+    },
+    {
+      "slug": "bethel-hospital-787549840",
+      "name": "Bethel Hospital",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 9.004627,
+      "lng": 38.693109,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap way/787549840"
+    },
+    {
+      "slug": "bethezata-hospital-50833561",
+      "name": "Bethezata Hospital ቤተዛታ ሆስፒታል",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "+251115514141/37",
+      "hours": "",
+      "lat": 9.012805,
+      "lng": 38.75491,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap way/50833561"
+    },
+    {
+      "slug": "betsegah-obstetric-and-gynacological-special-hos-157107362",
+      "name": "Betsegah Obstetric and Gynacological Special Hospital",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "+251 (0) 11 554 55 59/62",
+      "hours": "",
+      "lat": 9.004567,
+      "lng": 38.777326,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap way/157107362"
+    },
+    {
+      "slug": "bitania-clinic-542776730",
+      "name": "Bitania Clinic",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 9.046604,
+      "lng": 38.72701,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap way/542776730"
+    },
+    {
+      "slug": "bole-arabsa-health-center-8672244117",
+      "name": "Bole Arabsa Health center",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 8.994074,
+      "lng": 38.893007,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/8672244117"
+    },
+    {
+      "slug": "bonat-cilinic-5964497986",
+      "name": "Bonat Cilinic (ቦናት ክልንክ)",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 9.051598,
+      "lng": 38.716379,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/5964497986"
+    },
+    {
+      "slug": "bonat-cilinic-5964497987",
+      "name": "Bonat cilinic ቦናት ክልንክ",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 9.055992,
+      "lng": 38.719652,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/5964497987"
+    },
+    {
+      "slug": "brass-mch-hospital-60545996",
+      "name": "Brass MCH hospital",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "+251116638855",
+      "hours": "",
+      "lat": 8.990211,
+      "lng": 38.793653,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap way/60545996"
+    },
+    {
+      "slug": "brook-hospital-brook-hospital-156595365",
+      "name": "Brook Hospital",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 8.989259,
+      "lng": 38.724988,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap way/156595365"
+    },
+    {
+      "slug": "bruksemu-6471701691",
+      "name": "Bruksemu",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 8.997592,
+      "lng": 38.860972,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/6471701691"
+    },
+    {
+      "slug": "bulbula-health-center-788575459",
+      "name": "Bulbula Health Center",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 8.95358,
+      "lng": 38.78208,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap way/788575459"
+    },
+    {
+      "slug": "cannan-673864074",
+      "name": "Cannan",
+      "category": "health",
+      "address": "Madagascar Street, Addis Ababa",
+      "phone": "",
+      "hours": "24/7",
+      "lat": 9.062768,
+      "lng": 38.76985,
+      "open24h": true,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap way/673864074"
+    },
+    {
+      "slug": "china-clinic-4790704624",
+      "name": "China Clinic",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 8.984101,
+      "lng": 38.777509,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/4790704624"
+    },
+    {
+      "slug": "choice-children-adolescents-special-clinic-4956406224",
+      "name": "Choice Children & Adolescents special clinic",
+      "category": "health",
+      "address": "BL_03_613 St., Addis Ababa",
+      "phone": "+251911035247",
+      "hours": "",
+      "lat": 9.001622,
+      "lng": 38.780335,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/4956406224"
+    },
+    {
+      "slug": "christmas-mind-opration-hospital-787549825",
+      "name": "Christmas mind opration hospital",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 9.008707,
+      "lng": 38.793035,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap way/787549825"
+    },
+    {
+      "slug": "clinic-10768953105",
+      "name": "Clinic",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 8.884872,
+      "lng": 38.811375,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/10768953105"
+    },
+    {
+      "slug": "corona-lab-8689487518",
+      "name": "Corona Lab",
+      "category": "health",
+      "address": "Rwanda Street, Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 8.988118,
+      "lng": 38.77652,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/8689487518"
+    },
+    {
+      "slug": "cure-hospital-193681746",
+      "name": "Cure hospital",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 9.057739,
+      "lng": 38.766426,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap way/193681746"
+    },
+    {
+      "slug": "dejazmach-balcha-abanefso-hospital-44679053",
+      "name": "Dejazmach Balcha Abanefso Hospital",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "+251115516263",
+      "hours": "",
+      "lat": 9.011922,
+      "lng": 38.738551,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap way/44679053"
+    },
+    {
+      "slug": "dr-abreham-eye-clinic-7856255086",
+      "name": "Dr Abreham Eye Clinic",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 8.987679,
+      "lng": 38.775855,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/7856255086"
+    },
+    {
+      "slug": "dr-abdurahman-duri-specialized-clinic-internal-m-4285949890",
+      "name": "Dr. Abdurahman Duri Specialized Clinic Internal Medicine",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 9.001465,
+      "lng": 38.740153,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/4285949890"
+    },
+    {
+      "slug": "dr-aemiro-higher-clinic-4221673491",
+      "name": "Dr. Aemiro Higher Clinic",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 9.028356,
+      "lng": 38.751768,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/4221673491"
+    },
+    {
+      "slug": "dr-bekele-4577395777",
+      "name": "Dr. Bekele",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 9.020288,
+      "lng": 38.859882,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/4577395777"
+    },
+    {
+      "slug": "dr-genbaru-psychiatry-4893086521",
+      "name": "Dr. Genbaru Psychiatry",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 8.946535,
+      "lng": 38.748531,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/4893086521"
+    },
+    {
+      "slug": "dr-shemesi-hospital-788575474",
+      "name": "Dr. Shemesi Hospital",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 9.005685,
+      "lng": 38.71698,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap way/788575474"
+    },
+    {
+      "slug": "dream-orthopedics-trauma-and-spine-center-8513036622",
+      "name": "Dream Orthopedics Trauma and Spine Center",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "+251115500079",
+      "hours": "",
+      "lat": 9.004503,
+      "lng": 38.737961,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/8513036622"
+    },
+    {
+      "slug": "droga-physiotherapy-bole-branch-6847783185",
+      "name": "Droga Physiotherapy Bole Branch",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 8.98949,
+      "lng": 38.782708,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/6847783185"
+    },
+    {
+      "slug": "dusay-higher-clinic-7625304985",
+      "name": "Dusay higher clinic",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 9.005652,
+      "lng": 38.78966,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/7625304985"
+    },
+    {
+      "slug": "etab-inter-medica-787549815",
+      "name": "Etab Inter medica",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 9.006152,
+      "lng": 38.811152,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap way/787549815"
+    },
+    {
+      "slug": "ethio-tebib-hospital-200620468",
+      "name": "Ethio Tebib Hospital",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "+251 935 402 078",
+      "hours": "24/7",
+      "lat": 9.036686,
+      "lng": 38.719917,
+      "open24h": true,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap way/200620468"
+    },
+    {
+      "slug": "ethio-canada-diagnostics-center-6749410685",
+      "name": "Ethio-Canada Diagnostics Center",
+      "category": "health",
+      "address": "Ras Abebe Aregay Street, Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 9.013917,
+      "lng": 38.750721,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/6749410685"
+    },
+    {
+      "slug": "ethio-istanbul-general-hospital-1466865704",
+      "name": "Ethio-Istanbul General Hospital",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 8.989429,
+      "lng": 38.794755,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap way/1466865704"
+    },
+    {
+      "slug": "ethiopia-clinic-788575442",
+      "name": "Ethiopia clinic",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 9.047614,
+      "lng": 38.742472,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap way/788575442"
+    },
+    {
+      "slug": "ethiopian-airlines-medical-center-5492886122",
+      "name": "Ethiopian Airlines Medical Center",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 8.983333,
+      "lng": 38.788533,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/5492886122"
+    },
+    {
+      "slug": "ethiopian-cardiac-center-8005522986",
+      "name": "Ethiopian Cardiac Center",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 9.020775,
+      "lng": 38.748449,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/8005522986"
+    },
+    {
+      "slug": "ethiopian-federal-police-commission-referal-hosp-44679051",
+      "name": "Ethiopian Federal Police Commission Referal Hospital",
+      "category": "health",
+      "address": "Chad Street, Addis Ababa",
+      "phone": "+251115518470",
+      "hours": "",
+      "lat": 9.01177,
+      "lng": 38.7398,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap way/44679051"
+    },
+    {
+      "slug": "ethiopian-public-health-institute-8296886117",
+      "name": "Ethiopian Public Health Institute",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 9.046683,
+      "lng": 38.730803,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/8296886117"
+    },
+    {
+      "slug": "ewen-chiropractic-physiotherapy-special-higher-c-5731625921",
+      "name": "Ewen chiropractic&physiotherapy special Higher clinic",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 8.999788,
+      "lng": 38.771933,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/5731625921"
+    },
+    {
+      "slug": "eyasu-chemicals-and-pharmaceutical-industry-10951554505",
+      "name": "eyasu chemicals and pharmaceutical industry",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 9.015569,
+      "lng": 38.736639,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/10951554505"
+    },
+    {
+      "slug": "feben-clinic-6897864285",
+      "name": "Feben clinic",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 8.98092,
+      "lng": 38.73422,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/6897864285"
+    },
+    {
+      "slug": "feto-clinic-4547150717",
+      "name": "feto clinic",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 8.946626,
+      "lng": 38.740657,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/4547150717"
+    },
+    {
+      "slug": "fi-8641930117",
+      "name": "Fi",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 8.989765,
+      "lng": 38.755752,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/8641930117"
+    },
+    {
+      "slug": "finfine-clinic-5060323222",
+      "name": "Finfine Clinic",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 9.067244,
+      "lng": 38.693959,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/5060323222"
+    },
+    {
+      "slug": "gelan-condominium-health-center-715708542",
+      "name": "Gelan condominium health center",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 8.880005,
+      "lng": 38.766863,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap way/715708542"
+    },
+    {
+      "slug": "general-jagama-kello-memorial-health-station-11883825474",
+      "name": "General Jagama Kello Memorial Health Station",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 8.988183,
+      "lng": 38.723196,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/11883825474"
+    },
+    {
+      "slug": "gesund-specialized-cardiac-center-787549813",
+      "name": "Gesund specialized cardiac center",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "0116676169",
+      "hours": "24/7",
+      "lat": 9.021867,
+      "lng": 38.838055,
+      "open24h": true,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap way/787549813"
+    },
+    {
+      "slug": "getasews-office-485023933",
+      "name": "Getasews office",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 9.036565,
+      "lng": 38.753011,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap way/485023933"
+    },
+    {
+      "slug": "ginbot-20-health-center-8073085218",
+      "name": "Ginbot 20 Health Center",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 9.030788,
+      "lng": 38.742787,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/8073085218"
+    },
+    {
+      "slug": "go-far-vision-746310191",
+      "name": "Go Far Vision",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 8.97572,
+      "lng": 38.748614,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap way/746310191"
+    },
+    {
+      "slug": "goro-wereda-09-health-center-788575466",
+      "name": "Goro wereda 09 health center",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 8.996948,
+      "lng": 38.832234,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap way/788575466"
+    },
+    {
+      "slug": "grace-maternal-and-children-s-hospital-787549831",
+      "name": "Grace Maternal and Children’s Hospital",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 8.994608,
+      "lng": 38.794856,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap way/787549831"
+    },
+    {
+      "slug": "grace-nursing-homes-10594497705",
+      "name": "Grace Nursing Homes",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 9.023389,
+      "lng": 38.879238,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/10594497705"
+    },
+    {
+      "slug": "hallelujah-hospital-717913106",
+      "name": "Hallelujah Hospital",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 8.986094,
+      "lng": 38.758971,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap way/717913106"
+    },
+    {
+      "slug": "hallelujah-internal-medicine-speciality-clinic-h-7589378885",
+      "name": "Hallelujah Internal Medicine Speciality Clinic (Hallelujah Hospital No-2)",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "+251111261317",
+      "hours": "",
+      "lat": 9.031521,
+      "lng": 38.7665,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/7589378885"
+    },
+    {
+      "slug": "hamlin-fistula-hospital-787549787",
+      "name": "Hamlin Fistula Hospital",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 9.006925,
+      "lng": 38.715162,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap way/787549787"
+    },
+    {
+      "slug": "haset-medium-clinic-6906329885",
+      "name": "Haset Medium Clinic",
+      "category": "health",
+      "address": "Road 1, Addis Ababa",
+      "phone": "",
+      "hours": "24/7",
+      "lat": 9.024893,
+      "lng": 38.878638,
+      "open24h": true,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/6906329885"
+    },
+    {
+      "slug": "hayat-hospital-72730461",
+      "name": "Hayat hospital",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "+251116624488, +251116614250",
+      "hours": "",
+      "lat": 8.994408,
+      "lng": 38.795269,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap way/72730461"
+    },
+    {
+      "slug": "health-center-8883907317",
+      "name": "Health center",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 9.013695,
+      "lng": 38.882531,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/8883907317"
+    },
+    {
+      "slug": "health-centre-summit-summit-tena-tabiya-788575465",
+      "name": "Health centre ( Summit Summit Tena Tabiya )",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 8.992551,
+      "lng": 38.861217,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap way/788575465"
+    },
+    {
+      "slug": "hidassie-health-center-lideta-woreda-02-788575461",
+      "name": "Hidassie Health Center, Lideta Woreda 02",
+      "category": "health",
+      "address": "LD_02_0269 St., Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 9.025883,
+      "lng": 38.716782,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap way/788575461"
+    },
+    {
+      "slug": "icmc-hospital-8493717526",
+      "name": "Icmc Hospital",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 9.023581,
+      "lng": 38.854251,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/8493717526"
+    },
+    {
+      "slug": "icon-center-of-special-surgery-4369113590",
+      "name": "Icon center of special surgery",
+      "category": "health",
+      "address": "Bob Marley Square, Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 9.000026,
+      "lng": 38.806018,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/4369113590"
+    },
+    {
+      "slug": "international-clinical-laboratories-4954111140",
+      "name": "International Clinical Laboratories",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 9.011626,
+      "lng": 38.767034,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/4954111140"
+    },
+    {
+      "slug": "international-clinical-laboratories-aa1-main-bra-8513036430",
+      "name": "International Clinical Laboratories AA1 Main Branch",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 9.003782,
+      "lng": 38.732255,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/8513036430"
+    },
+    {
+      "slug": "joy-maternity-hospital-6929805085",
+      "name": "Joy maternity hospital",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 9.032877,
+      "lng": 38.780385,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/6929805085"
+    },
+    {
+      "slug": "kasanchis-health-center-6445958586",
+      "name": "Kasanchis Health Center",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 8.994833,
+      "lng": 38.810014,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/6445958586"
+    },
+    {
+      "slug": "kechene-medhanialem-higher-clinic-839685783",
+      "name": "Kechene Medhanialem higher clinic",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 9.05905,
+      "lng": 38.740213,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap way/839685783"
+    },
+    {
+      "slug": "kolfe-keraniyo-wereda-5-health-center-9073301317",
+      "name": "Kolfe Keraniyo Wereda 5 Health Center",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "Mo-Fr 08:00-17:00",
+      "lat": 8.993623,
+      "lng": 38.704837,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/9073301317"
+    },
+    {
+      "slug": "korea-hospital-1109907374",
+      "name": "Korea Hospital",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 8.99958,
+      "lng": 38.808016,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap way/1109907374"
+    },
+    {
+      "slug": "lancet-12154118502",
+      "name": "Lancet",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 9.016638,
+      "lng": 38.801552,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/12154118502"
+    },
+    {
+      "slug": "land-mark-hospital-200673159",
+      "name": "Land Mark Hospital",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "+251115525463,+251115525719",
+      "hours": "",
+      "lat": 9.00583,
+      "lng": 38.747444,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap way/200673159"
+    },
+    {
+      "slug": "lebeza-psychiatric-clinic-6978635785",
+      "name": "LeBeza Psychiatric Clinic",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 9.011595,
+      "lng": 38.777998,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/6978635785"
+    },
+    {
+      "slug": "leghar-general-hospital-1523078894",
+      "name": "Leghar General Hospital",
+      "category": "health",
+      "address": "Chad Street, Addis Ababa",
+      "phone": "+251115579705",
+      "hours": "24/7",
+      "lat": 9.010897,
+      "lng": 38.735686,
+      "open24h": true,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap way/1523078894"
+    },
+    {
+      "slug": "life-addis-5983391686",
+      "name": "Life addis",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 9.035003,
+      "lng": 38.768213,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/5983391686"
+    },
+    {
+      "slug": "lomi-meda-health-center-8752467518",
+      "name": "LOMI MEDA HEALTH CENTER",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 9.041687,
+      "lng": 38.698311,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/8752467518"
+    },
+    {
+      "slug": "lotus-gynecology-and-obsetrics-special-clinic-9977879702",
+      "name": "Lotus Gynecology and Obsetrics Special Clinic",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 8.940506,
+      "lng": 38.735296,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/9977879702"
+    },
+    {
+      "slug": "marie-stopes-ethiopia-8982362118",
+      "name": "Marie Stopes Ethiopia",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 9.018776,
+      "lng": 38.79581,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/8982362118"
+    },
+    {
+      "slug": "marie-stopes-international-clinic-5058229722",
+      "name": "Marie Stopes International Clinic",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 9.044959,
+      "lng": 38.73323,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/5058229722"
+    },
+    {
+      "slug": "marie-stopes-6454234385",
+      "name": "Marie Stopes ሜሪስቶቭስ",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 9.026071,
+      "lng": 38.755483,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/6454234385"
+    },
+    {
+      "slug": "mcm-183867827",
+      "name": "MCM",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 8.999101,
+      "lng": 38.808535,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap way/183867827"
+    },
+    {
+      "slug": "mechare-medium-clinic-9985269908",
+      "name": "Mechare Medium Clinic",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 9.003548,
+      "lng": 38.804784,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/9985269908"
+    },
+    {
+      "slug": "mercy-clinic-6471701694",
+      "name": "Mercy Clinic",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 8.993884,
+      "lng": 38.855193,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/6471701694"
+    },
+    {
+      "slug": "merry-ferensay-clinic-673864120",
+      "name": "Merry Ferensay Clinic",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 9.056601,
+      "lng": 38.773742,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap way/673864120"
+    },
+    {
+      "slug": "meshualekiya-tena-tabiya-9462686117",
+      "name": "Meshualekiya Tena Tabiya",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 9.001171,
+      "lng": 38.762758,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/9462686117"
+    },
+    {
+      "slug": "michew-curcumshion-clinic-4544840344",
+      "name": "Michew Curcumshion Clinic",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 9.010331,
+      "lng": 38.741894,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/4544840344"
+    },
+    {
+      "slug": "migbare-senay-general-hospital-787549804",
+      "name": "Migbare Senay General Hospital",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 9.02454,
+      "lng": 38.780156,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap way/787549804"
+    },
+    {
+      "slug": "mrc-et-advanced-laboratory-5857209685",
+      "name": "MRC-ET Advanced Laboratory",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 8.997707,
+      "lng": 38.814247,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/5857209685"
+    },
+    {
+      "slug": "ms-clinic-6470000397",
+      "name": "MS Clinic",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 8.992207,
+      "lng": 38.85894,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/6470000397"
+    },
+    {
+      "slug": "myungsung-christian-medical-center-korean-hospit-61192288",
+      "name": "Myungsung Christian Medical Center (Korean Hospital)",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "+251 1162954 - 20, -27,+251 911209149",
+      "hours": "24/7",
+      "lat": 8.999526,
+      "lng": 38.808031,
+      "open24h": true,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap way/61192288"
+    },
+    {
+      "slug": "nain-specialized-maternal-and-child-hospital-746310123",
+      "name": "Nain Specialized Maternal And Child Hospital",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 8.975619,
+      "lng": 38.748635,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap way/746310123"
+    },
+    {
+      "slug": "national-hospital-788575438",
+      "name": "National Hospital",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 9.018112,
+      "lng": 38.795647,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap way/788575438"
+    },
+    {
+      "slug": "nefas-silk-lafto-subcity-wereda-5-health-center-715382677",
+      "name": "Nefas Silk Lafto Subcity Wereda 5 Health Center",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 8.972921,
+      "lng": 38.742233,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap way/715382677"
+    },
+    {
+      "slug": "new-leaf-fertility-reproductive-care-center-9961317417",
+      "name": "New leaf fertility & reproductive care center",
+      "category": "health",
+      "address": "South Africa Street, Addis Ababa",
+      "phone": "+251945784848",
+      "hours": "Mo-Sa 02:00-17:00",
+      "lat": 8.994801,
+      "lng": 38.730016,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/9961317417"
+    },
+    {
+      "slug": "nifas-silk-lafto-sub-city-wereda-11-health-cente-720505872",
+      "name": "Nifas Silk Lafto Sub City Wereda 11 Health Center",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 8.930675,
+      "lng": 38.742259,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap way/720505872"
+    },
+    {
+      "slug": "nifas-silk-lafto-woreda-06-health-center-6942568786",
+      "name": "Nifas Silk Lafto Woreda 06 Health Center",
+      "category": "health",
+      "address": "Mauritius Street, Addis Ababa",
+      "phone": "",
+      "hours": "Mo-Fr 08:00-17:00",
+      "lat": 8.97153,
+      "lng": 38.75019,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/6942568786"
+    },
+    {
+      "slug": "nifas-silk-woreda-9-health-center-8919879217",
+      "name": "Nifas Silk Woreda 9 Health Center",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 8.963235,
+      "lng": 38.764352,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/8919879217"
+    },
+    {
+      "slug": "nordic-medical-centre-379705567",
+      "name": "Nordic Medical Centre",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "8901;+251 929 105 653",
+      "hours": "Mo-Fr 08:00-18:00;Sa 08:00-15:00;24/7 \"for emergencies\"",
+      "lat": 8.984473,
+      "lng": 38.777964,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap way/379705567"
+    },
+    {
+      "slug": "oia-india-eye-care-centre-7132478402",
+      "name": "OIA India Eye Care Centre",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 9.018049,
+      "lng": 38.75703,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/7132478402"
+    },
+    {
+      "slug": "paster-788575457",
+      "name": "Paster",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 9.046784,
+      "lng": 38.730809,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap way/788575457"
+    },
+    {
+      "slug": "pioneer-diagnostic-center-7846652985",
+      "name": "Pioneer Diagnostic Center",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 8.989602,
+      "lng": 38.784747,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/7846652985"
+    },
+    {
+      "slug": "radiology-unit-5720719122",
+      "name": "Radiology Unit",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 9.019603,
+      "lng": 38.749902,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/5720719122"
+    },
+    {
+      "slug": "rhehum-international-medicine-clinic-13997099513",
+      "name": "Rhehum International Medicine Clinic",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 8.995029,
+      "lng": 38.753894,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/13997099513"
+    },
+    {
+      "slug": "samba-nekerssa-hospital-49870454",
+      "name": "Samba Nekerssa Hospital",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 9.039433,
+      "lng": 38.722349,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap way/49870454"
+    },
+    {
+      "slug": "sante-medical-center-10855786606",
+      "name": "Sante Medical Center",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 8.9912,
+      "lng": 38.755309,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/10855786606"
+    },
+    {
+      "slug": "selihom-clinic-800904452",
+      "name": "Selihom Clinic",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 8.938069,
+      "lng": 38.746886,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/800904452"
+    },
+    {
+      "slug": "semah-mch-speciality-clinic-5542449923",
+      "name": "Semah MCH Speciality Clinic",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 9.009189,
+      "lng": 38.783898,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/5542449923"
+    },
+    {
+      "slug": "senay-medical-center-470321671",
+      "name": "Senay Medical Center",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 8.989218,
+      "lng": 38.759846,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/470321671"
+    },
+    {
+      "slug": "seyoum-special-eye-clinic-4306074591",
+      "name": "Seyoum Special Eye Clinic",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 9.003594,
+      "lng": 38.815763,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/4306074591"
+    },
+    {
+      "slug": "seyoum-special-eye-clinic-plc-4902307125",
+      "name": "Seyoum Special Eye Clinic Plc ስየዩም ልዩ የዓይን ክሊኒክ",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 8.991196,
+      "lng": 38.784111,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/4902307125"
+    },
+    {
+      "slug": "sholla-ber-medium-clinic-9985273019",
+      "name": "Sholla Ber Medium Clinic",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "+251913234445",
+      "hours": "",
+      "lat": 9.022004,
+      "lng": 38.793855,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/9985273019"
+    },
+    {
+      "slug": "signum-vitae-eye-clinic-52986370",
+      "name": "Signum Vitae Eye Clinic",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 9.022525,
+      "lng": 38.782049,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap way/52986370"
+    },
+    {
+      "slug": "sitota-204771914",
+      "name": "Sitota",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 8.997711,
+      "lng": 38.718329,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap way/204771914"
+    },
+    {
+      "slug": "sitot-health-center-for-mental-care-6023260810",
+      "name": "Sitot” Health Center for Mental Care",
+      "category": "health",
+      "address": "Ring Road, Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 8.995243,
+      "lng": 38.717738,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/6023260810"
+    },
+    {
+      "slug": "st-petros-specialized-tb-hospital-456382051",
+      "name": "St Petros Specialized TB Hospital",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 9.07444,
+      "lng": 38.757305,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap way/456382051"
+    },
+    {
+      "slug": "st-urael-clinc-703166611",
+      "name": "St Urael Clinc",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 8.988501,
+      "lng": 38.777132,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap way/703166611"
+    },
+    {
+      "slug": "st-gebriel-general-hospital-787549771",
+      "name": "St'gebriel General Hospital",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "+251116613622",
+      "hours": "",
+      "lat": 9.009903,
+      "lng": 38.788812,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap way/787549771"
+    },
+    {
+      "slug": "st-yared-general-hospital-6855641985",
+      "name": "St. Yared general hospital ቅዱስ ያሬድ አጠቃላይ ሆስፒታል",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 9.019098,
+      "lng": 38.809959,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/6855641985"
+    },
+    {
+      "slug": "st-paul-hospital-49870467",
+      "name": "St.Paul Hospital",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "+251112750125",
+      "hours": "",
+      "lat": 9.047832,
+      "lng": 38.728082,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap way/49870467"
+    },
+    {
+      "slug": "suisse-clinic-4737660622",
+      "name": "Suisse Clinic",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "+251921787120",
+      "hours": "",
+      "lat": 8.991397,
+      "lng": 38.752796,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/4737660622"
+    },
+    {
+      "slug": "swift-healing-clinic-6814021301",
+      "name": "Swift Healing Clinic",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 8.950132,
+      "lng": 38.71799,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/6814021301"
+    },
+    {
+      "slug": "tabor-medium-clinic-3207352242",
+      "name": "Tabor Medium Clinic",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 8.95197,
+      "lng": 38.760362,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/3207352242"
+    },
+    {
+      "slug": "teklehaimanot-general-hospital-158326872",
+      "name": "Teklehaimanot General Hospital",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 9.031364,
+      "lng": 38.746668,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap way/158326872"
+    },
+    {
+      "slug": "tesfalidet-medium-clinic-710569466",
+      "name": "Tesfalidet Medium Clinic",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 9.072618,
+      "lng": 38.900308,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap way/710569466"
+    },
+    {
+      "slug": "tesfamariam-medium-clinic-6627794300",
+      "name": "Tesfamariam Medium Clinic",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "+251116461857,+251911682762,+251118687203",
+      "hours": "",
+      "lat": 9.024352,
+      "lng": 38.797585,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/6627794300"
+    },
+    {
+      "slug": "the-lion-s-den-resort-the-lion-s-den-resort-787549761",
+      "name": "The Lion’s Den resort",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "+251115547734/35/36",
+      "hours": "",
+      "lat": 9.004221,
+      "lng": 38.763935,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap way/787549761"
+    },
+    {
+      "slug": "tibeb-bekechene-health-center-788575454",
+      "name": "Tibeb Bekechene Health center",
+      "category": "health",
+      "address": "medaniyalem to kechene, Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 9.059438,
+      "lng": 38.752872,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap way/788575454"
+    },
+    {
+      "slug": "tikur-anbessa-hospital-oncology-center-788575483",
+      "name": "Tikur Anbessa Hospital Oncology Center",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 9.015232,
+      "lng": 38.742914,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap way/788575483"
+    },
+    {
+      "slug": "twice-clinic-7404728685",
+      "name": "Twice clinic",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 8.952888,
+      "lng": 38.789719,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/7404728685"
+    },
+    {
+      "slug": "tzna-hospital-787549816",
+      "name": "TZNA Hospital",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 8.995256,
+      "lng": 38.715694,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap way/787549816"
+    },
+    {
+      "slug": "un-field-hospital-addis-ababa-7782612486",
+      "name": "UN Field Hospital - Addis Ababa",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 8.965639,
+      "lng": 38.788068,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/7782612486"
+    },
+    {
+      "slug": "vaccination-centre-6178641485",
+      "name": "Vaccination Centre",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 9.020792,
+      "lng": 38.748827,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/6178641485"
+    },
+    {
+      "slug": "wabe-shebelle-clinic-787549764",
+      "name": "Wabe Shebelle Clinic",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "+251 (0) 115525330/+251 (0) 912011914",
+      "hours": "",
+      "lat": 9.003857,
+      "lng": 38.74198,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap way/787549764"
+    },
+    {
+      "slug": "wagga-eye-center-6136275485",
+      "name": "WAGGA Eye Center",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "+251944123456",
+      "hours": "",
+      "lat": 8.984186,
+      "lng": 38.766056,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/6136275485"
+    },
+    {
+      "slug": "washington-medical-center-4887293724",
+      "name": "Washington Medical center",
+      "category": "health",
+      "address": "Bole, infront of Rwanda Embassy, Addis Ababa",
+      "phone": "+251116635969",
+      "hours": "",
+      "lat": 8.98833,
+      "lng": 38.776589,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/4887293724"
+    },
+    {
+      "slug": "wereda-10-health-centre-10197937717",
+      "name": "Wereda 10 Health Centre",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 9.042444,
+      "lng": 38.82185,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/10197937717"
+    },
+    {
+      "slug": "wereda-12-health-center-717495697",
+      "name": "Wereda 12 Health Center",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 8.95351,
+      "lng": 38.782467,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap way/717495697"
+    },
+    {
+      "slug": "wereda-9-clinic-788575482",
+      "name": "wereda 9 clinic",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 9.031418,
+      "lng": 38.829802,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap way/788575482"
+    },
+    {
+      "slug": "wisdom-dental-clinic-6329251387",
+      "name": "wisdom dental clinic",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "+251 91 188 1961",
+      "hours": "",
+      "lat": 9.005713,
+      "lng": 38.789562,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/6329251387"
+    },
+    {
+      "slug": "woreda-09-health-center-8571946118",
+      "name": "Woreda 09 Health Center",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 8.998743,
+      "lng": 38.716281,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/8571946118"
+    },
+    {
+      "slug": "woreda-13-health-center-8518249418",
+      "name": "Woreda 13 Health Center",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 9.038232,
+      "lng": 38.877037,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/8518249418"
+    },
+    {
+      "slug": "wudasie-6403567192",
+      "name": "Wudasie",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 9.026735,
+      "lng": 38.757513,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/6403567192"
+    },
+    {
+      "slug": "yanet-hospital-13279097104",
+      "name": "Yanet Hospital",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 9.020894,
+      "lng": 38.874592,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/13279097104"
+    },
+    {
+      "slug": "ye-lemma-internal-medicine-pediatrics-specialty--8625139117",
+      "name": "Ye-Lemma Internal Medicine & Pediatrics Specialty Clinic",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 9.041389,
+      "lng": 38.765886,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/8625139117"
+    },
+    {
+      "slug": "yehuleshet-referral-hospital-5671866221",
+      "name": "yehuleshet referral hospital",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 9.027712,
+      "lng": 38.751271,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/5671866221"
+    },
+    {
+      "slug": "yehuleshet-speciality-clinic-10664995505",
+      "name": "Yehuleshet Speciality Clinic",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 9.012967,
+      "lng": 38.738747,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/10664995505"
+    },
+    {
+      "slug": "yerer-hospital-787549793",
+      "name": "YERER HOSPITAL",
+      "category": "health",
+      "address": "Road to Gergi Giorgis, Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 8.992374,
+      "lng": 38.829011,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap way/787549793"
+    },
+    {
+      "slug": "yordanos-hospital-orthopaedic-200605646",
+      "name": "Yordanos Hospital (Orthopaedic)",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 9.023847,
+      "lng": 38.747288,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap way/200605646"
+    },
+    {
+      "slug": "zembaba-hospital-150794990",
+      "name": "Zembaba Hospital",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "+251 (0) 11 442 46 80/81/82",
+      "hours": "",
+      "lat": 8.979661,
+      "lng": 38.761928,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap way/150794990"
+    },
+    {
+      "slug": "zenbaba-general-hospital-4524357790",
+      "name": "Zenbaba General Hospital",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "+251114431993",
+      "hours": "",
+      "lat": 8.955254,
+      "lng": 38.764883,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/4524357790"
+    },
+    {
+      "slug": "zinna-aesthetics-and-anti-aging-clinic-5404801431",
+      "name": "Zinna aesthetics and anti aging clinic",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 9.000733,
+      "lng": 38.781447,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/5404801431"
+    },
+    {
+      "slug": "zoya-clinic-788575443",
+      "name": "Zoya clinic",
+      "category": "health",
+      "address": "Russia Av, Addis Ababa",
+      "phone": "+251111225172",
+      "hours": "Mo-Fr 08:00-12:00, 13:00-17:00",
+      "lat": 9.041709,
+      "lng": 38.766085,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap way/788575443"
+    },
+    {
+      "slug": "osm-7340474485",
+      "name": "ቅ/ጴጥሮስ ሆስፒታል (የመንግስት)",
+      "category": "health",
+      "address": "Intoto Road, Addis Ababa",
+      "phone": "",
+      "hours": "24/7",
+      "lat": 9.07452,
+      "lng": 38.758661,
+      "open24h": true,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/7340474485"
+    },
+    {
+      "slug": "international-clinical-laburatory-6203078986",
+      "name": "ኢንተርናሽናል ክሊኒካል ላቡራቶሪ International Clinical Laburatory",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "0118400858",
+      "hours": "",
+      "lat": 9.048596,
+      "lng": 38.737991,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/6203078986"
+    },
+    {
+      "slug": "osm-5225074922",
+      "name": "ጀሞ",
+      "category": "health",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 8.99832,
+      "lng": 38.679953,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/5225074922"
+    },
+    {
+      "slug": "abinet-area-police-station-5980747991",
+      "name": "Abinet Area Police station",
+      "category": "police",
+      "address": "Bekele Weya Street, Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 9.020908,
+      "lng": 38.735212,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/5980747991"
+    },
+    {
+      "slug": "addisu-gebeya-area-police-634309453",
+      "name": "Addisu Gebeya Area Police | አዲሱ ገበያ አካባቢ ፖሊስ",
+      "category": "police",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 9.057157,
+      "lng": 38.740055,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/634309453"
+    },
+    {
+      "slug": "addisu-mikael-area-police-791387619",
+      "name": "Addisu Mikael Area Police",
+      "category": "police",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 9.041223,
+      "lng": 38.73048,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/791387619"
+    },
+    {
+      "slug": "akaki-kality-police-846950810",
+      "name": "Akaki Kality Police",
+      "category": "police",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 8.896138,
+      "lng": 38.771286,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/846950810"
+    },
+    {
+      "slug": "akaki-kality-sub-city-police-846950799",
+      "name": "Akaki kality Sub City Police",
+      "category": "police",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 8.909289,
+      "lng": 38.764916,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/846950799"
+    },
+    {
+      "slug": "akaki-kality-trafic-police-6207066585",
+      "name": "Akaki kality Trafic police",
+      "category": "police",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 8.920681,
+      "lng": 38.76916,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/6207066585"
+    },
+    {
+      "slug": "bgi-area-community-policing-office-1674569373",
+      "name": "BGI area community policing office",
+      "category": "police",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 9.012634,
+      "lng": 38.741245,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/1674569373"
+    },
+    {
+      "slug": "bole-area-police-station-8937372818",
+      "name": "Bole area Police station",
+      "category": "police",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 9.005963,
+      "lng": 38.805935,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/8937372818"
+    },
+    {
+      "slug": "bole-s-city-police-department-1435265680",
+      "name": "Bole S/City Police Department",
+      "category": "police",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 9.009179,
+      "lng": 38.773706,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/1435265680"
+    },
+    {
+      "slug": "bulbula-police-station-6301491088",
+      "name": "Bulbula Police Station",
+      "category": "police",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 8.953377,
+      "lng": 38.782975,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/6301491088"
+    },
+    {
+      "slug": "community-policing-center-13997099529",
+      "name": "Community Policing Center",
+      "category": "police",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 9.002942,
+      "lng": 38.756571,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/13997099529"
+    },
+    {
+      "slug": "dembel-area-police-651579675",
+      "name": "Dembel Area Police",
+      "category": "police",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 9.001855,
+      "lng": 38.766296,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/651579675"
+    },
+    {
+      "slug": "f-d-r-e-federal-police-commission-crime-investig-51078455",
+      "name": "F.D.R.E FEDERAL POLICE COMMISSION CRIME INVESTIGATION BUREAU",
+      "category": "police",
+      "address": "Addis Ababa",
+      "phone": "+251115515711",
+      "hours": "",
+      "lat": 9.011174,
+      "lng": 38.770049,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap way/51078455"
+    },
+    {
+      "slug": "fana-houses-4581265398",
+      "name": "Fana Houses",
+      "category": "police",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 8.959933,
+      "lng": 38.7672,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/4581265398"
+    },
+    {
+      "slug": "federal-police-interpol-6050674988",
+      "name": "Federal Police & Interpol",
+      "category": "police",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 9.021733,
+      "lng": 38.750202,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/6050674988"
+    },
+    {
+      "slug": "federal-police-commission-crime-prevention-7179557286",
+      "name": "Federal Police Commission Crime Prevention",
+      "category": "police",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 9.016381,
+      "lng": 38.745742,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/7179557286"
+    },
+    {
+      "slug": "federal-police-division-43040123",
+      "name": "Federal Police Division",
+      "category": "police",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 9.053885,
+      "lng": 38.763368,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap way/43040123"
+    },
+    {
+      "slug": "federal-police-hq-50833563",
+      "name": "Federal Police HQ",
+      "category": "police",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 9.00976,
+      "lng": 38.74346,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap way/50833563"
+    },
+    {
+      "slug": "ferensay-police-station-673864060",
+      "name": "Ferensay Police Station",
+      "category": "police",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "24/7",
+      "lat": 9.057777,
+      "lng": 38.772551,
+      "open24h": true,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap way/673864060"
+    },
+    {
+      "slug": "gerji-police-station-787146602",
+      "name": "Gerji Police Station",
+      "category": "police",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 8.996801,
+      "lng": 38.808034,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/787146602"
+    },
+    {
+      "slug": "goro-area-police-station-8631008417",
+      "name": "Goro area Police station",
+      "category": "police",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 8.995861,
+      "lng": 38.828035,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/8631008417"
+    },
+    {
+      "slug": "gotera-traffic-police-station-8672238620",
+      "name": "Gotera traffic police station",
+      "category": "police",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 8.981155,
+      "lng": 38.755238,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/8672238620"
+    },
+    {
+      "slug": "house-4512308592",
+      "name": "House",
+      "category": "police",
+      "address": "KK_07_2399 St., Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 9.012551,
+      "lng": 38.692413,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/4512308592"
+    },
+    {
+      "slug": "jemo-police-4666716089",
+      "name": "Jemo police",
+      "category": "police",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 8.960157,
+      "lng": 38.713853,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/4666716089"
+    },
+    {
+      "slug": "kality-prison-center-8651300418",
+      "name": "Kality Prison Center",
+      "category": "police",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 8.913851,
+      "lng": 38.764048,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/8651300418"
+    },
+    {
+      "slug": "kazanchiz-area-police-651580437",
+      "name": "Kazanchiz Area Police",
+      "category": "police",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 9.01314,
+      "lng": 38.774208,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/651580437"
+    },
+    {
+      "slug": "kera-area-police-677510148",
+      "name": "Kera Area Police",
+      "category": "police",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 8.986531,
+      "lng": 38.748991,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/677510148"
+    },
+    {
+      "slug": "lancha-area-police-677510169",
+      "name": "Lancha Area Police",
+      "category": "police",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 8.990074,
+      "lng": 38.760694,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/677510169"
+    },
+    {
+      "slug": "lideta-sub-city-community-police-station-6738259907",
+      "name": "Lideta Sub City Community police station",
+      "category": "police",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 9.018685,
+      "lng": 38.746255,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/6738259907"
+    },
+    {
+      "slug": "medhanialem-area-police-633639575",
+      "name": "Medhanialem Area Police",
+      "category": "police",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 9.050635,
+      "lng": 38.725766,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/633639575"
+    },
+    {
+      "slug": "meri-police-station-7335408485",
+      "name": "Meri police station",
+      "category": "police",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 9.017277,
+      "lng": 38.860025,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/7335408485"
+    },
+    {
+      "slug": "mesalemia-area-police-633638962",
+      "name": "Mesalemia Area Police",
+      "category": "police",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 9.032998,
+      "lng": 38.725494,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/633638962"
+    },
+    {
+      "slug": "nefas-silk-lafto-police-station-8672243717",
+      "name": "Nefas silk lafto Police station",
+      "category": "police",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 8.945611,
+      "lng": 38.741668,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/8672243717"
+    },
+    {
+      "slug": "nifas-silk-lafto-sub-city-police-677510142",
+      "name": "Nifas Silk Lafto Sub City Police",
+      "category": "police",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 8.980879,
+      "lng": 38.754852,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/677510142"
+    },
+    {
+      "slug": "piassa-arada-polis-station-732448091",
+      "name": "Piassa arada polis station",
+      "category": "police",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 9.031054,
+      "lng": 38.754817,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/732448091"
+    },
+    {
+      "slug": "pickock-police-manja-7985513493",
+      "name": "Pickock police manja",
+      "category": "police",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 8.911823,
+      "lng": 38.763307,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/7985513493"
+    },
+    {
+      "slug": "police-commission-49991068",
+      "name": "Police Commission",
+      "category": "police",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 9.041895,
+      "lng": 38.750598,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap way/49991068"
+    },
+    {
+      "slug": "police-station-752801319",
+      "name": "Police Station",
+      "category": "police",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 9.012117,
+      "lng": 38.781129,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/752801319"
+    },
+    {
+      "slug": "quwasmeda-area-police-791387528",
+      "name": "Quwasmeda Area Police",
+      "category": "police",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 9.034724,
+      "lng": 38.727954,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/791387528"
+    },
+    {
+      "slug": "saris-area-police-849597028",
+      "name": "Saris Area Police",
+      "category": "police",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 8.955301,
+      "lng": 38.76347,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/849597028"
+    },
+    {
+      "slug": "sefera-police-station-gerare-10240048411",
+      "name": "sefera police station gerare",
+      "category": "police",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 8.919651,
+      "lng": 38.732555,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/10240048411"
+    },
+    {
+      "slug": "smart-police-station-1558923602",
+      "name": "Smart police station",
+      "category": "police",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 8.99297,
+      "lng": 38.777828,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap way/1558923602"
+    },
+    {
+      "slug": "yeka-sub-city-community-police-service-station-4735486123",
+      "name": "Yeka Sub City Community Police Service Station",
+      "category": "police",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 9.023088,
+      "lng": 38.780564,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/4735486123"
+    },
+    {
+      "slug": "yohannes-area-police-634309246",
+      "name": "Yohannes Area Police",
+      "category": "police",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 9.045731,
+      "lng": 38.74363,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/634309246"
+    },
+    {
+      "slug": "lemi-kura-sub-city-police-station-10657567386",
+      "name": "ለሚ ኩራ ክፍለ ከተማ ፖሊስ መምሪያ/ Lemi Kura Sub-city Police Station",
+      "category": "police",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 9.027103,
+      "lng": 38.878175,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/10657567386"
+    },
+    {
+      "slug": "station-10240043713",
+      "name": "ግራር ፓሊስ station",
+      "category": "police",
+      "address": "Addis Ababa",
+      "phone": "",
+      "hours": "",
+      "lat": 8.927899,
+      "lng": 38.735019,
+      "open24h": false,
+      "languages": [
+        "am"
+      ],
+      "verified": false,
+      "needsCheck": [
+        "name",
+        "phone",
+        "hours",
+        "still open"
+      ],
+      "source": "OpenStreetMap node/10240043713"
+    }
+  ]
+}

@@ -40,7 +40,9 @@ function getServerSnapshot(): ThemePref {
   return 'system';
 }
 
-export function ThemeToggle() {
+const DEFAULT_LABELS = { label: 'Colour theme', light: 'Light', dark: 'Dark', auto: 'Auto' };
+
+export function ThemeToggle({ t = DEFAULT_LABELS }: { t?: { label: string; light: string; dark: string; auto: string } }) {
   const pref = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 
   useEffect(() => {
@@ -62,15 +64,15 @@ export function ThemeToggle() {
   };
 
   const options: Array<{ id: ThemePref; label: string; Icon: typeof Sun }> = [
-    { id: 'light', label: 'Light', Icon: Sun },
-    { id: 'dark', label: 'Dark', Icon: Moon },
-    { id: 'system', label: 'Auto', Icon: Monitor },
+    { id: 'light', label: t.light, Icon: Sun },
+    { id: 'dark', label: t.dark, Icon: Moon },
+    { id: 'system', label: t.auto, Icon: Monitor },
   ];
 
   return (
     <div
       role="group"
-      aria-label="Color theme"
+      aria-label={t.label}
       className="inline-flex items-center gap-1 rounded-full border border-line bg-surface-muted p-1"
     >
       {options.map(({ id, label, Icon }) => {
