@@ -90,6 +90,7 @@ export function DeleteAccount({ t }: { t: Dictionary['account'] }) {
       setError(true);
       return;
     }
+    await fetch('/api/staff-2fa', { method: 'DELETE' }).catch(() => undefined);
     await createClient().auth.signOut();
     router.replace('/');
     router.refresh();

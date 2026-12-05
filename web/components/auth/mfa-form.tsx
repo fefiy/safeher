@@ -1,113 +1,109 @@
 'use client';
 
-import { useEffect, useState } from 'react';
-import type { SupabaseClient } from '@supabase/supabase-js';
-import { KeyRound, Loader2 } from 'lucide-react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { Loader2, Mail } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { MFA_API } from '@/lib/mfa';
 
 export const MFA_TEXT = {
-  enrollTitle: 'Set up two-step sign-in',
-  enrollLead:
-    'Staff accounts can open survivor cases, so a password alone is not enough. Scan this code with an authenticator app (Google Authenticator, Microsoft Authenticator, Aegis…), then type the 6-digit code it shows.',
-  secretLabel: 'Can’t scan? Type this key instead:',
-  verifyTitle: 'Enter your authenticator code',
-  verifyLead: 'Open your authenticator app and type the 6-digit code for SafeHer.',
+  title: 'Check your email',
+  lead: 'Staff accounts can open survivor cases, so we also check your email. We sent a 6-digit code to your work email address. It can take a minute to arrive.',
   codeLabel: '6-digit code',
   submit: 'Verify',
   busy: 'Checking…',
+  resend: 'Send a new code',
+  resendIn: (s: number) => `Send a new code in ${s}s`,
+  sending: 'Sending the code…',
+  devHint: 'Development: the code 000000 always works.',
   wrong: 'That code is not correct or has expired. Try the newest code.',
-  failed: 'Could not set up two-step sign-in. Check your connection and try again.',
+  tooMany: 'Too many tries. Wait a few minutes, then send a new code.',
+  failed: 'Could not send the code. Check your connection and try again.',
 };
 
-type Step =
-  | { kind: 'loading' }
-  | { kind: 'enroll'; factorId: string; qr: string; secret: string }
-  | { kind: 'verify'; factorId: string }
-  | { kind: 'error' };
+const RESEND_SECONDS = 60;
 
 /**
- * TOTP two-step sign-in with Supabase Auth MFA. Enrols an authenticator the first time,
- * then asks for a code. Calls onDone once the session is at aal2.
+ * Second sign-in step for staff: a 6-digit code emailed by Supabase Auth.
+ * `getToken` is for the dashboard (bearer token); the website uses its cookie session.
  */
-export function MfaForm({ client, onDone }: { client: SupabaseClient; onDone: () => void }) {
-  const [step, setStep] = useState<Step>({ kind: 'loading' });
+export function MfaForm({ getToken, onDone }: { getToken?: () => Promise<string | null>; onDone: () => void }) {
   const [code, setCode] = useState('');
+  const [sending, setSending] = useState(true);
   const [busy, setBusy] = useState(false);
+  const [dev, setDev] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [wait, setWait] = useState(0);
+  const sentOnce = useRef(false);
+
+  const call = useCallback(
+    async (body: object) => {
+      const token = getToken ? await getToken() : null;
+      return fetch(MFA_API, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: `Bearer ${token}` } : {}) },
+        body: JSON.stringify(body),
+        cache: 'no-store',
+      });
+    },
+    [getToken],
+  );
+
+  const send = useCallback(async () => {
+    setSending(true);
+    setError(null);
+    try {
+      const res = await call({ action: 'send' });
+      const data = (await res.json().catch(() => ({}))) as { dev?: boolean };
+      if (!res.ok) setError(res.status === 429 ? MFA_TEXT.tooMany : MFA_TEXT.failed);
+      setDev(!!data.dev);
+      setWait(RESEND_SECONDS);
+    } catch {
+      setError(MFA_TEXT.failed);
+    } finally {
+      setSending(false);
+    }
+  }, [call]);
+
+  // Send the first code once when the step opens.
+  useEffect(() => {
+    if (sentOnce.current) return;
+    sentOnce.current = true;
+    void send();
+  }, [send]);
 
   useEffect(() => {
-    let alive = true;
-    (async () => {
-      const { data, error: listError } = await client.auth.mfa.listFactors();
-      if (listError) throw listError;
-      const verified = data.totp.find((f) => f.status === 'verified');
-      if (verified) {
-        if (alive) setStep({ kind: 'verify', factorId: verified.id });
-        return;
-      }
-      // Remove half-finished set-ups from earlier visits before starting a new one.
-      for (const f of data.all.filter((f) => f.factor_type === 'totp' && f.status !== 'verified')) {
-        await client.auth.mfa.unenroll({ factorId: f.id });
-      }
-      const { data: enrolled, error: enrollError } = await client.auth.mfa.enroll({
-        factorType: 'totp',
-        friendlyName: 'SafeHer staff',
-      });
-      if (enrollError) throw enrollError;
-      if (alive) setStep({ kind: 'enroll', factorId: enrolled.id, qr: enrolled.totp.qr_code, secret: enrolled.totp.secret });
-    })().catch(() => alive && setStep({ kind: 'error' }));
-    return () => {
-      alive = false;
-    };
-  }, [client]);
+    if (wait <= 0) return;
+    const t = setTimeout(() => setWait((w) => w - 1), 1000);
+    return () => clearTimeout(t);
+  }, [wait]);
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
-    if (step.kind !== 'enroll' && step.kind !== 'verify') return;
     setBusy(true);
     setError(null);
-    const { error: verifyError } = await client.auth.mfa.challengeAndVerify({ factorId: step.factorId, code: code.trim() });
-    if (verifyError) {
-      setBusy(false);
-      setError(MFA_TEXT.wrong);
-      return;
+    try {
+      const res = await call({ action: 'verify', code });
+      if (res.ok) {
+        onDone();
+        return;
+      }
+      setError(res.status === 429 ? MFA_TEXT.tooMany : MFA_TEXT.wrong);
+    } catch {
+      setError(MFA_TEXT.failed);
     }
-    onDone();
-  }
-
-  if (step.kind === 'loading') {
-    return (
-      <div className="grid place-items-center py-8" aria-busy="true">
-        <Loader2 className="h-6 w-6 animate-spin text-ink-muted" aria-label="Loading" />
-      </div>
-    );
-  }
-  if (step.kind === 'error') {
-    return (
-      <p role="alert" className="rounded-2xl bg-sos-soft px-3 py-2 text-sm text-sos">
-        {MFA_TEXT.failed}
-      </p>
-    );
+    setBusy(false);
   }
 
   return (
     <form onSubmit={submit} className="space-y-4" noValidate>
       <div>
         <h2 className="flex items-center gap-2 font-semibold text-ink">
-          <KeyRound className="h-4 w-4" aria-hidden="true" />
-          {step.kind === 'enroll' ? MFA_TEXT.enrollTitle : MFA_TEXT.verifyTitle}
+          <Mail className="h-4 w-4" aria-hidden="true" />
+          {MFA_TEXT.title}
         </h2>
-        <p className="mt-1 text-sm text-ink-muted">{step.kind === 'enroll' ? MFA_TEXT.enrollLead : MFA_TEXT.verifyLead}</p>
+        <p className="mt-1 text-sm text-ink-muted">{MFA_TEXT.lead}</p>
+        {dev && <p className="mt-2 rounded-xl bg-lavender-soft px-3 py-1.5 text-xs text-ink">{MFA_TEXT.devHint}</p>}
       </div>
-      {step.kind === 'enroll' && (
-        <div className="space-y-2">
-          {/* Supabase returns the QR code as an SVG data URL. */}
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={step.qr} alt="QR code for your authenticator app" className="mx-auto h-44 w-44 rounded-2xl bg-white p-2" />
-          <p className="text-xs text-ink-muted">{MFA_TEXT.secretLabel}</p>
-          <code className="block break-all rounded-xl bg-surface-muted px-3 py-2 font-mono text-xs text-ink">{step.secret}</code>
-        </div>
-      )}
       <label className="block">
         <span className="mb-1.5 block text-xs font-semibold text-ink-muted">{MFA_TEXT.codeLabel}</span>
         <input
@@ -129,6 +125,15 @@ export function MfaForm({ client, onDone }: { client: SupabaseClient; onDone: ()
       <Button type="submit" size="lg" className="w-full" disabled={busy || code.length !== 6}>
         {busy ? MFA_TEXT.busy : MFA_TEXT.submit}
       </Button>
+      <button
+        type="button"
+        onClick={() => void send()}
+        disabled={sending || wait > 0}
+        className="flex min-h-11 w-full items-center justify-center gap-2 text-sm font-medium text-brand disabled:text-ink-muted"
+      >
+        {sending && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
+        {sending ? MFA_TEXT.sending : wait > 0 ? MFA_TEXT.resendIn(wait) : MFA_TEXT.resend}
+      </button>
     </form>
   );
 }

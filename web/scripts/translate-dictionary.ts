@@ -118,6 +118,9 @@ function setPath(root: Record<string, unknown>, p: (string | number)[], value: s
   });
 }
 const needsTranslation = (s: string) => /[A-Za-z]{2}/.test(s) && !/^https?:\/\//.test(s);
+/** Links and ids, not words: copied as they are, so lists stay complete (e.g. journey links). */
+const CODE_KEYS = new Set(['key', 'href', 'id', 'slug']);
+const isCode = (l: Leaf) => CODE_KEYS.has(String(l.path[l.path.length - 1])) || /^\/[a-z0-9/_-]*$/i.test(l.text);
 
 async function main() {
   const langs = process.argv.slice(2).filter((a) => !a.startsWith('--')) as Lang[];
@@ -145,6 +148,10 @@ async function main() {
       const handWritten = humanLeaves.get(key);
       if (handWritten) continue; // kept in dictionaries.ts
       const inScope = !only || only.includes(String(l.path[0]));
+      if (isCode(l)) {
+        setPath(out, l.path, l.text);
+        continue;
+      }
       if (!needsTranslation(l.text)) continue;
       if (prevLeaves.has(key) && !inScope) setPath(out, l.path, prevLeaves.get(key)!);
       else if (prevLeaves.has(key) && !only) setPath(out, l.path, prevLeaves.get(key)!);
@@ -154,7 +161,9 @@ async function main() {
     const done = await translateAll(lang, todo.map((l) => l.text));
     let missing = 0;
     todo.forEach((l, i) => (done[i] ? setPath(out, l.path, done[i]!) : missing++));
-    writeFileSync(file, JSON.stringify(out, null, 2) + '\n');
+    // Keep the file's existing line endings (the repo stores these files with CRLF).
+    const eol = existsSync(file) && readFileSync(file, 'utf8').includes('\r\n') ? '\r\n' : '\n';
+    writeFileSync(file, (JSON.stringify(out, null, 2) + '\n').replace(/\n/g, eol));
     console.log(`${lang}: wrote ${path.relative(process.cwd(), file)} (${missing} left in English)`);
 
     // Know your rights topics (legal text: draft, needs the legal partner AND a native speaker).

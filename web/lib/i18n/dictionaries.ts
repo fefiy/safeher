@@ -215,6 +215,9 @@ const en = {
     errorNotConfirmed: 'Please confirm your email first, using the link we sent you.',
     errorShortPassword: 'Your password must be at least 8 characters.',
     errorName: 'Please enter your name.',
+    errorEmail: 'Please enter a valid email address.',
+    errorExists: 'An account with this email already exists. Log in instead, or reset your password.',
+    errorTooMany: 'Too many tries in a short time. Please wait a few minutes and try again.',
     errorAdult: 'Please confirm you are 18 or older, or see the help for under-18s.',
     under18Link: 'I am under 18',
   },
@@ -911,8 +914,18 @@ function merge<T>(base: T, override: DeepPartial<T> | undefined): T {
   const out: Record<string, unknown> = { ...(base as Record<string, unknown>) };
   for (const [key, value] of Object.entries(override)) {
     const baseValue = (base as Record<string, unknown>)[key];
+    if (Array.isArray(value) && Array.isArray(baseValue)) {
+      // Lists of objects (e.g. journey phases) merge item by item, so a draft that is
+      // missing a link or id keeps the English one instead of breaking the page.
+      out[key] = baseValue.map((item, i) =>
+        item && typeof item === 'object' && value[i] && typeof value[i] === 'object'
+          ? merge(item, value[i] as DeepPartial<typeof item>)
+          : (value[i] ?? item),
+      );
+      continue;
+    }
     out[key] =
-      value && typeof value === 'object' && !Array.isArray(value) && baseValue && typeof baseValue === 'object'
+      value && typeof value === 'object' && baseValue && typeof baseValue === 'object'
         ? merge(baseValue, value as DeepPartial<typeof baseValue>)
         : value;
   }

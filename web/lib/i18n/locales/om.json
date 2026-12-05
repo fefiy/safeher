@@ -1,314 +1,9 @@
 {
-  "footer": {
-    "theme": {
-      "label": "Halluu boca",
-      "light": "Ifaa",
-      "dark": "D dukkanaa'aa",
-      "auto": "Ofumaan"
-    },
-    "tagline": "SafeHer — deeggarsa icciitiin qabu, dubartootaa fi intaloota hundaaf.",
-    "privacy": "Dhuunfaatti qabachuu",
-    "terms": "Haala tajaajilichaa",
-    "emergency": "Balaa hatattamaa keessa jirtuu? Poolisiidhaa bilbilaa: 991 · Sarara gargaarsaa: 7711"
-  },
-  "auth": {
-    "email": "Email",
-    "fullName": "Maqaa guutuu",
-    "fullNameHint": "Tajaajiloota isin filattan qofatu maqaa keessan arga.",
-    "emailHint": "Email kamiyyuu, kan haaraa isin qofaa beektan dabalatee, fayyadamuu dandeessu.",
-    "password": "Jecha darbii",
-    "passwordHint": "Yoo xiqqaate qubee 8.",
-    "newPassword": "Jecha darbii haaraa",
-    "language": "Afaan filatamu",
-    "adult": "Ani waggaa 18 ykn isaa oli dha",
-    "adultHint": "Yoo waggaa 18 gadi taatan, eessatti gargaarsa nama biraa argachuu dandeessan isiniitti agarsiisna.",
-    "signupTitle": "Akaawuntii keessan uumaa",
-    "signupLead": "Akaawuntii keessan gargaarsa gaafachuu fi dhimma keessan karaa nagaa ta'een hordofuu dandeessisu.",
-    "signupButton": "Akaawuntii uumaa",
-    "haveAccount": "Akkaawuntii duraan qabduu?",
-    "loginTitle": "Seensaa",
-    "loginLead": "Gargaarsa gaafachuuf ykn dhimma keessan hordofuuf seensaa.",
-    "loginButton": "Seensaa",
-    "noAccount": "Ammatti akkaawuntiin hin jiru moo?",
-    "forgot": "Jecha iccitiiti darbitan irraanfattanii?",
-    "forgotTitle": "Jecha iccitiiti keessan deebisanii tolchaa",
-    "forgotLead": "Jecha iccitiiti haaraa filachuuf geessituu imeelii keessaniif ni ergina. Imeelichi kaayyoo SafeHer hin eeru.",
-    "forgotButton": "Geessituu deebisanii tolchuuf ergadhaa",
-    "forgotSent": "Imeelii kanaaf akkaawuntiin yoo jiraate, geessituun deebisanii tolchuuf karaarra jira.",
-    "resetTitle": "Jecha iccitiiti haaraa filadhaa",
-    "resetButton": "Jecha iccitiiti haaraa olkaa'aa",
-    "resetDone": "Jecha iccitiiti keessan jijjiirameera.",
-    "checkEmailTitle": "Imeelii keessan ilaalaatii",
-    "checkEmailBody": "Imeelii keessan mirkaneessuuf geessituu ergineerra. Uumama akkaawuntii keessani xumuruuf isa baniitii.",
-    "loading": "Maaloo eegaa...",
-    "errorGeneric": "Wanti tokko dogoggoreera. Maaloo deebi'aa yaalaa.",
-    "errorInvalid": "Imeeliin ykn jecha iccitiiti sirrii miti.",
-    "errorNotConfirmed": "Maaloo dura imeelii keessan geessituu nuti ergineen mirkaneessaa.",
-    "errorShortPassword": "Jecha iccitiiti keessan yoo xiqqaate qubee 8 ta'uu qaba.",
-    "errorName": "Maaloo maqaa keessan barreessaa.",
-    "errorAdult": "Maaloo umurii 18 ykn isaa ol ta'uu keessan mirkaneessaa, ykn warra umurii 18 gadii jiraniif gargaarsa ilaalaa.",
-    "under18Link": "Ani umurii 18 gadi anoo"
-  },
-  "myCases": {
-    "detail": {
-      "logRow": "{org} ({role})",
-      "events": {
-        "referral_status": "{need}: {status}",
-        "case_created": "Gargaarsa gaafattaniittu",
-        "case_linked": "Galmee kana herrega keessanitti dabaltaniittu",
-        "voice_note_added": "Sagaleen waraabame taa'eera",
-        "voice_note_deleted": "Sagalee waraabame haqurtaniittu",
-        "need_paused": "{need} gara boodaatti dabarsitaniittu",
-        "need_resumed": "{need} amma bantanitti",
-        "need_stopped": "{need} dhaabsitaniittu",
-        "need_added": "{need} dabaltaniittu",
-        "suggestion_accepted": "{need} fudhattaniittu",
-        "suggestion_declined": "{need} dideettaniittu",
-        "consent_changed": "Wanti {need} argu danda'u jijjiirtaniittu",
-        "consent_withdrawn": "Hayyama {need} fkn duubatti deebistaniittu",
-        "access_approved": "Tajaajilni tokko galmee keessan akka argu hayyamtaniittu",
-        "access_denied": "Tajaajilni tokko galmee keessan akka argu hin hayyamne",
-        "case_closed": "Galmee cufaniittu",
-        "case_reopened": "Galmee irra deebi'anii bananiittu",
-        "referral_forwarded": "{need} gara tajaajila biraatti darbeera",
-        "need_suggested": "Tajaajilni tokko {need} yaadeera",
-        "case_manager_assigned": "Hogganaan galmee galmee keessan hordofaa jira",
-        "referral_escalated": "{need} gara tajaajila banaa biraatti ergamera",
-        "other": "Odeeffannoo tajaajilarraa"
-      },
-      "back": "Dhimmoota koo",
-      "live": "Haala qabatamaan yeroo uumaman odeeffannoon haaraan asitti mul'ata.",
-      "planTitle": "Karoora keessan",
-      "planLead": "Tajaajiloonni yeroo tokkotti hojjetu. Maaliif amma, booda ykn dhiisuu akka qabdan isin murteessitu.",
-      "lastUpdate": "Fooyya'iinsi dhumaa {date}",
-      "suggestedBy": {
-        "triage": "Nagaaf eegumsa keessaniif kan yaadame",
-        "staff": "Ogeessi dhimmaa keessan isiniif kan yaade"
-      },
-      "noService": "Ogeessi dhimmaa tajaajilicha ni filata",
-      "actions": {
-        "later": "Booda",
-        "now": "Amma",
-        "off": "Dhiisi",
-        "accept": "Eeyyee, kana barbaada",
-        "decline": "Lakki, galatoomaa",
-        "confirmOff": "Gaaffii kana dhaabuu? Tajaajilichi deebitanii akka hin barbaanne ni himamaaf."
-      },
-      "statusForHer": {
-        "closed": "Dhaabameera",
-        "paused": "Booda"
-      },
-      "addTitle": "Gargaarsa dabaluu",
-      "addButton": "Dabali",
-      "addNone": "Gargaarsi gosa hundinuu karoora keessan keessa jiru.",
-      "consentTitle": "Eenyutu maal argu danda'a",
-      "consentLead": "Tajaajila tokkoon tokkoon isaanii maal argu akka danda'an jijjiiraa. Hunduma balleessuun hayyama tajaajila sanaaf qabdan ni haqa.",
-      "consentSave": "Olkaa'aa",
-      "consentSaved": "Olkaa'ameera",
-      "consentWithdrawn": "Tajaajilni kun gargaarsa akka gaafattan qofa argu danda'a.",
-      "accessTitle": "Gaaffiiwwan dhimma keessan ilaaluuf dhihaatan",
-      "accessLead": "Tajaajilli tokko dhimma keessan ilaaluuf gaafateera. Isaan kan arguu danda'an gargaarsa akkasii kanaaf waaneeyyuu eeyyamtan qofaadha.",
-      "accessFrom": "{org} dhimma keessan ilaaluuf kan gaafateef: {need}",
-      "approve": "Eeyyamaa",
-      "deny": "Hin eeyyaminaa",
-      "accessDecided": {
-        "approved": "Eeyyamameera",
-        "denied": "Hin eeyyamamne",
-        "pending": "Isin eegaa jira"
-      },
-      "logTitle": "Dhimma keessan kan bane eenyu",
-      "logEmpty": "Tajaajila irraa namni amma yoonaa dhimma keessan bane hin jiru.",
-      "unknownOrg": "Tajaajila tokko",
-      "roles": {
-        "frontline": "fuuldura teessoo",
-        "case_manager": "gaggeessaa dhimmaa",
-        "provider": "hojjetaa tajaajilaa",
-        "org_admin": "abbaa taayitaa tajaajilaa",
-        "coordinator": "qindeessaa",
-        "sysadmin": "bulchaa sirnaa",
-        "survivor": "isin"
-      },
-      "timelineTitle": "Yeroo",
-      "voiceTitle": "Sagaleen waraabaman keessan",
-      "voiceEnglish": "Ingiliffa (hiikkaa maashinaa)",
-      "voiceDelete": "Waraabbii haqaa",
-      "voiceConfirmDelete": "Waraabbii kana fi barreeffama isaa haquu? Kun duubatti deebi'uu hin danda'u.",
-      "closeTitle": "Dhimma kana cufaa",
-      "closeBody": "Gargaarsi yeroo hin barbaachisnetti dhimma kana cufaa. Yeroo barbaaddan kamittuu irra deebi'anii banuu dandeessu.",
-      "close": "Galmee cufaa",
-      "reopen": "Galmee irra deebi'anii banii",
-      "confirmClose": "Galmee kana cufuu? Tajaajiltoonni akka cufame ni argquu.",
-      "closedBanner": "Galmee kun cufameera. Yoo deebitanii gargaarsa barbaaddan irra deebi'anii banii.",
-      "error": "Sun hin milkoofne. Maaloo irra deebi'aa yaalaa."
-    },
-    "title": "Dhimmoota kiyya",
-    "lead": "Gaaffiiwwan keessan hordofaa, maal akka itti aanu fi eenyuu maal arguu akka danda'u filadhaa.",
-    "empty": "Ammayyuu dhimmi hin qabdu.",
-    "newCase": "Gargaarsa argadhaa",
-    "opened": "{date} irratti baname",
-    "open": "Banamaa dha",
-    "closed": "Cufameera",
-    "priority": {
-      "critical": "Hatattamaa",
-      "high": "Barbaachisaa",
-      "normal": "Idilee"
-    },
-    "needsCount": "Gaaffiiwwan {n}",
-    "view": "Dhimma ilaalaa",
-    "link": {
-      "title": "Tajaajilni tokko dhimma keessaniif baneeraa?",
-      "lead": "Yoo hojjetaan Buufata Tajaajila Guutuu ykn caasaa poolisii lakkoofsa dhimmaa fi koodii geessituu kennaniif, dhimmicha kana booda herrega keessanitti dabala.",
-      "caseCode": "Lakkoofsa dhimmaa",
-      "linkCode": "Koodii geessituu",
-      "submit": "Dhimmoota kiyyaaf dabalaa",
-      "notFound": "Dhimmi lakkoofsaa fi koodii geessituu sana qabu argamuu hin danda'u. Mee lameenuu irra deebiin ilaaluudhaan yaalaa.",
-      "invalid": "Lakkoofsa dhimmaa fi koodii liinkii galchaa."
-    }
-  },
-  "portal": {
-    "case": {
-      "events": {
-        "referral_status": "{need}: {status}",
-        "referral_forwarded": "{need} tajaajila biraatti dabarfameera",
-        "need_suggested": "{need} dhihaate",
-        "case_manager_assigned": "Hogganaan dhimmaa ramadameera",
-        "referral_escalated": "{need} gara tajaajila itti aanuutti ol guddateera"
-      },
-      "back": "Inbokisii",
-      "fullAccess": "Dhimma guutuu (bulchiinsa dhimmaa)",
-      "limitedAccess": "Wanta isheen tajaajila keessaniif hayyamte qofa argitu",
-      "take": "Dhimma kana fudhadhaa",
-      "taken": "Isin hogganaa dhimmaa isheeti",
-      "unassigned": "Ammayyuu hogganaan dhimmaa hin jiru",
-      "walkIn": "Dhimma kallattiin dhufe, ammaf lakkoofsa herregaatiin wal hin qabanne",
-      "inDanger": "Ammaaf qaxxisaa miti",
-      "minor": "Waggaa 18 gadi — sirna eegumsa daa'immanii hordofaa",
-      "details": "Wanta isheen qoodde",
-      "notShared": "Tajaajila keessaniif hin qoodamne",
-      "name": "Maqau",
-      "what": "Maaltu uumame",
-      "when": "Yoom",
-      "unknownTime": "Isheen hin yaadattu",
-      "injured": "Miidhaa",
-      "story": "Jecha ishiitiin",
-      "voice": "Sagalee waraabame",
-      "english": "Ingiliffa — hiika maashinaa, afaan hiikaan ilaalaa",
-      "planTitle": "Karoora",
-      "planLimited": "Kutaa karoorasaanii keessaa kan keessan qofatu mul'ata.",
-      "noService": "Tajaajilli tokkoyyuu hin filatamne",
-      "due": "{time}tti",
-      "actions": {
-        "accepted": "Fudhachuu",
-        "declined": "Diduu",
-        "contacted": "Isii qunnamneera",
-        "completed": "Xumurameera",
-        "not_reached": "Isii argachuu hin dandeenye"
-      },
-      "forward": "Gara... dabarsuu",
-      "forwardButton": "Dabarsuu",
-      "suggestTitle": "Gargaarsa dabalataa yaadaa",
-      "suggestHint": "Isheen akkaawuntii ishiirratti murteessiti. Kutaaf dhiyaachuuf battalatti ergama.",
-      "suggestButton": "Yaada dhiyeessuu",
-      "notesTitle": "Yaadannoo (dhaabbata keessan qofaaf)",
-      "notesHint": "Dhugaa fi tarkaanfii itti aanu. Dhaabbanni biroowwanis ta'e isheen yaadannoo kana hin argitu.",
-      "notePlaceholder": "Yaadannoo barreessaa…",
-      "addNote": "Hubannoo dabaluu",
-      "timeline": "Yeroo",
-      "error": "Sun hin hojjenne. Mee irra deebi'aa yaalaa."
-    },
-    "title": "Poortaalii hojjettootaa",
-    "nav": {
-      "inbox": "Sanduuqa ergaa",
-      "intake": "Galmee nama dhufeen",
-      "org": "Dhaabbata kiyya",
-      "stats": "Qindaa'ina",
-      "questions": "Gaaffilee seeraa"
-    },
-    "roleLabel": {
-      "frontline": "Fuula duraa",
-      "case_manager": "Hoggansa dhimmaa",
-      "provider": "Kennaa tajaajilaa",
-      "org_admin": "Bulchiinsa dhaabbatichaa",
-      "coordinator": "Qindeessaa",
-      "sysadmin": "Bulchiinsa sirnaa",
-      "survivor": "Kan miidhaan irra gahe"
-    },
-    "demo": {
-      "label": "Ibsa: gahee jijjiiri",
-      "switch": "Jijjiiri",
-      "note": "Ibsa qofaaf. Yoomiyyuu hojiirra hin oolu."
-    },
-    "confidential": "Iccloo. Dhimmi kamiyyuu bante galmeeffama, dhaabbati kamiin akka bante isheen argu dandeessi.",
-    "inbox": {
-      "title": "Sanduuqa ergaa",
-      "leadCases": "Dhimmoota isheen gargaarsa gaafatte, kan ariifachiisaa ta'an dura.",
-      "leadOrg": "Ergaa gara dhaabbata keessaniitti dhufe, kan ariifachiisaa ta'an dura.",
-      "empty": "Hanga ammaatti homtuu hin jiru. Dhimmoonni haaraan kallattiidhaan ni mul'atu.",
-      "coordinatorHint": "Qindeeffattoonni lakkoofsa malee dhimmoota hin argan.",
-      "openStats": "Qindaa'ina bani",
-      "due": "{time} irratti kan xumuramu",
-      "overdue": "Yeroon dabre",
-      "escalated": "Gara sadarkaa olaanaatti ol guddate",
-      "assignedToMe": "Kan keessan",
-      "unassigned": "Hogganaan dhimmaa hin jiru",
-      "closed": "Cufameera",
-      "health72": "Fafakkii tajaajila fayyaa",
-      "live": "Kan amma jiru"
-    },
-    "open": {
-      "title": "Lakkoofsa dhimmati bahaa",
-      "code": "Lakkoofsa dhimmaa",
-      "need": "Maaliif akka isini barbaachisu",
-      "chooseNeed": "Filadhaa...",
-      "submit": "Banamaa",
-      "requested": "Dhimmi kun yoo jiraate, akka isin argitan gaafatamtaniittu. Yeroo isheen murteessite ni beksifamtu.",
-      "notAllowed": "Dhimma kana ammaaf banuu hin dandeessu. Itti argachuuf maaliif akka isini barbaachisu filadhaa."
-    },
-    "intake": {
-      "title": "Galmee kallattiin dhufanii",
-      "lead": "Kana ishii waliin guutaa. Gaaffii hayyamaa hunda ishii dubbisaatii fi waan isheen irratti walii galte qofa mallattoo godhaa.",
-      "safety": "Amma nagaa qabduu?",
-      "minor": "Isheen waggaa 18 gadiiti",
-      "consentConfirm": "Tajaajilli hunduu maal akka argu ibseeraafis isheenis walii galteera.",
-      "submit": "Dhimma uumuu",
-      "doneTitle": "Dhimmi uumameera",
-      "doneBody": "Koodii lamaan waraqaa irratti barreessaa kennaafis, yoo ishiif nagaa ta'e qofa qabachuu dandeessi. Isaanis dhimma ishii herrega ishiitiin hordofuu dandeessi (Dhimmootwwan koo → “Tajaajilli dhimma siif baneeraa?”).",
-      "linkCode": "Koodii geessituu (al tokko qofa agarsiifama)",
-      "openCase": "Dhimicha banuu",
-      "another": "Galmee haaraa"
-    },
-    "org": {
-      "title": "Dhaabbata koo",
-      "staff": "Hojjettoota",
-      "services": "Tajaajiloota",
-      "hours": "Sa'aatii hojiu",
-      "phone": "Bilbila",
-      "open24h": "Sa'aatii 24 banaa dha",
-      "save": "Olkaa'aa",
-      "saved": "Olkaa'ameera",
-      "noOrg": "Herregni keessan dhaabbata tokkoo wajjin hin hidhamne."
-    },
-    "stats": {
-      "title": "Qindaa'ina",
-      "lead": "Lakkoofsota qofa — bal'inni dhimmitootaa hin jiru.",
-      "cases": "Dhimmoota",
-      "sent": "Dabarsamuun ergaman",
-      "completed": "Xumurameera",
-      "critical": "Dhimmoota ariifachiisoo",
-      "healthTime": "Giddu galeessi yeroo tajaajilli fayyaa itti fudhatame",
-      "noData": "Ammayyuu ragaan gahaa miti",
-      "byService": "Tajaajilaan",
-      "service": "Tajaajila",
-      "overdue": "Yeroon darbe",
-      "verified": "Kan dhumaaf ilaallame",
-      "markVerified": "Har'a ilaallamee haa mallateeffamu",
-      "never": "Gonkumaa"
-    }
-  },
   "nav": {
     "skip": "gara qabiyyee darbaa",
     "home": "Fuula duraa",
     "about": "Waa'ee keenya",
+    "journey": "Imala keessan",
     "services": "Tajaajiloota",
     "allServices": "Tajaajiloota hundaa",
     "rights": "Mirga keessan beekaa",
@@ -321,8 +16,7 @@
     "account": "Herrega",
     "logout": "Baahaa",
     "menu": "Menyuu",
-    "language": "Afaan",
-    "journey": "Imala keessan"
+    "language": "Afaan"
   },
   "categories": {
     "one-stop": "Waajjiraalee Tajaajila Guutuu Tokkoo",
@@ -406,6 +100,18 @@
       "Eenyu akka dhimma keessan bane ilaaluu fi kontii keessan balleessuu dandeessu."
     ]
   },
+  "footer": {
+    "theme": {
+      "label": "Halluu boca",
+      "light": "Ifaa",
+      "dark": "D dukkanaa'aa",
+      "auto": "Ofumaan"
+    },
+    "tagline": "SafeHer — deeggarsa icciitiin qabu, dubartootaa fi intaloota hundaaf.",
+    "privacy": "Dhuunfaatti qabachuu",
+    "terms": "Haala tajaajilichaa",
+    "emergency": "Balaa hatattamaa keessa jirtuu? Poolisiidhaa bilbilaa: 991 · Sarara gargaarsaa: 7711"
+  },
   "services": {
     "title": "Deeggarsa barbaadhaa",
     "lead": "Tajaajiloota Finfinnee keessatti mirkanaa'an. Bilbilaa, kallattii argadhaa, ykn SafeHer irraa gargaarsa gaafadhaa.",
@@ -431,9 +137,9 @@
     "count": "tajaajiloota",
     "showMap": "Kaartaa",
     "showList": "Tarree",
+    "showMore": "Dabalata agarsiisi",
     "back": "Tajaajiloota hundaa",
-    "emergency": "Balaa hatattamaa keessa jirtuu? Poolisiitti bilbilaa: 991",
-    "showMore": "Dabalata agarsiisi"
+    "emergency": "Balaa hatattamaa keessa jirtuu? Poolisiitti bilbilaa: 991"
   },
   "about": {
     "title": "Waa'ee SafeHer",
@@ -625,9 +331,9 @@
       "dangerTitle": "Dura gara iddoo nagaatti dhufaa",
       "dangerBody": "Yoo dandeessan, amma poolisiitti bilbilaa ykn gara iddoo nagaatti dhihoo jiruutti deemaa. Foomii kana booda, ykn yoo nagaa ta'e amma itti fufuu dandeessu.",
       "callPolice": "Poolisiitti bilbilaa 991",
+      "callHelpline": "Sarara gargaarsaa 7711 bilbilaa",
       "findShelter": "Iddoo nagaa argadhaa",
-      "continue": "Foomii itti fufaa",
-      "callHelpline": "Sarara gargaarsaa 7711 bilbilaa"
+      "continue": "Foomii itti fufaa"
     },
     "what": {
       "title": "Maal ta'e?",
@@ -776,6 +482,262 @@
       "home": "Gara fuula duraatti deebi'aa"
     }
   },
+  "myCases": {
+    "title": "Dhimmoota kiyya",
+    "lead": "Gaaffiiwwan keessan hordofaa, maal akka itti aanu fi eenyuu maal arguu akka danda'u filadhaa.",
+    "empty": "Ammayyuu dhimmi hin qabdu.",
+    "newCase": "Gargaarsa argadhaa",
+    "opened": "{date} irratti baname",
+    "open": "Banamaa dha",
+    "closed": "Cufameera",
+    "priority": {
+      "critical": "Hatattamaa",
+      "high": "Barbaachisaa",
+      "normal": "Idilee"
+    },
+    "needsCount": "Gaaffiiwwan {n}",
+    "view": "Dhimma ilaalaa",
+    "link": {
+      "title": "Tajaajilni tokko dhimma keessaniif baneeraa?",
+      "lead": "Yoo hojjetaan Buufata Tajaajila Guutuu ykn caasaa poolisii lakkoofsa dhimmaa fi koodii geessituu kennaniif, dhimmicha kana booda herrega keessanitti dabala.",
+      "caseCode": "Lakkoofsa dhimmaa",
+      "linkCode": "Koodii geessituu",
+      "submit": "Dhimmoota kiyyaaf dabalaa",
+      "notFound": "Dhimmi lakkoofsaa fi koodii geessituu sana qabu argamuu hin danda'u. Mee lameenuu irra deebiin ilaaluudhaan yaalaa.",
+      "invalid": "Lakkoofsa dhimmaa fi koodii liinkii galchaa."
+    },
+    "detail": {
+      "back": "Dhimmoota koo",
+      "live": "Haala qabatamaan yeroo uumaman odeeffannoon haaraan asitti mul'ata.",
+      "planTitle": "Karoora keessan",
+      "planLead": "Tajaajiloonni yeroo tokkotti hojjetu. Maaliif amma, booda ykn dhiisuu akka qabdan isin murteessitu.",
+      "lastUpdate": "Fooyya'iinsi dhumaa {date}",
+      "suggestedBy": {
+        "triage": "Nagaaf eegumsa keessaniif kan yaadame",
+        "staff": "Ogeessi dhimmaa keessan isiniif kan yaade"
+      },
+      "noService": "Ogeessi dhimmaa tajaajilicha ni filata",
+      "actions": {
+        "later": "Booda",
+        "now": "Amma",
+        "off": "Dhiisi",
+        "accept": "Eeyyee, kana barbaada",
+        "decline": "Lakki, galatoomaa",
+        "confirmOff": "Gaaffii kana dhaabuu? Tajaajilichi deebitanii akka hin barbaanne ni himamaaf."
+      },
+      "statusForHer": {
+        "closed": "Dhaabameera",
+        "paused": "Booda"
+      },
+      "addTitle": "Gargaarsa dabaluu",
+      "addButton": "Dabali",
+      "addNone": "Gargaarsi gosa hundinuu karoora keessan keessa jiru.",
+      "consentTitle": "Eenyutu maal argu danda'a",
+      "consentLead": "Tajaajila tokkoon tokkoon isaanii maal argu akka danda'an jijjiiraa. Hunduma balleessuun hayyama tajaajila sanaaf qabdan ni haqa.",
+      "consentSave": "Olkaa'aa",
+      "consentSaved": "Olkaa'ameera",
+      "consentWithdrawn": "Tajaajilni kun gargaarsa akka gaafattan qofa argu danda'a.",
+      "accessTitle": "Gaaffiiwwan dhimma keessan ilaaluuf dhihaatan",
+      "accessLead": "Tajaajilli tokko dhimma keessan ilaaluuf gaafateera. Isaan kan arguu danda'an gargaarsa akkasii kanaaf waaneeyyuu eeyyamtan qofaadha.",
+      "accessFrom": "{org} dhimma keessan ilaaluuf kan gaafateef: {need}",
+      "approve": "Eeyyamaa",
+      "deny": "Hin eeyyaminaa",
+      "accessDecided": {
+        "approved": "Eeyyamameera",
+        "denied": "Hin eeyyamamne",
+        "pending": "Isin eegaa jira"
+      },
+      "logTitle": "Dhimma keessan kan bane eenyu",
+      "logEmpty": "Tajaajila irraa namni amma yoonaa dhimma keessan bane hin jiru.",
+      "logRow": "{org} ({role})",
+      "unknownOrg": "Tajaajila tokko",
+      "roles": {
+        "frontline": "fuuldura teessoo",
+        "case_manager": "gaggeessaa dhimmaa",
+        "provider": "hojjetaa tajaajilaa",
+        "org_admin": "abbaa taayitaa tajaajilaa",
+        "coordinator": "qindeessaa",
+        "sysadmin": "bulchaa sirnaa",
+        "survivor": "isin"
+      },
+      "timelineTitle": "Yeroo",
+      "voiceTitle": "Sagaleen waraabaman keessan",
+      "voiceEnglish": "Ingiliffa (hiikkaa maashinaa)",
+      "voiceDelete": "Waraabbii haqaa",
+      "voiceConfirmDelete": "Waraabbii kana fi barreeffama isaa haquu? Kun duubatti deebi'uu hin danda'u.",
+      "closeTitle": "Dhimma kana cufaa",
+      "closeBody": "Gargaarsi yeroo hin barbaachisnetti dhimma kana cufaa. Yeroo barbaaddan kamittuu irra deebi'anii banuu dandeessu.",
+      "close": "Galmee cufaa",
+      "reopen": "Galmee irra deebi'anii banii",
+      "confirmClose": "Galmee kana cufuu? Tajaajiltoonni akka cufame ni argquu.",
+      "closedBanner": "Galmee kun cufameera. Yoo deebitanii gargaarsa barbaaddan irra deebi'anii banii.",
+      "error": "Sun hin milkoofne. Maaloo irra deebi'aa yaalaa.",
+      "events": {
+        "case_created": "Gargaarsa gaafattaniittu",
+        "case_linked": "Galmee kana herrega keessanitti dabaltaniittu",
+        "voice_note_added": "Sagaleen waraabame taa'eera",
+        "voice_note_deleted": "Sagalee waraabame haqurtaniittu",
+        "need_paused": "{need} gara boodaatti dabarsitaniittu",
+        "need_resumed": "{need} amma bantanitti",
+        "need_stopped": "{need} dhaabsitaniittu",
+        "need_added": "{need} dabaltaniittu",
+        "suggestion_accepted": "{need} fudhattaniittu",
+        "suggestion_declined": "{need} dideettaniittu",
+        "consent_changed": "Wanti {need} argu danda'u jijjiirtaniittu",
+        "consent_withdrawn": "Hayyama {need} fkn duubatti deebistaniittu",
+        "access_approved": "Tajaajilni tokko galmee keessan akka argu hayyamtaniittu",
+        "access_denied": "Tajaajilni tokko galmee keessan akka argu hin hayyamne",
+        "case_closed": "Galmee cufaniittu",
+        "case_reopened": "Galmee irra deebi'anii bananiittu",
+        "referral_status": "{need}: {status}",
+        "referral_forwarded": "{need} gara tajaajila biraatti darbeera",
+        "need_suggested": "Tajaajilni tokko {need} yaadeera",
+        "case_manager_assigned": "Hogganaan galmee galmee keessan hordofaa jira",
+        "referral_escalated": "{need} gara tajaajila banaa biraatti ergamera",
+        "other": "Odeeffannoo tajaajilarraa"
+      }
+    }
+  },
+  "portal": {
+    "title": "Poortaalii hojjettootaa",
+    "nav": {
+      "inbox": "Sanduuqa ergaa",
+      "intake": "Galmee nama dhufeen",
+      "org": "Dhaabbata kiyya",
+      "stats": "Qindaa'ina",
+      "questions": "Gaaffilee seeraa"
+    },
+    "roleLabel": {
+      "frontline": "Fuula duraa",
+      "case_manager": "Hoggansa dhimmaa",
+      "provider": "Kennaa tajaajilaa",
+      "org_admin": "Bulchiinsa dhaabbatichaa",
+      "coordinator": "Qindeessaa",
+      "sysadmin": "Bulchiinsa sirnaa",
+      "survivor": "Kan miidhaan irra gahe"
+    },
+    "demo": {
+      "label": "Ibsa: gahee jijjiiri",
+      "switch": "Jijjiiri",
+      "note": "Ibsa qofaaf. Yoomiyyuu hojiirra hin oolu."
+    },
+    "confidential": "Iccloo. Dhimmi kamiyyuu bante galmeeffama, dhaabbati kamiin akka bante isheen argu dandeessi.",
+    "inbox": {
+      "title": "Sanduuqa ergaa",
+      "leadCases": "Dhimmoota isheen gargaarsa gaafatte, kan ariifachiisaa ta'an dura.",
+      "leadOrg": "Ergaa gara dhaabbata keessaniitti dhufe, kan ariifachiisaa ta'an dura.",
+      "empty": "Hanga ammaatti homtuu hin jiru. Dhimmoonni haaraan kallattiidhaan ni mul'atu.",
+      "coordinatorHint": "Qindeeffattoonni lakkoofsa malee dhimmoota hin argan.",
+      "openStats": "Qindaa'ina bani",
+      "due": "{time} irratti kan xumuramu",
+      "overdue": "Yeroon dabre",
+      "escalated": "Gara sadarkaa olaanaatti ol guddate",
+      "assignedToMe": "Kan keessan",
+      "unassigned": "Hogganaan dhimmaa hin jiru",
+      "closed": "Cufameera",
+      "health72": "Fafakkii tajaajila fayyaa",
+      "live": "Kan amma jiru"
+    },
+    "open": {
+      "title": "Lakkoofsa dhimmati bahaa",
+      "code": "Lakkoofsa dhimmaa",
+      "need": "Maaliif akka isini barbaachisu",
+      "chooseNeed": "Filadhaa...",
+      "submit": "Banamaa",
+      "requested": "Dhimmi kun yoo jiraate, akka isin argitan gaafatamtaniittu. Yeroo isheen murteessite ni beksifamtu.",
+      "notAllowed": "Dhimma kana ammaaf banuu hin dandeessu. Itti argachuuf maaliif akka isini barbaachisu filadhaa."
+    },
+    "case": {
+      "back": "Inbokisii",
+      "fullAccess": "Dhimma guutuu (bulchiinsa dhimmaa)",
+      "limitedAccess": "Wanta isheen tajaajila keessaniif hayyamte qofa argitu",
+      "take": "Dhimma kana fudhadhaa",
+      "taken": "Isin hogganaa dhimmaa isheeti",
+      "unassigned": "Ammayyuu hogganaan dhimmaa hin jiru",
+      "walkIn": "Dhimma kallattiin dhufe, ammaf lakkoofsa herregaatiin wal hin qabanne",
+      "inDanger": "Ammaaf qaxxisaa miti",
+      "minor": "Waggaa 18 gadi — sirna eegumsa daa'immanii hordofaa",
+      "details": "Wanta isheen qoodde",
+      "notShared": "Tajaajila keessaniif hin qoodamne",
+      "name": "Maqau",
+      "what": "Maaltu uumame",
+      "when": "Yoom",
+      "unknownTime": "Isheen hin yaadattu",
+      "injured": "Miidhaa",
+      "story": "Jecha ishiitiin",
+      "voice": "Sagalee waraabame",
+      "english": "Ingiliffa — hiika maashinaa, afaan hiikaan ilaalaa",
+      "planTitle": "Karoora",
+      "planLimited": "Kutaa karoorasaanii keessaa kan keessan qofatu mul'ata.",
+      "noService": "Tajaajilli tokkoyyuu hin filatamne",
+      "due": "{time}tti",
+      "actions": {
+        "accepted": "Fudhachuu",
+        "declined": "Diduu",
+        "contacted": "Isii qunnamneera",
+        "completed": "Xumurameera",
+        "not_reached": "Isii argachuu hin dandeenye"
+      },
+      "forward": "Gara... dabarsuu",
+      "forwardButton": "Dabarsuu",
+      "suggestTitle": "Gargaarsa dabalataa yaadaa",
+      "suggestHint": "Isheen akkaawuntii ishiirratti murteessiti. Kutaaf dhiyaachuuf battalatti ergama.",
+      "suggestButton": "Yaada dhiyeessuu",
+      "notesTitle": "Yaadannoo (dhaabbata keessan qofaaf)",
+      "notesHint": "Dhugaa fi tarkaanfii itti aanu. Dhaabbanni biroowwanis ta'e isheen yaadannoo kana hin argitu.",
+      "notePlaceholder": "Yaadannoo barreessaa…",
+      "addNote": "Hubannoo dabaluu",
+      "timeline": "Yeroo",
+      "error": "Sun hin hojjenne. Mee irra deebi'aa yaalaa.",
+      "events": {
+        "referral_status": "{need}: {status}",
+        "referral_forwarded": "{need} tajaajila biraatti dabarfameera",
+        "need_suggested": "{need} dhihaate",
+        "case_manager_assigned": "Hogganaan dhimmaa ramadameera",
+        "referral_escalated": "{need} gara tajaajila itti aanuutti ol guddateera"
+      }
+    },
+    "intake": {
+      "title": "Galmee kallattiin dhufanii",
+      "lead": "Kana ishii waliin guutaa. Gaaffii hayyamaa hunda ishii dubbisaatii fi waan isheen irratti walii galte qofa mallattoo godhaa.",
+      "safety": "Amma nagaa qabduu?",
+      "minor": "Isheen waggaa 18 gadiiti",
+      "consentConfirm": "Tajaajilli hunduu maal akka argu ibseeraafis isheenis walii galteera.",
+      "submit": "Dhimma uumuu",
+      "doneTitle": "Dhimmi uumameera",
+      "doneBody": "Koodii lamaan waraqaa irratti barreessaa kennaafis, yoo ishiif nagaa ta'e qofa qabachuu dandeessi. Isaanis dhimma ishii herrega ishiitiin hordofuu dandeessi (Dhimmootwwan koo → “Tajaajilli dhimma siif baneeraa?”).",
+      "linkCode": "Koodii geessituu (al tokko qofa agarsiifama)",
+      "openCase": "Dhimicha banuu",
+      "another": "Galmee haaraa"
+    },
+    "org": {
+      "title": "Dhaabbata koo",
+      "staff": "Hojjettoota",
+      "services": "Tajaajiloota",
+      "hours": "Sa'aatii hojiu",
+      "phone": "Bilbila",
+      "open24h": "Sa'aatii 24 banaa dha",
+      "save": "Olkaa'aa",
+      "saved": "Olkaa'ameera",
+      "noOrg": "Herregni keessan dhaabbata tokkoo wajjin hin hidhamne."
+    },
+    "stats": {
+      "title": "Qindaa'ina",
+      "lead": "Lakkoofsota qofa — bal'inni dhimmitootaa hin jiru.",
+      "cases": "Dhimmoota",
+      "sent": "Dabarsamuun ergaman",
+      "completed": "Xumurameera",
+      "critical": "Dhimmoota ariifachiisoo",
+      "healthTime": "Giddu galeessi yeroo tajaajilli fayyaa itti fudhatame",
+      "noData": "Ammayyuu ragaan gahaa miti",
+      "byService": "Tajaajilaan",
+      "service": "Tajaajila",
+      "overdue": "Yeroon darbe",
+      "verified": "Kan dhumaaf ilaallame",
+      "markVerified": "Har'a ilaallamee haa mallateeffamu",
+      "never": "Gonkumaa"
+    }
+  },
   "lawyerInbox": {
     "title": "Gaaffiiwwan seeraa",
     "lead": "Gaaffiiwwan dubartootaa fi intalootaa. Maqaan hin agarsiifamu; odeeffannoon qunnamtii haqameera. Jechoota salphaadhaan, afaan isheen gaafatteetti deebisaa.",
@@ -803,11 +765,13 @@
     "thinking": "Barreessaa jira…",
     "error": "Dhiifama, ammaan tana deebisuu hin dandeenye. Mee irra deebi'aa yaalaa, ykn tajaajila tokko argachuuf qabduwwaan armaan gadii fayyadamaa.",
     "rateLimited": "Yeroo gabaabaa keessatti ergaawwan hedduu. Mee daqiiqaa muraasa eegaa.",
+    "aiBadge": "Gargaaraa AI — nama miti",
     "aiNote": "AI waliin haasa'aa jirtu, nama waliin miti. Dogoggoruu danda'a. Odeeffannoo waliigalaa qofa — gorsa fayyaa ykn seeraa miti.",
     "dangerTitle": "Yoo ammaan tana balaa keessa jirtan",
     "dangerBody": "Yoo dandeessan bakka nageenya qabutti deemaa fi poolisiitti bilbilaa. Fuula kana yeroo barbaaddan kamittuu Ba’insa Saffisaatiin gad dhiiftee bahuu dandeessu.",
     "selfHarmBody": "Faayidaan keessan ni jira. Mee amma namatti haasa'aa — buufata fayyaa dhihoo jiruutti deemaa ykn lakkoofsa 991 irratti poolisiitti bilbilaa.",
     "callPolice": "Poolisii 991 bilbilaa",
+    "callHelpline": "Sarara gargaarsaa 7711 bilbilaa",
     "shelters": "Manneen marroo nageenya qaban",
     "actions": {
       "referral": "Kana irraa gargaarsa dabarsaa uumaa",
@@ -816,9 +780,7 @@
       "person": "Namatti haasa'aa",
       "newChat": "Marii haaraa"
     },
-    "voiceLogin": "Kanaajoo dubbadhaa",
-    "aiBadge": "Gargaaraa AI — nama miti",
-    "callHelpline": "Sarara gargaarsaa 7711 bilbilaa"
+    "voiceLogin": "Kanaajoo dubbadhaa"
   },
   "rights": {
     "title": "Mirga keessan beekaa",
@@ -878,5 +840,184 @@
     "title": "Dhiyootti dhufa",
     "body": "Fuulli kun ijaarramaa jira.",
     "back": "Gara fuula duraatti deebi'aa"
+  },
+  "auth": {
+    "fullName": "Maqaa guutuu",
+    "fullNameHint": "Tajaajiloota isin filattan qofaatu maqaa keessan arga.",
+    "email": "Imeelii",
+    "emailHint": "Imeelii kamiyyuu fayyadamuu dandeessu, imeelii haaraa isin qofaatu beeku dabalatee.",
+    "password": "Jecha iccitiDii",
+    "passwordHint": "Barruulee 8 ykn isaa ol.",
+    "newPassword": "Jecha iccitii haaraa",
+    "language": "Afaan filatamu",
+    "adult": "Umuriin koo waggaa 18 ykn isaa ol dha",
+    "adultHint": "Yoo umuriin keessan waggaa 18 gadi ta'e, bakka gargaarsa nama biraa biraa argachuu dandeessan isiniis agarsiifna.",
+    "signupTitle": "Akkaawuntii keessan uumaa",
+    "signupLead": "Akkaawuntiin keessan gargaarsa gaafachuufi dhimma keessan karaa nageenya qabuun hordofuuf isin dandeessisa.",
+    "signupButton": "Akkaawuntii uumaa",
+    "haveAccount": "Duraanuu akkaawuntii qabduu?",
+    "loginTitle": "Seensaa",
+    "loginLead": "Gargaarsa gaafachuuf ykn dhimma keessan hordofuuf seensaa.",
+    "loginButton": "Seensaa",
+    "noAccount": "Ammayyuu akkaawuntii hin qabduu?",
+    "forgot": "Jecha iccitii keessan irraanfattaniittu?",
+    "forgotTitle": "Jecha iccitii keessan irra deebi’aa qopheessaa",
+    "forgotLead": "Marsariitii jecha iccitii haaraa filachuu dandeessan imeelii keessanitti ni ergina. Imeelichi kaayyoo SafeHer hin eeru.",
+    "forgotButton": "Marsariitii irra deebi’anii qopheessuu ergadhaa",
+    "forgotSent": "Imeelii kanaaf akkaawuntiin yoo jiraate, marsariitiin irra deebi’anii qopheessuu karaarra jira.",
+    "resetTitle": "Jecha iccitii haaraa filadhaa",
+    "resetButton": "Jecha iccitii haaraa olkaa'aa",
+    "resetDone": "Paaswoordii keessan jijjiirameera.",
+    "checkEmailTitle": "Iimeelii keessan ilaala.",
+    "checkEmailBody": "Iimeelii keessan mirkaneessuuf liinkii ergineerra. Herrega keessan uumuu xumuruuf isa bani.",
+    "loading": "Mee obsaa…",
+    "errorGeneric": "Wanti dogoggoraan uumameera. Mee irra deebi’aa yaalaa.",
+    "errorInvalid": "Iimeeliin ykn paaswoordiin sirrii miti.",
+    "errorNotConfirmed": "Duraanuu liinkii ergine fayyadamuun iimeelii keessan mirkaneessaa.",
+    "errorShortPassword": "Paaswoordiin keessan yoo xiqqaate qubee ykn lakkoofsa 8 qabaachuu qaba.",
+    "errorName": "Mee maqaa keessan galchaa.",
+    "errorEmail": "Mee teessoo iimeelii sirrii ta’e galchaa.",
+    "errorExists": "Herregni iimeelii kana qabu duraanuu jira. Kanarraa lixaa, ykn paaswoordii keessan irra deebisaa uumaa.",
+    "errorTooMany": "Yeroo gabaabaa keessatti yaaliin baay’ateera. Mee daqiiqaa muraasaaf obsaa turtee irra deebi’aa yaalaa.",
+    "errorAdult": "Umuriin keessan waggaa 18 fi ol ta’uu isaa mirkaneessaa, ykn warra waggaa 18 gadiitiif gargaarsa jiru ilaalaa.",
+    "under18Link": "Ani waggaa 18 gadi anoo"
+  },
+  "journey": {
+    "title": "Imala keessan",
+    "lead": "Fayyuun daandii qajeelaa miti. Bakkamattuu jalqabuu dandeessu, tarkaanfii dabruu, dhaabuu, ykn booda deebi’uu dandeessu. Kunoo waanti SafeHer fi michoonni keenya sadarkaa hundatti dhiyeessan — yeroo hundaa saffisa keessaniin, hayyama keessaniin.",
+    "nonLinear": "Ajaja sirrii ta'e hin jiru. Dubartoonni baay'een sadarkaa kana gidduutti gara fuula duraatti fi boodatti deebi'u.",
+    "phases": [
+      {
+        "key": "recognise",
+        "title": "Miidhaa beekuu fi cal’iisa cabsuu",
+        "body": "Dubartoonni baay'een miidhaan idilee akka ta'e ni himamu, ykn sodaarraan kan ka'e, qaanii ykn qarshiif jeela cal'isu. Kun yakka keessan miti, mirga keessan sarbuudha.",
+        "points": [
+          "Seerri maal akka jedhu afaan keessaniin baradhaa",
+          "Gargaaraa wajjin icitiidhaan haasa'aa — homtuu hin kuufamu",
+          "Yeroo qophooftan namaa amanitanitti bilisaa"
+        ],
+        "links": [
+          {
+            "href": "/rights",
+            "label": "Mirga keessan beekaa"
+          },
+          {
+            "href": "/assist",
+            "label": "Gargaaraa haasofsiisaa"
+          }
+        ]
+      },
+      {
+        "key": "safety",
+        "title": "Nageenyaa fi kunuunsa battalumaa",
+        "body": "Yoo rakkoo keessa jirtan, nageenyi keessan dursi argata. Miidhaa saalaa booda, sa'aa 72 keessatti qorichi bilisaa HIV fi ulfa ittisuu danda'a — akkasumas kunuunsi boodas ni gargaara.",
+        "points": [
+          "Poolisi 991 · Sarara gargaarsaa bilisaa 7711",
+          "Buufataalee Tajaajila Guutuu: fayyaa, poolisii, gargaarsa seeraa fi gorsaa bakka tokkotti",
+          "Bakkeewwan kooluu nagahaa fi eegumsa ariifachiisaa"
+        ],
+        "links": [
+          {
+            "href": "/referral/new",
+            "label": "Amma gargaarsa argadhaa"
+          },
+          {
+            "href": "/services/one-stop",
+            "label": "Buufataalee Tajaajila Guutuu"
+          },
+          {
+            "href": "/services/shelter",
+            "label": "Bakkeewwan kooluu nagahaa"
+          }
+        ]
+      },
+      {
+        "key": "healing",
+        "title": "Fayyinaa fi deebi'anii dhaabbachuu",
+        "body": "Wantni raawwatame hirriba, miira, amantaa fi qaama keessan miidhuu danda'a. Kun deebii baramaa kan ta'e miidhaa hin baramneef kennamudha. Gargaarsi ni fayyada.",
+        "points": [
+          "Gorsa miidhaan sammuu irra ga'eef kennamu, iccitiidhaan",
+          "Deeggarsa hiriyaa: gareewwan dubartoota miidhaan irra ga'e wal deeggaran, kan dhaabbata dubartootaatiin geggeeffaman",
+          "Tarkaanfiiwwan xixiqqoo gargaaran: suuta qilleensa baafachuu, barmaaticha eeguu, namoota nageenya isinii mirkaneessan wajjin yeroo dabarsuu"
+        ],
+        "links": [
+          {
+            "href": "/services/counselling",
+            "label": "Gorsa argadhaa"
+          },
+          {
+            "href": "/services/associations",
+            "label": "Dhaabbata dubartootaa fi gareewwan hiriyootaa"
+          }
+        ]
+      },
+      {
+        "key": "justice",
+        "title": "Gargaarsa seeraa fi haqaa",
+        "body": "Poolisitti gabaasuu filannoo keessan. Jalqaba gorsa seeraa bilisaa argachuu, itti aansuunis murteessuu dandeessu.",
+        "points": [
+          "Gargaarsa seeraa bilisaa fi gargaarsa mana murtii",
+          "Ogeessa seeraa maqaa keessan osoo hin ibsin gaafadhaa",
+          "Karoora dhimma keessan: Ergaa hundumaa bakka tokkotti hordofaa"
+        ],
+        "links": [
+          {
+            "href": "/services/legal",
+            "label": "Gargaarsa seeraa bilisaa"
+          },
+          {
+            "href": "/rights",
+            "label": "Ogeessa seeraa gaafadhaa"
+          },
+          {
+            "href": "/my-cases",
+            "label": "Dhimmoota koo"
+          }
+        ]
+      },
+      {
+        "key": "livelihood",
+        "title": "Of danda'uu: hojii fi maallaqa",
+        "body": "Galii mataa keessanii qabaachuun nagaa ta'uu fi murtoo mataa keessanii gochuuf isin gargaara.",
+        "points": [
+          "Leenjii dandeettii fi barnoota waldaa dubartootaa karaa",
+          "Garee qusannaa, deggersa daldala xixiqqoo fi beekumsa faayinaansii",
+          "Karaasa eenyummaa keessanii fi waraqoota barbaachisoo bakka amansiisaa ta'etti qabadhaa, yoo dandeessan immoo maallaqa xiqqoo isin qofa bira ga’uu danda'an kaa'adhaa"
+        ],
+        "links": [
+          {
+            "href": "/services/associations",
+            "label": "Deggersa hojii fi maallaqa"
+          },
+          {
+            "href": "/referral/new",
+            "label": "Karoora keessanitti “Deggersa hojii fi maallaqa” dabalaadhaa"
+          }
+        ]
+      },
+      {
+        "key": "leadership",
+        "title": "Dhaadhessuu fi gaggeessummaa",
+        "body": "Dubartoonni tokko tokko, yeroo qophaa'an, kan biroo gargaaruu filatu: akka deggertuu hiriyootaa, gorsituu, ykn sagalee jijjiiramaa hawaasa isaaniitiif. Kana gochuuf dhiibbaan tokkollee hin jiru.",
+        "points": [
+          "Waldaa dubartootaa karaa deggertuu hiriyootaa ykn gorsituu ta'aa",
+          "Mirgootaa fi tajaajila beektan dubartoota biroof qoodaa",
+          "Seenaa keessan yoo qooddan, of eeggadhaa: maqoota, iddoowwan fi suuraawwan isin beeksisuu danda'an dhiisaa"
+        ],
+        "links": [
+          {
+            "href": "/services/associations",
+            "label": "Waldaalee dubartootaa"
+          },
+          {
+            "href": "/about",
+            "label": "SafeHer akkamitti akka hojjetu"
+          }
+        ]
+      }
+    ],
+    "basicPhoneTitle": "Bilbila gar malee (smart phone) hin qabduu?",
+    "basicPhoneBody": "Baanniin bilbila salphaa bilbila kam irrattuu ni hojjeta, appii fi interneetii malee.",
+    "basicPhoneLink": "Baanii bilbila salphaa yaalaa"
   }
 }

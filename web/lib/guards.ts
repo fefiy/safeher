@@ -22,7 +22,7 @@ export async function requireStaff(roles?: UserRole[], next = '/portal'): Promis
   const session = await requireUser(next);
   const role = session.profile?.role;
   if (!isStaffRole(role)) redirect('/my-cases');
-  if (staffMfaRequired() && session.aal !== 'aal2') redirect(mfaUrl(next));
+  if (staffMfaRequired() && !session.twoStep) redirect(mfaUrl(next));
   if (roles && role !== 'sysadmin' && !roles.includes(role!)) redirect('/portal');
   return session;
 }

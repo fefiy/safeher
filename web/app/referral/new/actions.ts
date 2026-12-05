@@ -9,6 +9,7 @@ import {
   type ReferralDraft,
 } from '@/lib/referral';
 import { getServices } from '@/lib/services';
+import { createUniqueCaseCode } from '@/lib/server/reports';
 import { createAdminClient } from '@/lib/supabase/server';
 import type { Priority } from '@/lib/types';
 
@@ -24,13 +25,19 @@ export async function submitReferral(input: ReferralDraft): Promise<SubmitResult
   const userId = session.userId;
   const db = createAdminClient();
 
+  if (!session.profile) {
+    await db.from('profiles').upsert({ id: userId }, { onConflict: 'id', ignoreDuplicates: true });
+  }
+
   const when = occurredAt(draft.when);
   // The mobile column holds one type; sexual violence wins because it drives triage.
   const mainType = draft.abuseTypes.includes('sexual') ? 'sexual' : draft.abuseTypes[0];
+  const caseCode = await createUniqueCaseCode();
 
   const { data: report, error: reportError } = await db
     .from('reports')
     .insert({
+      case_code: caseCode,
       survivor_id: userId,
       created_by: userId,
       source: 'self',

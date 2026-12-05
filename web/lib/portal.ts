@@ -22,8 +22,8 @@ export async function getStaff(): Promise<Staff | null> {
   const session: SessionInfo | null = await getSession();
   const p = session?.profile;
   if (!session || !p || p.role === 'survivor') return null;
-  // Server actions check this too, not only the page guard: no authenticator code, no access.
-  if (staffMfaRequired() && session.aal !== 'aal2') return null;
+  // Server actions check this too, not only the page guard: no email code, no access.
+  if (staffMfaRequired() && !session.twoStep) return null;
   return { userId: session.userId, profile: p };
 }
 

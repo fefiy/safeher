@@ -34,7 +34,7 @@ function NavLink({
       onClick={onClick}
       aria-current={active ? 'page' : undefined}
       className={cn(
-        'rounded-xl px-3 py-2 text-sm font-medium transition-colors hover:bg-surface-muted hover:text-ink',
+        'whitespace-nowrap rounded-xl px-3 py-2 text-sm font-medium transition-colors hover:bg-surface-muted hover:text-ink',
         active ? 'text-brand' : 'text-ink-muted',
       )}
     >
@@ -123,6 +123,7 @@ function AccountLinks({ t, loggedIn, isStaff, onNavigate }: Props & { onNavigate
       <button
         type="button"
         onClick={async () => {
+          await fetch('/api/staff-2fa', { method: 'DELETE' }).catch(() => undefined);
           await createClient().auth.signOut();
           onNavigate?.();
           router.push('/');
@@ -154,7 +155,7 @@ export function MainNav(props: Props) {
   return (
     <>
       {/* Desktop */}
-      <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
+      <nav aria-label="Main" className="hidden items-center gap-1 xl:flex">
         <NavLink href="/about">{t.nav.about}</NavLink>
         <NavLink href="/journey">{t.nav.journey}</NavLink>
         <ServicesMenu t={t} />
@@ -164,22 +165,23 @@ export function MainNav(props: Props) {
         <span className="ml-1">{getHelp}</span>
       </nav>
 
-      {/* Mobile */}
+      {/* Mobile and tablet: Get help stays visible next to the menu button */}
+      {getHelp && <span className="hidden sm:inline-flex xl:hidden">{getHelp}</span>}
       <button
         type="button"
         onClick={() => setMobileOpen((o) => !o)}
         aria-expanded={mobileOpen}
         aria-label={t.nav.menu}
-        className="inline-flex h-10 w-10 items-center justify-center rounded-2xl border border-line bg-surface text-ink lg:hidden"
+        className="inline-flex h-10 w-10 items-center justify-center rounded-2xl border border-line bg-surface text-ink xl:hidden"
       >
         {mobileOpen ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
       </button>
       {mobileOpen && (
         <nav
           aria-label="Main"
-          className="absolute inset-x-0 top-full z-40 flex flex-col gap-1 border-b border-line bg-surface px-4 pb-4 pt-2 shadow-lg lg:hidden"
+          className="absolute inset-x-0 top-full z-40 flex flex-col gap-1 border-b border-line bg-surface px-4 pb-4 pt-2 shadow-lg xl:hidden"
         >
-          {getHelp}
+          {getHelp && <div className="flex flex-col sm:hidden">{getHelp}</div>}
           <NavLink href="/about" onClick={close}>{t.nav.about}</NavLink>
           <NavLink href="/journey" onClick={close}>{t.nav.journey}</NavLink>
           <ServicesMenu t={t} onNavigate={close} />

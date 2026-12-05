@@ -1,7 +1,8 @@
 import 'server-only';
 import { createHmac, timingSafeEqual } from 'node:crypto';
-import { aalFromJwt, staffMfaRequired } from '@/lib/mfa';
+import { staffMfaRequired } from '@/lib/mfa';
 import { requireEnv } from './env';
+import { twoStepFromHeader, verifyTwoStep } from './staff-2fa';
 import { ApiError } from './http';
 import { db } from './supabase';
 
@@ -78,7 +79,9 @@ export async function requireStaff(req: Request): Promise<StaffMember> {
   if (!token) throw new ApiError('unauthorized');
   const { data, error } = await db().auth.getUser(token);
   if (error || !data.user) throw new ApiError('unauthorized');
-  if (staffMfaRequired() && aalFromJwt(token) !== 'aal2') throw new ApiError('forbidden');
+  if (staffMfaRequired() && !verifyTwoStep(twoStepFromHeader(req.headers.get('cookie')), data.user.id)) {
+    throw new ApiError('forbidden');
+  }
   const { data: staff } = await db()
     .from('staff')
     .select('id, service_id, role')

@@ -19,7 +19,8 @@ export function ResetForm({ t }: { t: Dictionary['auth'] }) {
     setLoading(true);
     const { error: updateError } = await createClient().auth.updateUser({ password });
     setLoading(false);
-    if (updateError) return setError(updateError.message || t.errorGeneric);
+    // Plain message, never Supabase's technical text.
+    if (updateError) return setError(updateError.status === 429 ? t.errorTooMany : t.errorGeneric);
     setDone(true);
   }
 

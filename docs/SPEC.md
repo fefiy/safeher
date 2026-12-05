@@ -49,7 +49,7 @@ SafeHer (Silent Shield) is an Android app, a public website and a role-based pro
 - Auto-lock after 1 minute of inactivity.
 - Camouflage: on the phone the app shows as **Notes** with a notepad icon (inside it still says SafeHer).
 - Danger panels show **police 991 and the free helpline 7711** together. The Assist bot is labelled "AI assistant — not a person".
-- Staff two-step sign-in (TOTP authenticator, Supabase MFA) for `/portal` and `/dashboard`, checked in page guards, server actions and staff API routes. Off with `STAFF_MFA=off` and in the demo modes.
+- Staff two-step sign-in for `/portal` and `/dashboard`: after the password, a 6-digit code sent to their email (Supabase Auth email OTP) sets a signed 12-hour cookie, checked in page guards, server actions and staff API routes. Off with `STAFF_MFA=off` and in the demo modes. In development (`npm run dev`) the code `000000` always works; never in production.
 - Retention limits (`apply_retention()` + `GET /api/cron/retention`, daily): SOS locations and unused SOS audio 90 days after the alert, read notifications 30 days, access log and anonymous lawyer questions 1 year. Cases stay until she deletes them.
 - `/journey`: the six stages of the survivor's journey (recognition, safety, healing, justice, work and money, advocacy), each linked to services.
 
@@ -209,7 +209,7 @@ Provider portal (Next.js, role-based) ◄── Supabase Realtime
 /t/[token]           live tracking                                        (trusted_contact)
 /ussd                USSD simulator                                       (demo)
 /journey             survivor's journey: six stages and where to get help   (public)
-/mfa                 staff authenticator code                             (staff)
+/mfa                 staff email code                                     (staff)
 /portal/login        staff login
 /portal/intake       create a case for someone, find a service            (frontline)
 /portal/cases        inbox by priority + due time                         (case_manager, provider)

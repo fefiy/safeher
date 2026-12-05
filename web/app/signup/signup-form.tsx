@@ -26,6 +26,7 @@ export function SignupForm({ t, locale }: { t: Dictionary['auth']; locale: Langu
     const language = String(form.get('language')) as Language;
 
     if (!fullName) return setError(t.errorName);
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return setError(t.errorEmail);
     if (password.length < 8) return setError(t.errorShortPassword);
     if (form.get('adult') !== 'on') return setError(t.errorAdult);
 
@@ -41,7 +42,17 @@ export function SignupForm({ t, locale }: { t: Dictionary['auth']; locale: Langu
     setLoading(false);
 
     if (signUpError) {
-      setError(signUpError.message || t.errorGeneric);
+      // Never show Supabase's technical message (e.g. "Invalid API key") to her.
+      const msg = signUpError.message.toLowerCase();
+      setError(
+        signUpError.status === 429 || msg.includes('rate limit')
+          ? t.errorTooMany
+          : msg.includes('already') || msg.includes('exists')
+            ? t.errorExists
+            : msg.includes('email') && msg.includes('invalid')
+              ? t.errorEmail
+              : t.errorGeneric,
+      );
       return;
     }
     document.cookie = `lang=${language}; path=/; max-age=31536000; samesite=lax`;

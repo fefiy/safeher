@@ -2,7 +2,7 @@
 
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import type { AnswerLegalQuestionResponse, CaseStatus, ListLegalQuestionsResponse } from '@/lib/contract';
-import { staffMfaRequiredClient } from '@/lib/mfa';
+import { MFA_API, staffMfaRequiredClient } from '@/lib/mfa';
 import type { AlertSummary, DashboardSource, EvidenceItem, InboxItem } from './types';
 
 /**
@@ -76,8 +76,8 @@ export const liveSource: DashboardSource = {
       .maybeSingle();
     if (!staff) return null;
     if (staffMfaRequiredClient) {
-      const { data: level } = await sb().auth.mfa.getAuthenticatorAssuranceLevel();
-      if (level?.currentLevel !== 'aal2') throw new Error('mfa');
+      const { verified } = await api<{ verified: boolean }>(MFA_API);
+      if (!verified) throw new Error('mfa');
     }
     const svc = (Array.isArray(staff.services) ? staff.services[0] : staff.services) as Row | null;
     return { email: String(staff.email), role: staff.role, serviceName: (svc?.name as string) ?? null };
@@ -93,6 +93,7 @@ export const liveSource: DashboardSource = {
   },
 
   async signOut() {
+    await fetch(MFA_API, { method: 'DELETE' }).catch(() => undefined);
     await sb().auth.signOut();
   },
 

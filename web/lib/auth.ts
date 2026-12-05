@@ -1,14 +1,15 @@
 import { createClient } from '@/lib/supabase/server';
 import { isSupabaseConfigured } from '@/lib/supabase/env';
-import type { Aal } from '@/lib/mfa';
+import { cookies } from 'next/headers';
+import { TWO_STEP_COOKIE, verifyTwoStep } from '@/lib/server/staff-2fa';
 import type { Profile } from '@/lib/types';
 
 export interface SessionInfo {
   userId: string;
   email: string | null;
   profile: Profile | null;
-  /** aal2 = signed in with password + authenticator code. */
-  aal: Aal;
+  /** Staff: entered the emailed code (signed cookie) for this user. */
+  twoStep: boolean;
 }
 
 /** The logged-in user and their profile, or null when logged out. */
@@ -27,10 +28,9 @@ export async function getSession(): Promise<SessionInfo | null> {
       .eq('id', user.id)
       .maybeSingle<Profile>();
 
-    const { data: level } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
-    const aal: Aal = level?.currentLevel === 'aal2' ? 'aal2' : level?.currentLevel === 'aal1' ? 'aal1' : null;
+    const twoStep = verifyTwoStep((await cookies()).get(TWO_STEP_COOKIE)?.value, user.id);
 
-    return { userId: user.id, email: user.email ?? null, profile: profile ?? null, aal };
+    return { userId: user.id, email: user.email ?? null, profile: profile ?? null, twoStep };
   } catch {
     return null;
   }

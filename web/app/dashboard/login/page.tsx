@@ -23,7 +23,7 @@ export default function LoginPage() {
   const [needMfa, setNeedMfa] = useState(false);
   const demo = source.mode === 'demo';
 
-  // Already signed in with a password but not yet with the authenticator code.
+  // Already signed in with a password but not yet with the emailed code.
   useEffect(() => {
     if (demo) return;
     source.me().catch((err: Error) => err.message === 'mfa' && setNeedMfa(true));
@@ -62,7 +62,10 @@ export default function LoginPage() {
 
         {needMfa ? (
           <div className="rounded-3xl border border-line bg-surface p-6">
-            <MfaForm client={sb()} onDone={() => void finish()} />
+            <MfaForm
+              getToken={async () => (await sb().auth.getSession()).data.session?.access_token ?? null}
+              onDone={() => void finish()}
+            />
           </div>
         ) : (
         <form onSubmit={submit} className="space-y-4 rounded-3xl border border-line bg-surface p-6" noValidate>
