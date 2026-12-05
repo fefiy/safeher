@@ -71,13 +71,23 @@ export const createReportBody = z.object({
   location: geoPoint.nullable().optional(),
   locationLabel: z.string().trim().max(200).nullable().optional(),
   consent: z.enum(['record_only', 'want_help']),
-  evidencePaths: z.array(z.string().regex(/^reports\/[a-zA-Z0-9/_.-]+$/)).max(10).optional(),
+  evidencePaths: z
+    .array(
+      z
+        .string()
+        .regex(/^reports\/\d{4}-\d{2}-\d{2}\/[a-zA-Z0-9._-]+$/)
+        .refine((p) => !p.includes('..') && !p.includes('//'), 'invalid evidence path'),
+    )
+    .max(10)
+    .optional(),
+  evidenceTokens: z.array(z.string().min(1).max(512)).max(10).optional(),
 });
 
 export const createReferralBody = z
   .object({
     reportId: z.string().uuid().optional(),
     caseCode: z.string().max(12).optional(),
+    reportToken: z.string().min(1).max(512).optional(),
     serviceId: z.string().uuid(),
     note: z.string().trim().max(500).optional(),
   })

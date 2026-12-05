@@ -234,16 +234,19 @@ export interface CreateReportRequest {
   locationLabel?: string | null;
   consent: ConsentChoice;
   evidencePaths?: string[];
+  evidenceTokens?: string[];
 }
 export interface CreateReportResponse {
   report: Report;
   caseCode: string;
+  referralToken?: string;
 }
 
 // Evidence upload (multipart field `file`; stored in the private `evidence` bucket).
-// Returns only the storage path, which is then sent in CreateReportRequest.evidencePaths.
+// Returns the storage path and an HMAC uploadToken proving upload ownership.
 export interface UploadEvidenceResponse {
   path: string;
+  uploadToken: string;
 }
 
 export interface GetReportByCaseCodeResponse {
@@ -266,10 +269,11 @@ export interface NearbyServicesResponse {
   services: Service[];
 }
 
-// Send either reportId (right after submitting) or caseCode (she typed it in later).
+// Send either reportId (right after submitting, with reportToken) or caseCode (she typed it in later).
 export interface CreateReferralRequest {
   reportId?: string;
   caseCode?: string;
+  reportToken?: string;
   serviceId: string;
   note?: string;
 }

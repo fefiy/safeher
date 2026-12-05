@@ -119,6 +119,11 @@ def test_model_says_not_answerable(answerer):
 
 
 def test_api_key_and_body(settings, answerer):
+    unconfigured = TestClient(create_app(answerer=answerer, settings=settings))
+    assert unconfigured.post("/ask", json={"text": "hello", "lang": "en"}).status_code == 503
+    assert unconfigured.get("/stats").status_code == 503
+    assert unconfigured.get("/health").json()["ok"] is True
+
     keyed = replace(settings, service_key="s3cret")
     client = TestClient(create_app(answerer=answerer, settings=keyed))
     assert client.post("/ask", json={"text": "hello", "lang": "en"}).status_code == 401
@@ -190,7 +195,8 @@ def test_ingest_keeps_approval_of_unchanged_articles_and_approves_by_article(tmp
 
 
 def test_stats_counts_without_text(settings, answerer):
-    client = TestClient(create_app(answerer=answerer, settings=settings))
-    body = client.get("/stats").json()
+    keyed = replace(settings, service_key="s3cret")
+    client = TestClient(create_app(answerer=answerer, settings=keyed))
+    body = client.get("/stats", headers={"x-rag-key": "s3cret"}).json()
     assert body["chunks"] == len(answerer.store.chunks)
     assert "content" not in str(body)

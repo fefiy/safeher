@@ -1,6 +1,6 @@
 import type { CreateReportResponse } from '@/lib/contract';
-import { optionalUser } from '@/lib/server/auth';
-import { check, clientIp, handler, json, readJson } from '@/lib/server/http';
+import { issueScopedToken, optionalUser, verifyScopedToken } from '@/lib/server/auth';
+import { ApiError, check, clientIp, handler, json, readJson } from '@/lib/server/http';
 import { toReport, type Row } from '@/lib/server/mappers';
 import { HOUR, limit } from '@/lib/server/rateLimit';
 import { createUniqueCaseCode, labelUrgency } from '@/lib/server/reports';
@@ -18,6 +18,22 @@ export const POST = handler(async (req: Request) => {
 
   const tokenUser = optionalUser(req);
   const userId = body.userId && body.userId === tokenUser ? tokenUser : null;
+
+  const evidencePaths = body.evidencePaths ?? [];
+  if (evidencePaths.length > 0) {
+    const evidenceTokens = body.evidenceTokens ?? [];
+    if (evidenceTokens.length !== evidencePaths.length) {
+      throw new ApiError('forbidden');
+    }
+    const ownerScope = tokenUser ?? 'anon';
+    for (let i = 0; i < evidencePaths.length; i++) {
+      const token = evidenceTokens[i];
+      const ok =
+        verifyScopedToken('evidence', token, `${evidencePaths[i]}|${ownerScope}`) ||
+        (tokenUser !== null && verifyScopedToken('evidence', token, `${evidencePaths[i]}|anon`));
+      if (!ok) throw new ApiError('forbidden');
+    }
+  }
 
   const [caseCode, urgency] = await Promise.all([
     createUniqueCaseCode(),
@@ -38,11 +54,12 @@ export const POST = handler(async (req: Request) => {
         location_label: body.locationLabel ?? null,
         consent: body.consent,
         urgency,
-        evidence_paths: body.evidencePaths ?? [],
+        evidence_paths: evidencePaths,
       })
       .select('*')
       .single(),
   ) as Row;
 
-  return json<CreateReportResponse>({ report: toReport(row), caseCode }, 201);
+  const referralToken = issueScopedToken('report', String(row.id));
+  return json<CreateReportResponse>({ report: toReport(row), caseCode, referralToken }, 201);
 });

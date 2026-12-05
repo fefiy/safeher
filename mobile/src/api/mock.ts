@@ -148,7 +148,7 @@ export const mockApi: SafeHerApi = {
       ),
     })),
 
-  uploadEvidence: () => mock(() => ({ path: `evidence/mock/${Date.now()}.jpg` })),
+  uploadEvidence: () => mock(() => ({ path: `evidence/mock/${Date.now()}.jpg`, uploadToken: 'mock-upload-token' })),
 
   createReport: (body) =>
     mock(() => {

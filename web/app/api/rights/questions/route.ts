@@ -40,7 +40,7 @@ export const POST = handler(async (req: Request) => {
 /** GET /api/rights/questions?status=open — lawyers' inbox (dashboard). */
 export const GET = handler(async (req: Request) => {
   const staff = await requireStaff(req);
-  if (staff.role !== 'lawyer') throw new ApiError('forbidden');
+  if (staff.role !== 'lawyer' && staff.profileRole !== 'sysadmin') throw new ApiError('forbidden');
   const status = new URL(req.url).searchParams.get('status');
 
   let query = db().from('legal_questions').select(QUESTION_COLUMNS).order('created_at', { ascending: false }).limit(200);

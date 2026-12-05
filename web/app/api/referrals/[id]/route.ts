@@ -19,10 +19,23 @@ export const PATCH = handler(async (req: Request, ctx: Ctx<{ id: string }>) => {
   const supabase = db();
 
   const current = check(
-    await supabase.from('referrals').select('id, report_id, service_id').eq('id', id).maybeSingle(),
+    await supabase
+      .from('referrals')
+      .select('id, report_id, service_id, reports(consent, case_manager_id)')
+      .eq('id', id)
+      .maybeSingle(),
   ) as Row | null;
   if (!current) throw new ApiError('not_found');
-  if (!staff.serviceId || current.service_id !== staff.serviceId) throw new ApiError('forbidden');
+
+  const rep = (Array.isArray(current.reports) ? current.reports[0] : current.reports) as Row | null;
+  const isOwnOrgService = Boolean(current.service_id && staff.serviceIds.includes(String(current.service_id)));
+  const isCaseManager =
+    staff.profileRole === 'case_manager' &&
+    rep?.consent === 'want_help' &&
+    (!rep.case_manager_id || rep.case_manager_id === staff.id);
+  if (!isOwnOrgService && !isCaseManager && staff.profileRole !== 'sysadmin') {
+    throw new ApiError('forbidden');
+  }
 
   const row = check(
     await supabase

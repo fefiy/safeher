@@ -187,6 +187,7 @@ export function ServicesMapScreen({ navigation, route }: AppScreenProps<'Service
             service={selected}
             reportId={params.reportId}
             caseCode={params.caseCode}
+            reportToken={params.reportToken}
             onClose={() => setSelected(null)}
             onSent={() => navigation.popToTop()}
           />
@@ -223,12 +224,14 @@ function ServiceCard({
   service,
   reportId,
   caseCode: initialCode,
+  reportToken,
   onClose,
   onSent,
 }: {
   service: Service;
   reportId?: string;
   caseCode?: string;
+  reportToken?: string;
   onClose: () => void;
   onSent: () => void;
 }) {
@@ -254,7 +257,12 @@ function ServiceCard({
     setBusy(true);
     setError(null);
     try {
-      await api.createReferral({ reportId, caseCode: caseCode ?? undefined, serviceId: service.id });
+      await api.createReferral({
+        reportId,
+        caseCode: caseCode ?? undefined,
+        reportToken,
+        serviceId: service.id,
+      });
       setSent(true);
     } catch (err) {
       const c = errorCode(err);

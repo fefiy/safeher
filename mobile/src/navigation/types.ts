@@ -12,10 +12,10 @@ export type SignupStackParamList = {
 export type AppStackParamList = {
   Home: undefined;
   Report: undefined;
-  ReportSubmitted: { caseCode: string; reportId: string; wantsHelp: boolean };
+  ReportSubmitted: { caseCode: string; reportId: string; referralToken?: string; wantsHelp: boolean };
   CheckCase: { caseCode?: string } | undefined;
   ServicesMap:
-    | { reportId?: string; caseCode?: string; focusServiceId?: string }
+    | { reportId?: string; caseCode?: string; reportToken?: string; focusServiceId?: string }
     | undefined;
   HelpGuide: undefined;
   Rights: undefined;

@@ -7,11 +7,10 @@ import { parseUrgency, ruleBasedUrgency, URGENCY_PROMPT } from './guide';
 import { ApiError } from './http';
 import { db } from './supabase';
 
-/** A case code (SS-4821) that is not in use yet. Widens to 5–6 digits if 4 are crowded. */
+/** A case code (SS-482190) that is not in use yet. Uses 6 digits by default to resist guessing. */
 export async function createUniqueCaseCode(): Promise<string> {
   for (let attempt = 0; attempt < 12; attempt++) {
-    const digits = attempt < 6 ? 4 : attempt < 10 ? 5 : 6;
-    const code = randomCode('SS', digits);
+    const code = randomCode('SS', 6);
     const { data, error } = await db().from('reports').select('id').eq('case_code', code).maybeSingle();
     if (error) throw new ApiError('server');
     if (!data) return code;

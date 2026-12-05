@@ -107,7 +107,7 @@ export function toLegalQuestion(r: Row): LegalQuestion {
     aiAnswer: s(r.ai_answer),
     status: r.status as LegalQuestion['status'],
     lawyerAnswer: s(r.lawyer_answer),
-    answeredBy: s(r.answered_by),
+    answeredBy: s(r.answered_by_profile) ?? s(r.answered_by),
     createdAt: String(r.created_at),
   };
 }

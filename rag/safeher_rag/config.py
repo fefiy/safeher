@@ -47,6 +47,7 @@ class Settings:
     service_key: str | None
     memory_files: tuple[Path, ...]
     cache_path: Path | None
+    allow_unauthenticated: bool = False
 
 
 def load_settings() -> Settings:
@@ -72,6 +73,7 @@ def load_settings() -> Settings:
         groq_api_key=os.environ.get("GROQ_API_KEY", "").strip() or None,
         groq_model=os.environ.get("GROQ_MODEL", "openai/gpt-oss-120b").strip(),
         service_key=os.environ.get("RAG_SERVICE_KEY", "").strip() or None,
+        allow_unauthenticated=_flag("RAG_ALLOW_UNAUTHENTICATED"),
         memory_files=memory_files,
         # Saved embeddings, so a restart does not embed every article again. "off" disables it.
         cache_path=_cache_path(os.environ.get("RAG_CACHE", "").strip()),

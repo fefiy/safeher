@@ -1,5 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import type { UploadEvidenceResponse } from '@/lib/contract';
+import { issueScopedToken, optionalUser } from '@/lib/server/auth';
 import { ApiError, clientIp, handler, json } from '@/lib/server/http';
 import { HOUR, limit } from '@/lib/server/rateLimit';
 import { EVIDENCE_BUCKET, db } from '@/lib/server/supabase';
@@ -28,8 +29,10 @@ export const POST = handler(async (req: Request) => {
   const ext = TYPES[file.type];
   if (!ext) throw new ApiError('invalid');
 
+  const ownerId = optionalUser(req);
   const path = `reports/${new Date().toISOString().slice(0, 10)}/${randomUUID()}.${ext}`;
   const up = await db().storage.from(EVIDENCE_BUCKET).upload(path, file, { contentType: file.type });
   if (up.error) throw new ApiError('server');
-  return json<UploadEvidenceResponse>({ path }, 201);
+  const uploadToken = issueScopedToken('evidence', `${path}|${ownerId ?? 'anon'}`);
+  return json<UploadEvidenceResponse>({ path, uploadToken }, 201);
 });

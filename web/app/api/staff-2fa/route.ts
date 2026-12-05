@@ -57,12 +57,9 @@ async function currentStaff(req: Request): Promise<{ id: string; email: string }
   }
   if (!id || !email) throw new ApiError('unauthorized');
   if (!staff) {
-    // Website staff have a staff role in profiles; dashboard staff have a row in `staff`.
-    const [{ data: profile }, { data: row }] = await Promise.all([
-      db().from('profiles').select('role').eq('id', id).maybeSingle(),
-      db().from('staff').select('id').eq('id', id).maybeSingle(),
-    ]);
-    staff = isStaffRole(profile?.role) || !!row;
+    // Staff authority comes strictly from public.profiles.
+    const { data: profile } = await db().from('profiles').select('role').eq('id', id).maybeSingle();
+    staff = isStaffRole(profile?.role);
   }
   if (!staff) throw new ApiError('forbidden');
   return { id, email };

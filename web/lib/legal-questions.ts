@@ -29,7 +29,13 @@ export function newQuestionCode(): string {
 }
 
 export function normalizeQuestionCode(code: string): string {
-  return decodeURIComponent(code).trim().toUpperCase().slice(0, 20);
+  let decoded = code;
+  try {
+    decoded = decodeURIComponent(code);
+  } catch {
+    return '';
+  }
+  return decoded.trim().toUpperCase().slice(0, 20);
 }
 
 export function isLawyer(p: Profile | null | undefined): boolean {

@@ -3,12 +3,14 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import type { AnswerLegalQuestionResponse, CaseStatus, ListLegalQuestionsResponse } from '@/lib/contract';
 import { MFA_API, staffMfaRequiredClient } from '@/lib/mfa';
+import { isStaffRole, type UserRole } from '@/lib/types';
 import type { AlertSummary, DashboardSource, EvidenceItem, InboxItem } from './types';
 
 /**
  * Live dashboard data: Supabase in the browser with the staff member's own login.
- * RLS decides what they can read (their service's referrals and reports; caseworkers
- * also see alerts). Writes and signed file links go through the Next.js API.
+ * RLS and consent-filtered RPCs decide what they can read (referrals filtered by consent
+ * and logged to access_log; case managers/sysadmins also see alerts). Writes and signed
+ * file links go through the Next.js API.
  */
 let client: SupabaseClient | null = null;
 export function sb(): SupabaseClient {
@@ -23,27 +25,23 @@ export function sb(): SupabaseClient {
 type Row = Record<string, unknown>;
 
 function toItem(r: Row): InboxItem {
-  const rep = (Array.isArray(r.reports) ? r.reports[0] : r.reports) as Row;
   return {
-    referralId: String(r.id),
-    reportId: String(rep.id),
-    caseCode: String(rep.case_code),
-    abuseType: (rep.abuse_type ?? null) as InboxItem['abuseType'],
-    urgency: rep.urgency as InboxItem['urgency'],
+    referralId: String(r.referral_id),
+    reportId: String(r.report_id),
+    caseCode: String(r.case_code),
+    abuseType: (r.abuse_type ?? null) as InboxItem['abuseType'],
+    urgency: r.urgency as InboxItem['urgency'],
     status: r.status as InboxItem['status'],
-    consent: rep.consent as InboxItem['consent'],
-    description: String(rep.description ?? ''),
-    occurredAt: (rep.occurred_at as string | null) ?? null,
-    createdAt: String(rep.created_at),
+    consent: r.consent as InboxItem['consent'],
+    description: String(r.description ?? ''),
+    occurredAt: (r.occurred_at as string | null) ?? null,
+    createdAt: String(r.created_at),
     updatedAt: String(r.updated_at),
-    locationLabel: (rep.location_label as string | null) ?? null,
+    locationLabel: (r.location_label as string | null) ?? null,
     note: (r.note as string | null) ?? null,
-    fromSos: Boolean(rep.source_alert_id),
+    fromSos: Boolean(r.from_sos),
   };
 }
-
-const ITEM_SELECT =
-  'id, status, note, updated_at, reports(id, case_code, abuse_type, urgency, consent, description, occurred_at, created_at, location_label, source_alert_id)';
 
 async function token(): Promise<string> {
   const { data } = await sb().auth.getSession();
@@ -69,18 +67,24 @@ export const liveSource: DashboardSource = {
     const { data } = await sb().auth.getSession();
     const user = data.session?.user;
     if (!user) return null;
-    const { data: staff } = await sb()
-      .from('staff')
-      .select('email, role, services(name)')
+    const { data: profile } = await sb()
+      .from('profiles')
+      .select('role, service_type, organizations(name)')
       .eq('id', user.id)
       .maybeSingle();
-    if (!staff) return null;
+    if (!profile || !isStaffRole(profile.role as UserRole)) return null;
     if (staffMfaRequiredClient) {
       const { verified } = await api<{ verified: boolean }>(MFA_API);
       if (!verified) throw new Error('mfa');
     }
-    const svc = (Array.isArray(staff.services) ? staff.services[0] : staff.services) as Row | null;
-    return { email: String(staff.email), role: staff.role, serviceName: (svc?.name as string) ?? null };
+    const org = (Array.isArray(profile.organizations) ? profile.organizations[0] : profile.organizations) as Row | null;
+    const role: 'caseworker' | 'lawyer' =
+      profile.role === 'provider' && profile.service_type === 'legal' ? 'lawyer' : 'caseworker';
+    return {
+      email: user.email ?? '',
+      role,
+      serviceName: (org?.name as string) ?? null,
+    };
   },
 
   async signIn(email, password) {
@@ -98,13 +102,13 @@ export const liveSource: DashboardSource = {
   },
 
   async inbox() {
-    const { data, error } = await sb().from('referrals').select(ITEM_SELECT).order('updated_at', { ascending: false });
+    const { data, error } = await sb().rpc('list_referrals_for_staff');
     if (error) throw new Error('server');
     return ((data ?? []) as Row[]).map(toItem);
   },
 
   async item(id) {
-    const { data, error } = await sb().from('referrals').select(ITEM_SELECT).eq('id', id).maybeSingle();
+    const { data, error } = await sb().rpc('get_referral_for_staff', { p_referral_id: id });
     if (error) throw new Error('server');
     return data ? toItem(data as Row) : null;
   },

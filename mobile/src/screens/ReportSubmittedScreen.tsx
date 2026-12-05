@@ -10,7 +10,7 @@ import type { AppScreenProps } from '../navigation/types';
 /** Shows the case code once. It is not saved anywhere on the phone. */
 export function ReportSubmittedScreen({ navigation, route }: AppScreenProps<'ReportSubmitted'>) {
   const { t } = useTranslation();
-  const { caseCode, reportId, wantsHelp } = route.params;
+  const { caseCode, reportId, referralToken, wantsHelp } = route.params;
 
   return (
     <Screen
@@ -22,7 +22,7 @@ export function ReportSubmittedScreen({ navigation, route }: AppScreenProps<'Rep
               <Button
                 icon={HandHeart}
                 label={t('submitted.chooseService')}
-                onPress={() => navigation.replace('ServicesMap', { reportId, caseCode })}
+                onPress={() => navigation.replace('ServicesMap', { reportId, caseCode, reportToken: referralToken })}
               />
             </View>
           ) : null}

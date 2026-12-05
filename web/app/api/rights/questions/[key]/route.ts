@@ -17,7 +17,14 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
  */
 export const GET = handler(async (req: Request, ctx: Ctx<{ key: string }>) => {
   limit([{ key: `lqcheck:ip:${clientIp(req)}`, limit: 30, windowMs: HOUR }]);
-  const code = normalizeQuestionCode(decodeURIComponent((await ctx.params).key));
+  const raw = (await ctx.params).key;
+  let decoded = raw;
+  try {
+    decoded = decodeURIComponent(raw);
+  } catch {
+    throw new ApiError('not_found');
+  }
+  const code = normalizeQuestionCode(decoded);
   if (!code) throw new ApiError('not_found');
 
   const row = check(
@@ -30,7 +37,7 @@ export const GET = handler(async (req: Request, ctx: Ctx<{ key: string }>) => {
 /** PATCH /api/rights/questions/:id — a lawyer answers (or refers) a question. */
 export const PATCH = handler(async (req: Request, ctx: Ctx<{ key: string }>) => {
   const staff = await requireStaff(req);
-  if (staff.role !== 'lawyer') throw new ApiError('forbidden');
+  if (staff.role !== 'lawyer' && staff.profileRole !== 'sysadmin') throw new ApiError('forbidden');
   const { key: id } = await ctx.params;
   if (!UUID.test(id)) throw new ApiError('not_found');
   const body = await readJson(req, answerLegalQuestionBody);
@@ -38,7 +45,12 @@ export const PATCH = handler(async (req: Request, ctx: Ctx<{ key: string }>) => 
   const row = check(
     await db()
       .from('legal_questions')
-      .update({ lawyer_answer: body.lawyerAnswer, status: body.status ?? 'answered', answered_by: staff.id })
+      .update({
+        lawyer_answer: body.lawyerAnswer,
+        status: body.status ?? 'answered',
+        answered_by_profile: staff.id,
+        answered_at: new Date().toISOString(),
+      })
       .eq('id', id)
       .select(QUESTION_COLUMNS)
       .maybeSingle(),

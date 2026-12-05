@@ -130,6 +130,7 @@ export function ReportScreen({ navigation }: AppScreenProps<'Report'>) {
     setBusy(true);
     try {
       const evidencePaths: string[] = [];
+      const evidenceTokens: string[] = [];
       for (const [i, p] of photos.entries()) {
         if (!p.uri) {
           continue;
@@ -140,6 +141,7 @@ export function ReportScreen({ navigation }: AppScreenProps<'Report'>) {
           type: p.type ?? 'image/jpeg',
         });
         evidencePaths.push(res.path);
+        evidenceTokens.push(res.uploadToken);
       }
       const res = await api.createReport({
         userId,
@@ -150,11 +152,13 @@ export function ReportScreen({ navigation }: AppScreenProps<'Report'>) {
         locationLabel: place.trim() || null,
         consent,
         evidencePaths,
+        evidenceTokens,
       });
       await Promise.all(photos.map((p) => deleteLocalFile(p.uri)));
       navigation.replace('ReportSubmitted', {
         caseCode: res.caseCode,
         reportId: res.report.id,
+        referralToken: res.referralToken,
         wantsHelp: consent === 'want_help',
       });
     } catch (err) {

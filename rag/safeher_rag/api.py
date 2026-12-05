@@ -42,7 +42,11 @@ def create_app(answerer: Answerer | None = None, settings: Settings | None = Non
         return answerer or build_answerer(settings)
 
     def check_key(x_rag_key: str | None = Header(default=None)) -> None:
-        if settings.service_key and not hmac.compare_digest(x_rag_key or "", settings.service_key):
+        if not settings.service_key:
+            if settings.allow_unauthenticated:
+                return
+            raise HTTPException(status_code=503, detail="service_key_not_configured")
+        if not hmac.compare_digest(x_rag_key or "", settings.service_key):
             raise HTTPException(status_code=401, detail="unauthorized")
 
     @app.get("/health")

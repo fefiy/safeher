@@ -114,4 +114,5 @@ export async function createUniqueQuestionCode(): Promise<string> {
   throw new ApiError('server');
 }
 
-export const QUESTION_COLUMNS = 'id, code, language, question, ai_answer, status, lawyer_answer, answered_by, created_at';
+export const QUESTION_COLUMNS =
+  'id, code, language, question, ai_answer, status, lawyer_answer, answered_by, answered_by_profile, created_at';

@@ -29,6 +29,6 @@ export function normalizeCaseCode(input: string): string | null {
 }
 
 export function normalizeQuestionCode(input: string): string | null {
-  const m = input.trim().toUpperCase().match(/^Q-?(\d{4,6})$/);
+  const m = input.trim().toUpperCase().match(/^Q-?(\d{4,6}|[A-HJ-NP-Z2-9]{6,8})$/);
   return m ? `Q-${m[1]}` : null;
 }
